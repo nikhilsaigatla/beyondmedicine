@@ -37,6 +37,7 @@ import {
   SelectValue,
 } from "@/components/ui/select";
 import { WorldHeatMap, type WorldHeatMapPoint } from "@/components/world-heat-map";
+import { getMapHeatColor } from "@/lib/map-heat";
 
 export const Route = createFileRoute("/_authenticated/portal/")({
   component: Dashboard,
@@ -199,14 +200,6 @@ function buildMemberMapPoints(locations: SignupLocation[]) {
     });
   }
   return [...grouped.values()].sort((a, b) => b.count - a.count || a.label.localeCompare(b.label));
-}
-
-function getMapHeatColor(count: number, largestCount: number) {
-  const intensity = largestCount > 0 ? count / largestCount : 0;
-  if (intensity >= 0.75) return "#2DD4BF";
-  if (intensity >= 0.45) return "#38BDF8";
-  if (intensity >= 0.2) return "#9EC5AB";
-  return "#D7F9E9";
 }
 
 function formatDate(value: string | null) {
@@ -801,7 +794,6 @@ function MemberMapCard({
   totalLocations: number;
   unmappedCount: number;
 }) {
-  const largestCount = Math.max(1, ...points.map((point) => point.count));
   const topPoints = points.slice(0, 5);
 
   return (
@@ -846,7 +838,7 @@ function MemberMapCard({
                   <p className="flex min-w-0 items-center gap-2 font-medium text-ink">
                     <span
                       className="h-2.5 w-2.5 shrink-0 rounded-full"
-                      style={{ backgroundColor: getMapHeatColor(point.count, largestCount) }}
+                      style={{ backgroundColor: getMapHeatColor(point.count) }}
                     />
                     <span className="truncate">{point.label}</span>
                   </p>

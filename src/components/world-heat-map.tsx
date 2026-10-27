@@ -1,4 +1,5 @@
-import { useEffect, useMemo, useRef, useState } from "react";
+import { useEffect, useRef, useState } from "react";
+import { emptyMapColor, getMapHeatColor, mapHeatScale } from "@/lib/map-heat";
 import { cn } from "@/lib/utils";
 
 export type WorldHeatMapPoint = {
@@ -107,14 +108,6 @@ function sanitizeSvg(markup: string) {
   return doc.documentElement.outerHTML;
 }
 
-function heatColor(count: number, largestCount: number) {
-  const intensity = largestCount > 0 ? count / largestCount : 0;
-  if (intensity >= 0.75) return "#2DD4BF";
-  if (intensity >= 0.45) return "#38BDF8";
-  if (intensity >= 0.2) return "#9EC5AB";
-  return "#D7F9E9";
-}
-
 function getPointerPosition(event: PointerEvent, host: HTMLElement) {
   const rect = host.getBoundingClientRect();
   return {
@@ -155,7 +148,6 @@ export function WorldHeatMap({
   const mapRef = useRef<HTMLDivElement>(null);
   const [svgMarkup, setSvgMarkup] = useState("");
   const [tooltip, setTooltip] = useState<TooltipState | null>(null);
-  const largestCount = useMemo(() => Math.max(1, ...points.map((point) => point.count)), [points]);
 
   useEffect(() => {
     let cancelled = false;
@@ -186,9 +178,10 @@ export function WorldHeatMap({
     const candidates = [...map.querySelectorAll<SVGElement>("path, polygon, g")];
     for (const element of candidates) {
       if (element.tagName.toLowerCase() === "g") continue;
-      element.style.fill = "rgba(158, 197, 171, 0.24)";
-      element.style.stroke = "rgba(158, 197, 171, 0.22)";
-      element.style.strokeWidth = "0.8";
+      element.style.fill = emptyMapColor;
+      element.style.stroke = "rgba(158, 197, 171, 0.5)";
+      element.style.strokeWidth = "0.6";
+      element.setAttribute("vector-effect", "non-scaling-stroke");
       element.style.transition =
         "fill 180ms ease, opacity 180ms ease, filter 180ms ease, stroke 180ms ease";
       element.style.filter = "none";
@@ -196,11 +189,13 @@ export function WorldHeatMap({
       element.removeAttribute("tabindex");
       element.removeAttribute("aria-label");
       element.removeAttribute("data-bm-map-region");
+      element.removeAttribute("data-bm-map-key");
     }
 
     const cleanups: Array<() => void> = [];
 
     for (const point of points) {
+      if (point.count <= 0) continue;
       const aliases = getLookupValues(point);
       const matches = candidates.filter((element) => {
         const title =
@@ -215,15 +210,15 @@ export function WorldHeatMap({
         return values.some((value) => value && aliases.has(value));
       });
 
-      const color = heatColor(point.count, largestCount);
+      const color = getMapHeatColor(point.count);
       for (const element of matches) {
         element.style.fill = color;
-        element.style.stroke = "rgba(241, 237, 238, 0.92)";
-        element.style.strokeWidth = "1.15";
-        element.style.filter = `drop-shadow(0 0 7px ${color}99) drop-shadow(0 0 18px ${color}4d)`;
+        element.style.stroke = "rgba(6, 47, 53, 0.85)";
+        element.style.strokeWidth = "0.75";
         element.style.cursor = "pointer";
         element.setAttribute("tabindex", "0");
         element.setAttribute("data-bm-map-region", "true");
+        element.setAttribute("data-bm-map-key", point.key);
         element.setAttribute(
           "aria-label",
           `${point.label}: ${point.count} ${point.count === 1 ? countLabel : countLabelPlural}`,
@@ -289,22 +284,37 @@ export function WorldHeatMap({
     return () => {
       cleanups.forEach((cleanup) => cleanup());
     };
-  }, [countLabel, countLabelPlural, largestCount, points, svgMarkup]);
+  }, [countLabel, countLabelPlural, points, svgMarkup]);
+
+  useEffect(() => {
+    mapRef.current?.querySelectorAll("[data-bm-map-key]").forEach((element) => {
+      element.toggleAttribute(
+        "data-bm-map-active",
+        element.getAttribute("data-bm-map-key") === tooltip?.key,
+      );
+    });
+  }, [tooltip?.key, points, svgMarkup]);
 
   return (
-    <div
-      ref={hostRef}
+    <figure
       className={cn(
-        "relative min-w-0 w-full aspect-[1009.6727/665.96301] overflow-hidden rounded-2xl border border-border bg-muted",
+        "min-w-0 w-full overflow-hidden rounded-2xl border border-border bg-muted",
         className,
       )}
-      onClick={(event) => {
-        const target = event.target as Element | null;
-        if (!target?.closest("[data-bm-map-region='true']")) setTooltip(null);
-      }}
     >
-      <style>
-        {`
+      <div
+        ref={hostRef}
+        className="relative w-full aspect-[1009.6727/665.96301] overflow-hidden"
+        onKeyDown={(event) => {
+          if (event.key === "Escape") setTooltip(null);
+        }}
+        onClick={(event) => {
+          const target = event.target as Element | null;
+          if (!target?.closest("[data-bm-map-region='true']")) setTooltip(null);
+        }}
+      >
+        <style>
+          {`
           .bm-world-heat-map svg {
             display: block;
             height: 100%;
@@ -314,8 +324,18 @@ export function WorldHeatMap({
           .bm-world-heat-map path,
           .bm-world-heat-map polygon {
             fill: rgba(158, 197, 171, 0.24);
-            stroke: rgba(158, 197, 171, 0.22);
-            stroke-width: 0.8;
+            stroke: rgba(158, 197, 171, 0.5);
+            stroke-width: 0.6;
+            stroke-linejoin: round;
+            vector-effect: non-scaling-stroke;
+          }
+
+          .bm-world-heat-map path:hover,
+          .bm-world-heat-map polygon:hover,
+          .bm-world-heat-map [data-bm-map-active],
+          .bm-world-heat-map [data-bm-map-region]:focus-visible {
+            stroke: #F1EDEE !important;
+            stroke-width: 1.8 !important;
           }
 
           .bm-world-heat-map path:focus-visible,
@@ -335,79 +355,93 @@ export function WorldHeatMap({
             }
           }
         `}
-      </style>
-      <div className="absolute inset-0 overflow-hidden rounded-[inherit] bg-[radial-gradient(circle_at_28%_38%,rgba(56,189,248,0.16),transparent_27%),radial-gradient(circle_at_68%_48%,rgba(45,212,191,0.13),transparent_30%),linear-gradient(180deg,rgba(16,79,85,0.28),rgba(16,79,85,0.08))]">
-        <div className="absolute inset-0 bg-[linear-gradient(rgba(158,197,171,0.08)_1px,transparent_1px),linear-gradient(90deg,rgba(158,197,171,0.08)_1px,transparent_1px)] bg-[size:44px_44px] opacity-50" />
-        {svgMarkup ? (
-          <div ref={mapRef} className="bm-world-heat-map absolute inset-0" />
-        ) : (
-          <img
-            src="/images/world.svg"
-            alt=""
-            className="absolute inset-0 h-full w-full object-contain opacity-80"
-            draggable={false}
-          />
-        )}
-      </div>
-
-      {tooltip && (
-        <div
-          aria-hidden="true"
-          className="pointer-events-none absolute z-10 -translate-x-1/2 -translate-y-1/2"
-          style={{ left: `${tooltip.markerX}%`, top: `${tooltip.markerY}%` }}
-        >
-          <span
-            className="absolute rounded-full blur-sm"
-            style={{
-              backgroundColor: heatColor(tooltip.count, largestCount),
-              height: 44,
-              left: -12,
-              opacity: 0.32,
-              top: -13,
-              width: 44,
-            }}
-          />
-          <span
-            className="absolute rounded-full border"
-            style={{
-              animation: "bm-map-pulse 2.4s ease-in-out infinite",
-              borderColor: heatColor(tooltip.count, largestCount),
-              height: 52,
-              left: -12,
-              opacity: 0.5,
-              top: -13,
-              width: 52,
-            }}
-          />
-          <span
-            className="relative grid h-7 w-7 place-items-center rounded-full border-2 border-background text-[10px] font-semibold text-[#062F35] shadow-md"
-            style={{
-              backgroundColor: heatColor(tooltip.count, largestCount),
-              boxShadow: `0 0 22px ${heatColor(tooltip.count, largestCount)}99`,
-            }}
-          >
-            {tooltip.count}
-          </span>
-        </div>
-      )}
-
-      {tooltip && (
-        <div
-          className="pointer-events-none absolute z-20 w-max max-w-[14rem] -translate-x-1/2 rounded-lg border border-border bg-background/95 px-3 py-2 text-left text-xs text-ink shadow-xl backdrop-blur"
-          style={{
-            left: `${clampPercent(tooltip.x)}%`,
-            top: `${clampPercent(tooltip.y + 6)}%`,
-          }}
-        >
-          <span className="block font-medium">{tooltip.label}</span>
-          <span className="text-muted-foreground">
-            {tooltip.count} {tooltip.count === 1 ? countLabel : countLabelPlural}
-          </span>
-          {tooltip.detail && (
-            <span className="mt-1 block text-muted-foreground">{tooltip.detail}</span>
+        </style>
+        <div className="absolute inset-0 overflow-hidden rounded-[inherit] bg-[radial-gradient(circle_at_28%_38%,rgba(56,189,248,0.16),transparent_27%),radial-gradient(circle_at_68%_48%,rgba(45,212,191,0.13),transparent_30%),linear-gradient(180deg,rgba(16,79,85,0.28),rgba(16,79,85,0.08))]">
+          <div className="absolute inset-0 bg-[linear-gradient(rgba(158,197,171,0.08)_1px,transparent_1px),linear-gradient(90deg,rgba(158,197,171,0.08)_1px,transparent_1px)] bg-[size:44px_44px] opacity-50" />
+          {svgMarkup ? (
+            <div ref={mapRef} className="bm-world-heat-map absolute inset-0" />
+          ) : (
+            <img
+              src="/images/world.svg"
+              alt=""
+              className="absolute inset-0 h-full w-full object-contain opacity-80"
+              draggable={false}
+            />
           )}
         </div>
-      )}
-    </div>
+
+        {tooltip && (
+          <div
+            aria-hidden="true"
+            className="pointer-events-none absolute z-10 -translate-x-1/2 -translate-y-1/2"
+            style={{ left: `${tooltip.markerX}%`, top: `${tooltip.markerY}%` }}
+          >
+            <span
+              className="absolute rounded-full blur-sm"
+              style={{
+                backgroundColor: getMapHeatColor(tooltip.count),
+                height: 44,
+                left: -12,
+                opacity: 0.32,
+                top: -13,
+                width: 44,
+              }}
+            />
+            <span
+              className="absolute rounded-full border"
+              style={{
+                animation: "bm-map-pulse 2.4s ease-in-out infinite",
+                borderColor: getMapHeatColor(tooltip.count),
+                height: 52,
+                left: -12,
+                opacity: 0.5,
+                top: -13,
+                width: 52,
+              }}
+            />
+            <span
+              className="relative grid h-7 w-7 place-items-center rounded-full border-2 border-background text-[10px] font-semibold text-[#062F35] shadow-md"
+              style={{
+                backgroundColor: getMapHeatColor(tooltip.count),
+                boxShadow: `0 0 22px ${getMapHeatColor(tooltip.count)}99`,
+              }}
+            >
+              {tooltip.count}
+            </span>
+          </div>
+        )}
+
+        {tooltip && (
+          <div
+            className="pointer-events-none absolute z-20 w-max max-w-[14rem] -translate-x-1/2 rounded-lg border border-border bg-background/95 px-3 py-2 text-left text-xs text-ink shadow-xl backdrop-blur"
+            style={{
+              left: `${clampPercent(tooltip.x)}%`,
+              top: `${clampPercent(tooltip.y + 6)}%`,
+            }}
+          >
+            <span className="block font-medium">{tooltip.label}</span>
+            <span className="text-muted-foreground">
+              {tooltip.count} {tooltip.count === 1 ? countLabel : countLabelPlural}
+            </span>
+            {tooltip.detail && (
+              <span className="mt-1 block text-muted-foreground">{tooltip.detail}</span>
+            )}
+          </div>
+        )}
+      </div>
+      <figcaption className="flex flex-wrap items-center gap-x-4 gap-y-2 border-t border-border/60 bg-background/40 px-4 py-3 text-xs text-muted-foreground">
+        <span className="font-medium text-ink">{countLabelPlural} per country</span>
+        {[{ label: "0", color: emptyMapColor }, ...mapHeatScale].map((range) => (
+          <span key={range.label} className="inline-flex items-center gap-1.5 whitespace-nowrap">
+            <span
+              aria-hidden="true"
+              className="h-2.5 w-2.5 rounded-sm border border-ink/20"
+              style={{ backgroundColor: range.color }}
+            />
+            {range.label}
+          </span>
+        ))}
+      </figcaption>
+    </figure>
   );
 }
