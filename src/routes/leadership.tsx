@@ -8,14 +8,6 @@ import { PageHero } from "@/components/page-hero";
 import { ArrowUpRight, User } from "lucide-react";
 import { Brand } from "@/components/brand";
 import { DnaIcon, MoleculeIcon, AtomIcon } from "@/components/decor";
-import nikhilImage from "@/assets/nikhil-gatla.jpeg.asset.json";
-import aadhyaImage from "@/assets/aadhya-polkam.jpeg.asset.json";
-import sruthiImage from "@/assets/sruthi-kalapatapu.jpeg.asset.json";
-import niaImage from "@/assets/nia-tilokani.jpeg.asset.json";
-import rileyImage from "@/assets/riley-del-rosario.png.asset.json";
-import yuktaImage from "@/assets/yukta-bhutoria.jpeg.asset.json";
-import sohniImage from "@/assets/sohni-pathan.png.asset.json";
-import tanushImage from "@/assets/tanush-rachakonda.jpg.asset.json";
 
 type LeadershipEntry = Tables<"leadership_entries">;
 type LeadershipProfile = Pick<Tables<"profiles">, "id" | "full_name" | "avatar_url" | "bio">;
@@ -398,7 +390,7 @@ function StructureSection() {
                 <FeaturePersonCard
                   name="Nikhil Sai Gatla"
                   title="Founder & President"
-                  image={nikhilImage.url}
+                  image="/images/nikhil-gatla.jpeg"
                   desc="Nikhil Sai Gatla is the Founder and President of Beyond Medicine, a student-led organization dedicated to expanding access to research and mentorship opportunities for aspiring healthcare professionals. Inspired by a passion for medicine and scientific discovery, he created Beyond Medicine to help students develop research skills, connect with mentors, and explore meaningful careers in healthcare. His mission is to make research more accessible and empower the next generation of medical innovators."
                 />
               </div>
@@ -411,19 +403,19 @@ function StructureSection() {
                 <PersonCard
                   name="Yukta Bhutoria"
                   title="Vice Chair of Administration"
-                  image={yuktaImage.url}
+                  image="/images/yukta-bhutoria.jpeg"
                   desc="Oversees internal operations, task delegation, and coordination of administrative workflows."
                 />
                 <PersonCard
                   name="Nia Tilokani"
                   title="Vice Chair of Mentorship"
-                  image={niaImage.url}
+                  image="/images/nia-tilokani.jpeg"
                   desc="Oversees all mentorship programs and training pipelines, ensuring proper mentor development and discipline-specific support."
                 />
                 <PersonCard
                   name="Sruthi Kalapatapu"
                   title="Vice Chair of Public Relations"
-                  image={sruthiImage.url}
+                  image="/images/sruthi-kalapatapu.jpeg"
                   desc="Oversees all external communication, branding, outreach, applications, and public-facing materials."
                 />
               </div>
@@ -440,7 +432,7 @@ function StructureSection() {
                     compact
                     name="Aadhya Sri Polkam"
                     title="Communications Chair"
-                    image={aadhyaImage.url}
+                    image="/images/aadhya-polkam.jpeg"
                     desc="Manages internal and external messaging, announcements, and member communications."
                   />
                   <PersonCard
@@ -453,7 +445,7 @@ function StructureSection() {
                     compact
                     name="Tanush Ram Rachakonda"
                     title="Welcome Chair"
-                    image={tanushImage.url}
+                    image="/images/tanush-rachakonda.jpg"
                     desc="Onboards new members and ensures a strong first experience with the organization."
                   />
                   <PersonCard
@@ -466,7 +458,7 @@ function StructureSection() {
                     compact
                     name="Sohni Pathan"
                     title="Applications Chair"
-                    image={sohniImage.url}
+                    image="/images/sohni-pathan.png"
                     desc="Manages the membership and leadership application processes."
                   />
                 </div>
@@ -491,7 +483,7 @@ function StructureSection() {
                     compact
                     name="Riley Del Rosario"
                     title="Social Media Chair"
-                    image={rileyImage.url}
+                    image="/images/riley-del-rosario.png"
                     desc="Leads social channels, content calendars, and digital presence."
                   />
                   <PersonCard

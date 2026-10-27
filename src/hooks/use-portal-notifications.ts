@@ -23,8 +23,10 @@ export function usePortalNotifications() {
   });
   useEffect(() => {
     if (!userId) return;
+    // Supabase reuses channels by topic. Each effect needs its own topic so concurrent
+    // consumers and remounts during async cleanup cannot reuse a subscribed channel.
     const channel = supabase
-      .channel(`notifications-${userId}`)
+      .channel(`notifications-${userId}-${crypto.randomUUID()}`)
       .on(
         "postgres_changes",
         {

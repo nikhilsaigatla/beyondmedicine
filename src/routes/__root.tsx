@@ -11,7 +11,6 @@ import {
 import { useEffect, type ReactNode } from "react";
 
 import appCss from "../styles.css?url";
-import { reportLovableError } from "../lib/lovable-error-reporting";
 import { SiteHeader } from "@/components/site-header";
 import { SiteFooter } from "@/components/site-footer";
 import { Toaster } from "@/components/ui/sonner";
@@ -44,9 +43,6 @@ function NotFoundComponent() {
 function ErrorComponent({ error, reset }: { error: Error; reset: () => void }) {
   console.error(error);
   const router = useRouter();
-  useEffect(() => {
-    reportLovableError(error, { boundary: "tanstack_root_error_component" });
-  }, [error]);
 
   return (
     <div className="flex min-h-screen items-center justify-center bg-background px-4">
@@ -57,6 +53,17 @@ function ErrorComponent({ error, reset }: { error: Error; reset: () => void }) {
         <p className="mt-2 text-sm text-muted-foreground">
           Something went wrong on our end. You can try refreshing or head back home.
         </p>
+        {import.meta.env.DEV && (
+          <details
+            className="mt-4 rounded-lg border border-border bg-muted p-3 text-left text-sm"
+            open
+          >
+            <summary className="cursor-pointer font-medium">Development error details</summary>
+            <pre className="mt-2 max-h-64 overflow-auto whitespace-pre-wrap break-words text-xs">
+              {error.stack || error.message || String(error)}
+            </pre>
+          </details>
+        )}
         <div className="mt-6 flex flex-wrap justify-center gap-2">
           <button
             onClick={() => {
@@ -93,8 +100,8 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
       { name: "twitter:card", content: "summary" },
       { name: "twitter:title", content: "Beyond Medicine — An Interdisciplinary Medical Research Initiative" },
       { name: "twitter:description", content: "Beyond Medicine is an interdisciplinary initiative advancing medical research, education, and student-led scientific collaboration." },
-      { property: "og:image", content: "https://storage.googleapis.com/gpt-engineer-file-uploads/h5C6elS7odauR8cpKP3P0rVo6px1/social-images/social-1780782130946-Untitled_presentation.webp" },
-      { name: "twitter:image", content: "https://storage.googleapis.com/gpt-engineer-file-uploads/h5C6elS7odauR8cpKP3P0rVo6px1/social-images/social-1780782130946-Untitled_presentation.webp" },
+      { property: "og:image", content: "https://beyond-medicine.org/images/bm-banner-full.png" },
+      { name: "twitter:image", content: "https://beyond-medicine.org/images/bm-banner-full.png" },
     ],
     links: [
       { rel: "stylesheet", href: appCss },

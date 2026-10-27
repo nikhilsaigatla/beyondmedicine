@@ -2,6 +2,7 @@ import { readFile } from "node:fs/promises";
 import ts from "typescript";
 import { test } from "node:test";
 import assert from "node:assert/strict";
+import { RealtimeClient } from "@supabase/supabase-js";
 
 async function importTs(path, replace = (s) => s) {
   const source = replace(await readFile(path, "utf8"));
@@ -23,6 +24,89 @@ const notification = await importTs("src/lib/portal/notifications.server.ts", (s
       "const getServerConfig=()=>globalThis.portalTestConfig;",
     ),
 );
+
+test("notification consumers and effect remounts do not reuse subscribed realtime channels", async () => {
+  const realtime = new RealtimeClient("wss://example.invalid/socket", {
+    params: { apikey: "test-only-key" },
+  });
+  const effects = [];
+  const removals = [];
+  const invalidations = [];
+  let userId = "member-one";
+  globalThis.portalNotificationHookTest = {
+    useCurrentUser: () => ({ data: userId ? { user: { id: userId } } : null }),
+    useQuery: (options) => options,
+    useQueryClient: () => ({
+      invalidateQueries: async (options) => invalidations.push(options),
+    }),
+    useEffect: (setup) => effects.push(setup),
+    supabase: {
+      channel(name) {
+        // Use the installed SDK's topic reuse and listener validation, without a socket.
+        const channel = realtime.channel(name);
+        channel.subscribe = () => {
+          channel.state = "joined";
+          return channel;
+        };
+        return channel;
+      },
+      removeChannel(channel) {
+        // Keep cleanup pending to exercise a remount before unsubscribe finishes.
+        return new Promise((resolve) => {
+          removals.push({ channel, finish: () => resolve("ok") });
+        });
+      },
+    },
+  };
+  try {
+    const { usePortalNotifications } = await importTs(
+      "src/hooks/use-portal-notifications.ts",
+      (source) =>
+        source.replace(/^import .*;\r?\n/gm, "") +
+        "\nconst { useCurrentUser, useQuery, useQueryClient, useEffect, supabase } = globalThis.portalNotificationHookTest;",
+    );
+    const mount = () => {
+      usePortalNotifications();
+      return effects.shift()();
+    };
+    const stopShell = mount();
+    const stopInbox = mount();
+    assert.equal(realtime.getChannels().length, 2);
+    const [shellChannel, inboxChannel] = realtime.getChannels();
+    assert.notEqual(shellChannel.topic, inboxChannel.topic);
+    for (const channel of [shellChannel, inboxChannel]) {
+      const [binding] = channel.bindings.postgres_changes;
+      assert.equal(binding.filter.filter, "user_id=eq.member-one");
+      binding.callback({});
+    }
+    assert.equal(invalidations.length, 2);
+    assert(invalidations.every(({ queryKey }) => queryKey[0] === "portal-notifications"));
+
+    stopInbox();
+    assert.equal(removals[0].channel, inboxChannel);
+    const stopRemountedInbox = mount();
+    assert.equal(realtime.getChannels().length, 3);
+    stopRemountedInbox();
+    stopShell();
+    assert.equal(removals[2].channel, shellChannel);
+
+    userId = "member-two";
+    const stopOtherUser = mount();
+    const otherChannel = realtime.getChannels()[3];
+    assert.equal(otherChannel.bindings.postgres_changes[0].filter.filter, "user_id=eq.member-two");
+    stopOtherUser();
+
+    userId = null;
+    assert.equal(mount(), undefined);
+    assert.equal(realtime.getChannels().length, 4);
+    assert.equal(new Set(realtime.getChannels().map(({ topic }) => topic)).size, 4);
+    assert.equal(removals.length, 4);
+  } finally {
+    for (const removal of removals) removal.finish();
+    for (const channel of realtime.getChannels()) channel.teardown();
+    delete globalThis.portalNotificationHookTest;
+  }
+});
 test("calendar files use UTC, escape text, fold UTF-8 safely, and have stable UIDs", () => {
   const entry = {
     id: "test-123",

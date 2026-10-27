@@ -316,25 +316,17 @@ Visitors should immediately feel that Beyond Medicine is a serious, professional
 
 After this prompt, I will provide the website content, leadership information, resources, and organizational details that should be incorporated into the final design.
 
-This project was built with [Lovable](https://lovable.dev).
-
-**Live app**: https://beyondmedicine.lovable.app
-
-## Build with Lovable
-
-Continue developing this project in the [Lovable editor](https://lovable.dev/projects/b01f85b8-ac20-4ad5-a209-de8d5a86c816).
-
-- **Ship faster**: describe what you want to build and Lovable handles the code.
-- **Stay in sync**: every change made in Lovable is committed straight to this repository.
-- **Full ownership**: this code is yours. Push to `main` on GitHub and your changes sync back into Lovable, ready for your next prompt.
+**Live app**: https://beyond-medicine.org
 
 ## Development
 
-Prefer working locally? You need Node.js and npm — [install with nvm](https://github.com/nvm-sh/nvm#installing-and-updating).
+Use Node.js 22 or newer and npm. Copy `.env.example` to `.env` and configure the required values before starting the app.
 
 ```sh
 git clone <this-repository-url>
 cd <repository-name>
-npm i
+npm ci
 npm run dev
 ```
+
+The development server runs at `http://localhost:8080`. Vite uses the standard TanStack Start, React, Tailwind CSS, and Nitro plugins directly. Run `npm run build` for a production build and `npm run preview` to preview it locally. Nitro detects supported hosting platforms and accepts an explicit target through `NITRO_PRESET`.
