@@ -140,7 +140,7 @@ const targetUserSchema = z.object({ targetUserId: z.string().uuid() });
 
 export const suspendMember = createServerFn({ method: "POST" })
   .middleware([requireSupabaseAuth])
-  .inputValidator(targetUserSchema)
+  .validator(targetUserSchema)
   .handler(async ({ data, context }) => {
     const { supabaseAdmin } = await import("@/integrations/supabase/client.server");
     await assertCanActOn(context.userId, data.targetUserId, ROLE_RANK.officer);
@@ -161,7 +161,7 @@ export const suspendMember = createServerFn({ method: "POST" })
 
 export const reactivateMember = createServerFn({ method: "POST" })
   .middleware([requireSupabaseAuth])
-  .inputValidator(targetUserSchema)
+  .validator(targetUserSchema)
   .handler(async ({ data, context }) => {
     const { supabaseAdmin } = await import("@/integrations/supabase/client.server");
     await assertCanActOn(context.userId, data.targetUserId, ROLE_RANK.officer);
@@ -182,7 +182,7 @@ export const reactivateMember = createServerFn({ method: "POST" })
 
 export const deleteMember = createServerFn({ method: "POST" })
   .middleware([requireSupabaseAuth])
-  .inputValidator(targetUserSchema)
+  .validator(targetUserSchema)
   .handler(async ({ data, context }) => {
     const { supabaseAdmin } = await import("@/integrations/supabase/client.server");
     // Deletion is the most destructive action, so it's restricted to super_admin regardless of the actor's own rank.

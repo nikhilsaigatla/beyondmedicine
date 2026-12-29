@@ -7,6 +7,7 @@ import {
   useRouterState,
   HeadContent,
   Scripts,
+  type ErrorComponentProps,
 } from "@tanstack/react-router";
 import { useEffect, type ReactNode } from "react";
 
@@ -40,7 +41,7 @@ function NotFoundComponent() {
   );
 }
 
-function ErrorComponent({ error, reset }: { error: Error; reset: () => void }) {
+function ErrorComponent({ error, reset }: ErrorComponentProps) {
   console.error(error);
   const router = useRouter();
 
@@ -60,7 +61,7 @@ function ErrorComponent({ error, reset }: { error: Error; reset: () => void }) {
           >
             <summary className="cursor-pointer font-medium">Development error details</summary>
             <pre className="mt-2 max-h-64 overflow-auto whitespace-pre-wrap break-words text-xs">
-              {error.stack || error.message || String(error)}
+              {error instanceof Error ? error.stack || error.message : String(error)}
             </pre>
           </details>
         )}

@@ -5,7 +5,7 @@ import { z } from "zod";
 // the Supabase profiles table (service role, bypasses RLS) — used to give
 // signup users an authoritative answer instead of guessing from auth errors.
 export const checkEmailRegistered = createServerFn({ method: "POST" })
-  .inputValidator(z.object({ email: z.string().email() }))
+  .validator(z.object({ email: z.string().email() }))
   .handler(async ({ data }) => {
     const { supabaseAdmin } = await import("@/integrations/supabase/client.server");
     const email = data.email.trim().toLowerCase();
