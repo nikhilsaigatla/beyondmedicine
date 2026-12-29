@@ -17,7 +17,7 @@ export function CourseDetailsEditor({
   const [busy, setBusy] = useState(false);
   return (
     <Card className="p-6">
-      <details>
+      <details open>
         <summary className="cursor-pointer font-medium">Edit course title and description</summary>
         <form
           className="mt-4 space-y-3"
@@ -59,6 +59,7 @@ export function CourseAdministration() {
   const [course, setCourse] = useState("");
   const [student, setStudent] = useState("");
   const [moveFrom, setMoveFrom] = useState("");
+  const [selectedCourse, setSelectedCourse] = useState("");
   const [busy, setBusy] = useState(false);
   const query = useQuery({
     queryKey: ["course-administration"],
@@ -103,7 +104,7 @@ export function CourseAdministration() {
   if (!me?.isOfficer) return null;
   return (
     <Card className="space-y-4 p-6">
-      <h2 className="font-display text-2xl">Officer course and cohort management</h2>
+      <h2 className="font-display text-xl">Course and cohort management</h2>
       {query.error && (
         <p role="alert" className="text-destructive">
           Could not load course administration.
@@ -178,17 +179,33 @@ export function CourseAdministration() {
         </label>
         <Button disabled={busy || query.isLoading}>Enroll or move member</Button>
       </form>
-      {query.data?.courses.map((c) => (
-        <CourseRow
-          key={c.id}
-          course={c}
-          profiles={query.data!.profiles}
-          mentorIds={query.data!.mentors.map((r) => r.user_id)}
-          enrollments={query.data!.enrollments.filter((e) => e.course_id === c.id)}
-          busy={busy}
-          act={act}
-        />
-      ))}
+      <label className="block space-y-1 text-sm">
+        Course to manage
+        <select
+          className="h-10 w-full rounded-md border bg-background px-3"
+          value={selectedCourse || query.data?.courses[0]?.id || ""}
+          onChange={(event) => setSelectedCourse(event.target.value)}
+        >
+          {query.data?.courses.map((course) => (
+            <option key={course.id} value={course.id}>
+              {course.title}
+            </option>
+          ))}
+        </select>
+      </label>
+      {query.data?.courses
+        .filter((c) => c.id === (selectedCourse || query.data?.courses[0]?.id))
+        .map((c) => (
+          <CourseRow
+            key={c.id}
+            course={c}
+            profiles={query.data!.profiles}
+            mentorIds={query.data!.mentors.map((r) => r.user_id)}
+            enrollments={query.data!.enrollments.filter((e) => e.course_id === c.id)}
+            busy={busy}
+            act={act}
+          />
+        ))}
     </Card>
   );
 }
@@ -220,7 +237,7 @@ function CourseRow({
     cohort: c.cohort,
   });
   return (
-    <details className="rounded-xl border p-4">
+    <details open className="rounded-xl border p-4">
       <summary className="cursor-pointer font-medium">
         {c.title} · {c.cohort} · {enrollments.length} enrolled
       </summary>
@@ -277,7 +294,7 @@ function CourseRow({
         </label>
         <Button disabled={busy}>Save course</Button>
       </form>
-      <ul className="mt-4 divide-y">
+      <ul className="mt-4 max-h-48 divide-y overflow-y-auto">
         {enrollments.map((e) => (
           <li key={e.id} className="flex items-center justify-between gap-3 py-2 text-sm">
             <span>{profiles.find((p) => p.id === e.student_id)?.full_name || e.student_id}</span>

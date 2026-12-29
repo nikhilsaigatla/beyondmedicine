@@ -23,6 +23,7 @@ export function CourseWork({ assignment: a, canManage }: { assignment: Work; can
   const qc = useQueryClient();
   const [busy, setBusy] = useState(false);
   const [editing, setEditing] = useState(false);
+  const [reviewId, setReviewId] = useState("");
   const [form, setForm] = useState({
     title: a.title,
     description: a.description || "",
@@ -128,21 +129,30 @@ export function CourseWork({ assignment: a, canManage }: { assignment: Work; can
     toast.success("Assignment updated");
   }
   return (
-    <div className="mt-4 space-y-3 border-t pt-4">
-      {a.resource_links?.map((l) => (
-        <a
-          key={l}
-          className="block break-all text-sm text-primary underline"
-          target="_blank"
-          rel="noreferrer"
-          href={/^https?:\/\//i.test(l) ? l : "#"}
-        >
-          {l}
-        </a>
-      ))}
-      {a.resource_paths?.map((p) => (
-        <FileLink key={p} path={p} bucket="course-resources" />
-      ))}
+    <div className="space-y-3">
+      {!!(a.resource_links?.length || a.resource_paths?.length) && (
+        <details className="rounded-lg border p-3">
+          <summary className="cursor-pointer text-sm font-medium">
+            Resources ({(a.resource_links?.length || 0) + (a.resource_paths?.length || 0)})
+          </summary>
+          <div className="mt-2 max-h-32 space-y-2 overflow-auto">
+            {a.resource_links?.map((l) => (
+              <a
+                key={l}
+                className="block break-all text-sm text-primary underline"
+                target="_blank"
+                rel="noreferrer"
+                href={/^https?:\/\//i.test(l) ? l : "#"}
+              >
+                {l}
+              </a>
+            ))}
+            {a.resource_paths?.map((p) => (
+              <FileLink key={p} path={p} bucket="course-resources" />
+            ))}
+          </div>
+        </details>
+      )}
       {submissions.error && (
         <p role="alert" className="text-destructive">
           Could not load submissions.
@@ -151,7 +161,7 @@ export function CourseWork({ assignment: a, canManage }: { assignment: Work; can
       {canManage ? (
         <>
           <Button variant="outline" size="sm" onClick={() => setEditing(!editing)}>
-            Edit instructions and deadline
+            {editing ? "Back to submissions" : "Edit instructions and deadline"}
           </Button>
           {editing && (
             <form
@@ -228,16 +238,38 @@ export function CourseWork({ assignment: a, canManage }: { assignment: Work; can
               <Button disabled={busy}>Save assignment</Button>
             </form>
           )}
-          <details>
-            <summary className="cursor-pointer text-sm font-medium">
-              Review submissions ({submissions.data?.length || 0})
-            </summary>
-            <div className="mt-3 space-y-3">
-              {submissions.data?.map((s) => (
-                <SubmissionReview key={s.id} submission={s} busy={busy} act={act} />
-              ))}
-            </div>
-          </details>
+          {!editing && (
+            <section className="space-y-3">
+              <label className="block space-y-1 text-sm">
+                Review submissions ({submissions.data?.length || 0})
+                <select
+                  aria-label="Submission to review"
+                  className="h-10 w-full rounded-md border bg-background px-3"
+                  value={reviewId || submissions.data?.[0]?.id || ""}
+                  onChange={(event) => setReviewId(event.target.value)}
+                >
+                  {!submissions.data?.length && <option value="">No submissions yet</option>}
+                  {submissions.data?.map((submission, index) => (
+                    <option key={submission.id} value={submission.id}>
+                      Submission {index + 1} ·{" "}
+                      {new Date(submission.submitted_at).toLocaleDateString()}
+                      {submission.grade ? " · Graded" : " · Needs review"}
+                    </option>
+                  ))}
+                </select>
+              </label>
+              {submissions.data
+                ?.filter((submission) => submission.id === (reviewId || submissions.data?.[0]?.id))
+                .map((submission) => (
+                  <SubmissionReview
+                    key={submission.id}
+                    submission={submission}
+                    busy={busy}
+                    act={act}
+                  />
+                ))}
+            </section>
+          )}
         </>
       ) : (
         <>
@@ -388,6 +420,8 @@ export function CourseDiscussion({
   const { data: me } = useCurrentUser();
   const qc = useQueryClient();
   const [form, setForm] = useState({ title: "", body: "", kind: "discussion" });
+  const [composing, setComposing] = useState(false);
+  const [selectedPost, setSelectedPost] = useState("");
   const [busy, setBusy] = useState(false);
   const posts = useQuery({
     queryKey: ["course-posts", courseId],
@@ -403,14 +437,21 @@ export function CourseDiscussion({
     },
   });
   return (
-    <Card className="space-y-4 p-6">
-      <h2 className="font-display text-2xl">Course announcements, discussions, and resources</h2>
+    <Card className="space-y-4 p-4">
+      <div className="flex items-center justify-between gap-3">
+        <h2 className="font-display text-xl">Conversations & resources</h2>
+        {canManage && (
+          <Button size="sm" variant="outline" onClick={() => setComposing(!composing)}>
+            {composing ? "Back to posts" : "New post"}
+          </Button>
+        )}
+      </div>
       {posts.error && (
         <p role="alert" className="text-destructive">
           Could not load discussions.
         </p>
       )}
-      {canManage && (
+      {canManage && composing && (
         <form
           className="space-y-3"
           onSubmit={async (e) => {
@@ -422,6 +463,7 @@ export function CourseDiscussion({
                 .insert({ ...form, course_id: courseId, author_id: me!.user.id });
               if (error) throw error;
               setForm({ ...form, title: "", body: "" });
+              setComposing(false);
               void qc.invalidateQueries({ queryKey: ["course-posts"] });
             } catch (e) {
               toast.error(e instanceof Error ? e.message : "Could not publish");
@@ -461,9 +503,26 @@ export function CourseDiscussion({
           <Button disabled={busy}>Publish to course</Button>
         </form>
       )}
-      {posts.data?.map((p) => (
-        <DiscussionPost key={p.id} post={p} canManage={canManage} />
-      ))}
+      {!composing && !!posts.data?.length && (
+        <label className="block space-y-1 text-sm">
+          Choose a conversation
+          <select
+            className="h-10 w-full rounded-md border bg-background px-3"
+            value={selectedPost || posts.data[0]?.id || ""}
+            onChange={(event) => setSelectedPost(event.target.value)}
+          >
+            {posts.data.map((post) => (
+              <option key={post.id} value={post.id}>
+                {post.title}
+              </option>
+            ))}
+          </select>
+        </label>
+      )}
+      {!composing &&
+        posts.data
+          ?.filter((p) => p.id === (selectedPost || posts.data?.[0]?.id))
+          .map((p) => <DiscussionPost key={p.id} post={p} canManage={canManage} />)}
       {posts.data?.length === 0 && (
         <p className="text-sm text-muted-foreground">No course discussions yet.</p>
       )}
@@ -564,15 +623,17 @@ function DiscussionPost({
         <ReactMarkdown>{p.body}</ReactMarkdown>
       </div>
       {replies.error && <p role="alert">Could not load replies.</p>}
-      {replies.data?.map((r) => (
-        <div key={r.id} className="rounded-lg bg-muted p-3 text-sm">
-          <span className="text-xs text-muted-foreground">
-            {r.author_id === me?.user.id ? "You" : "Course member"} ·{" "}
-            {new Date(r.created_at).toLocaleString()}
-          </span>
-          <p className="mt-1 whitespace-pre-wrap">{r.body}</p>
-        </div>
-      ))}
+      <div className="max-h-48 space-y-2 overflow-y-auto" aria-label="Conversation replies">
+        {replies.data?.map((r) => (
+          <div key={r.id} className="rounded-lg bg-muted p-3 text-sm">
+            <span className="text-xs text-muted-foreground">
+              {r.author_id === me?.user.id ? "You" : "Course member"} ·{" "}
+              {new Date(r.created_at).toLocaleString()}
+            </span>
+            <p className="mt-1 whitespace-pre-wrap">{r.body}</p>
+          </div>
+        ))}
+      </div>
       <form
         onSubmit={async (e) => {
           e.preventDefault();

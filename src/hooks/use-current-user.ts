@@ -8,6 +8,7 @@ import {
   type PositionTitle,
 } from "@/lib/portal/labels";
 import { isLocalAdminMode } from "@/lib/local-admin";
+import { getProfileAvatarUrl } from "@/lib/portal/profile-avatar";
 import { getRolePreview, type RolePreview } from "@/lib/portal/role-preview";
 
 export interface CurrentUserData {
@@ -112,7 +113,12 @@ export function useCurrentUser() {
         : "incomplete" | "pending" | "approved" | "rejected";
       return {
         user,
-        profile: profileRes.data as CurrentUserData["profile"],
+        profile: profileRes.data
+          ? {
+              ...profileRes.data,
+              avatar_url: getProfileAvatarUrl(profileRes.data.avatar_url) ?? null,
+            }
+          : null,
         application: appRes.data
           ? {
               user_id: appRes.data.user_id,

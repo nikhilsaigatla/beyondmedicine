@@ -1,5 +1,5 @@
 import { createFileRoute, useNavigate } from "@tanstack/react-router";
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { useQuery, useQueryClient } from "@tanstack/react-query";
 import { supabase } from "@/integrations/supabase/client";
 import { useCurrentUser, type CurrentUserData } from "@/hooks/use-current-user";
@@ -51,6 +51,10 @@ function CompleteRegistration() {
   const qc = useQueryClient();
   const [step, setStep] = useState(0);
   const [submitted, setSubmitted] = useState(false);
+  const hydratedUser = useRef<string | null>(null);
+  const draftRequest = useRef<Promise<unknown> | null>(null);
+  const [draftError, setDraftError] = useState("");
+  const [submitting, setSubmitting] = useState(false);
   const applicantPreview = isLocalAdminMode() && getRolePreview() === "applicant";
   const [form, setForm] = useState({
     full_name: "",
@@ -99,6 +103,8 @@ function CompleteRegistration() {
       navigate({ to: "/portal", replace: true });
       return;
     }
+    if (!me || !existingFetched || hydratedUser.current === me.user.id) return;
+    hydratedUser.current = me.user.id;
     if (existing) {
       setForm((f) => ({
         ...f,
@@ -118,23 +124,40 @@ function CompleteRegistration() {
         research_experience_details: existing.research_experience_details ?? "",
         cohort_preference: existing.cohort_preference ?? "Beginner",
       }));
+    } else {
+      setForm((current) => ({
+        ...current,
+        full_name: me.profile?.full_name ?? "",
+        email: me.user.email ?? "",
+        time_zone: Intl.DateTimeFormat().resolvedOptions().timeZone,
+      }));
     }
-  }, [applicantPreview, existing, me, navigate, qc]);
+  }, [applicantPreview, existing, existingFetched, me, navigate, qc]);
 
   useEffect(() => {
-    if (!me || !existingFetched || submitted) return;
+    if (!me || !existingFetched || submitted || submitting || hydratedUser.current !== me.user.id)
+      return;
     if (
       !applicantPreview &&
-      (!me.application ||
-        !["incomplete", "rejected"].includes(me.application.status) ||
+      ((me.application && !["incomplete", "rejected"].includes(me.application.status)) ||
         (existing?.status && !["incomplete", "rejected"].includes(existing.status)))
     )
       return;
     const t = setTimeout(() => {
-      supabase.from("applications").upsert({ user_id: me.user.id, ...form, status: "incomplete" });
+      draftRequest.current = Promise.resolve(
+        supabase
+          .from("applications")
+          .upsert({ user_id: me.user.id, ...form, status: "incomplete" }),
+      ).then(({ error }) => {
+        setDraftError(
+          error
+            ? "Your draft could not be saved. Your changes are still on this screen; please try again."
+            : "",
+        );
+      });
     }, 800);
     return () => clearTimeout(t);
-  }, [applicantPreview, existing?.status, existingFetched, form, me, submitted]);
+  }, [applicantPreview, existing?.status, existingFetched, form, me, submitted, submitting]);
 
   const [smsConsent, setSmsConsent] = useState(false);
   const totalInterests = form.interests.length + form.custom_interests.length;
@@ -150,51 +173,59 @@ function CompleteRegistration() {
   }
 
   async function submit() {
-    if (!me) return;
+    if (!me || submitting) return;
     if (!form.full_name || !form.country || !form.school || !form.email || totalInterests < 3) {
       toast.error(
         "Please complete required fields (name, country, school, email, at least 3 interests).",
       );
       return;
     }
-    if (smsConsent) {
-      if (!/^\+[1-9][0-9]{7,14}$/.test(form.phone)) {
-        toast.error("Use an international phone number, such as +12025550123.");
+    setSubmitting(true);
+    try {
+      await draftRequest.current;
+      if (smsConsent) {
+        if (!/^\+[1-9][0-9]{7,14}$/.test(form.phone)) {
+          toast.error("Use an international phone number, such as +12025550123.");
+          return;
+        }
+        const pref = await supabase
+          .from("notification_preferences")
+          .upsert({ user_id: me.user.id, sms_enabled: true, phone: form.phone });
+        if (pref.error) {
+          toast.error(pref.error.message);
+          return;
+        }
+      }
+      const { error } = await supabase.from("applications").upsert({
+        user_id: me.user.id,
+        ...form,
+        status: "pending",
+        submitted_at: new Date().toISOString(),
+      });
+      if (error) {
+        toast.error(error.message);
         return;
       }
-      const pref = await supabase
-        .from("notification_preferences")
-        .upsert({ user_id: me.user.id, sms_enabled: true, phone: form.phone });
-      if (pref.error) {
-        toast.error(pref.error.message);
-        return;
-      }
+      setSubmitted(true);
+      await qc.cancelQueries({ queryKey: ["current-user", me.user.id] });
+      qc.setQueryData<CurrentUserData | null>(["current-user", me.user.id], (current) =>
+        current
+          ? {
+              ...current,
+              application: { status: "pending" },
+              hasFullAccess: applicantPreview ? false : current.isSuperAdmin,
+            }
+          : current,
+      );
+      await qc.invalidateQueries({ queryKey: ["my-application", me.user.id] });
+      await qc.invalidateQueries({ queryKey: ["current-user", me.user.id] });
+      toast.success("Application submitted!");
+      navigate({ to: "/portal", replace: true });
+    } catch (error) {
+      toast.error(error instanceof Error ? error.message : "Could not submit your application.");
+    } finally {
+      setSubmitting(false);
     }
-    const { error } = await supabase.from("applications").upsert({
-      user_id: me.user.id,
-      ...form,
-      status: "pending",
-      submitted_at: new Date().toISOString(),
-    });
-    if (error) {
-      toast.error(error.message);
-      return;
-    }
-    setSubmitted(true);
-    await qc.cancelQueries({ queryKey: ["current-user", me.user.id] });
-    qc.setQueryData<CurrentUserData | null>(["current-user", me.user.id], (current) =>
-      current
-        ? {
-            ...current,
-            application: { status: "pending" },
-            hasFullAccess: applicantPreview ? false : current.isSuperAdmin,
-          }
-        : current,
-    );
-    await qc.invalidateQueries({ queryKey: ["my-application", me.user.id] });
-    await qc.invalidateQueries({ queryKey: ["current-user", me.user.id] });
-    toast.success("Application submitted!");
-    navigate({ to: "/portal", replace: true });
   }
 
   return (
@@ -205,6 +236,11 @@ function CompleteRegistration() {
           Step {step + 1} of {STEPS.length}: {STEPS[step]}. Your progress saves automatically.
         </p>
         <Progress value={((step + 1) / STEPS.length) * 100} className="mt-3" />
+        {draftError && (
+          <p role="alert" className="mt-2 text-sm text-destructive">
+            {draftError}
+          </p>
+        )}
       </div>
 
       <Card className="p-6 space-y-4">
@@ -489,7 +525,9 @@ function CompleteRegistration() {
         {step < STEPS.length - 1 ? (
           <Button onClick={() => setStep(step + 1)}>Continue</Button>
         ) : (
-          <Button onClick={submit}>Submit application</Button>
+          <Button disabled={submitting || !existingFetched} onClick={submit}>
+            {submitting ? "Submitting…" : "Submit application"}
+          </Button>
         )}
       </div>
     </div>

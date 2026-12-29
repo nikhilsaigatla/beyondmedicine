@@ -67,3 +67,8 @@ test("registration and example actions initialize with the installed Start API",
     assert.equal(actions[name].method, "POST");
   }
 });
+test("the authenticated password-code endpoint initializes with the installed Start API", async () => {
+  const actions = await importServerFunctions("src/lib/api/account.functions.ts");
+  assert.equal(typeof actions.requestPasswordVerificationCode, "function");
+  assert.equal(actions.requestPasswordVerificationCode.method, "POST");
+});

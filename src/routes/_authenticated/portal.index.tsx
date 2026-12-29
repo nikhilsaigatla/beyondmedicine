@@ -1,4 +1,7 @@
 import { CohortDashboardCard } from "@/components/portal/cohort-dashboard-card";
+import { DashboardProfileCard } from "@/components/portal/dashboard-profile-card";
+import { NotificationInbox } from "@/components/portal/notification-center";
+import { RegistrationGate } from "@/components/portal/registration-gate";
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { useQuery, useQueryClient } from "@tanstack/react-query";
 import { useMemo, useState } from "react";
@@ -459,9 +462,18 @@ function Dashboard() {
       : recentCourseNotifications;
   const canSeeDivisionProgress = !!me?.isOfficer;
 
+  if (me && !me.hasFullAccess)
+    return (
+      <div className="mx-auto max-w-3xl space-y-6">
+        <RegistrationGate status={me.application?.status ?? "incomplete"} />
+        <section id="notifications">
+          <NotificationInbox />
+        </section>
+      </div>
+    );
+
   return (
     <div className="mx-auto max-w-6xl space-y-6">
-      <CohortDashboardCard />
       <div>
         <p className="text-xs font-medium uppercase tracking-[0.22em] text-muted-foreground">
           Welcome back
@@ -470,6 +482,11 @@ function Dashboard() {
         <p className="mt-1 text-sm text-muted-foreground">{positionLabel}</p>
       </div>
 
+      <DashboardProfileCard />
+      <section id="notifications" className="scroll-mt-6">
+        <NotificationInbox />
+      </section>
+      <CohortDashboardCard />
       <CourseworkNotificationsCard
         isMentor={!!me?.isMentor}
         items={courseworkItems}

@@ -5,29 +5,32 @@ import {
 } from "@/components/portal/course-administration";
 import { createFileRoute, useNavigate } from "@tanstack/react-router";
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
-import { useMemo, useState } from "react";
+import { useEffect, useMemo, useRef, useState } from "react";
+import ReactMarkdown from "react-markdown";
+import {
+  Dialog,
+  DialogContent,
+  DialogHeader,
+  DialogTitle,
+  DialogDescription,
+} from "@/components/ui/dialog";
 import { z } from "zod";
 import {
+  ChevronLeft,
+  ChevronRight,
+  Inbox,
   BookOpen,
-  CalendarClock,
-  CheckCircle2,
   ClipboardList,
   Eye,
   EyeOff,
   FileQuestion,
   FileText,
   GraduationCap,
-  Layers,
   LibraryBig,
   MessagesSquare,
-  Pencil,
   Plus,
-  Save,
   Search,
-  Send,
-  Sparkles,
   Trash2,
-  Users,
 } from "lucide-react";
 import { toast } from "sonner";
 import { supabase } from "@/integrations/supabase/client";
@@ -37,7 +40,6 @@ import { Card } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
-import { Label } from "@/components/ui/label";
 import { Textarea } from "@/components/ui/textarea";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import {
@@ -268,6 +270,9 @@ function CoursesPage() {
   const [courseForm, setCourseForm] = useState(emptyCourseForm);
   const [builderKind, setBuilderKind] = useState<ContentKind>("assignment");
   const [builderForm, setBuilderForm] = useState(emptyBuilderForm);
+  const [dialog, setDialog] = useState<
+    "course" | "content" | "edit" | "discussion" | "manage" | "details" | null
+  >(null);
 
   const coursesQuery = useQuery({
     queryKey: ["courses-workspace", me?.user.id],
@@ -391,8 +396,6 @@ function CoursesPage() {
     assignmentsQuery.error ??
     enrollmentsQuery.error ??
     submissionsQuery.error;
-  const activeMeta = sectionMeta[activeSection];
-  const ActiveIcon = activeMeta.icon;
 
   const createCourseMutation = useMutation({
     mutationFn: async () => {
@@ -408,6 +411,7 @@ function CoursesPage() {
     },
     onSuccess: () => {
       toast.success("Course created");
+      setDialog(null);
       setCourseForm(emptyCourseForm);
       qc.invalidateQueries({ queryKey: ["courses-workspace"] });
     },
@@ -439,6 +443,7 @@ function CoursesPage() {
     },
     onSuccess: () => {
       toast.success(`${builderCopy[builderKind].noun} created`);
+      setDialog(null);
       setBuilderForm((current) => ({ ...emptyBuilderForm, course_id: current.course_id }));
       qc.invalidateQueries({ queryKey: ["course-workspace-assignments"] });
       qc.invalidateQueries({ queryKey: ["dashboard-coursework"] });
@@ -494,6 +499,7 @@ function CoursesPage() {
   }
 
   function startBuilder(kind: ContentKind, courseId?: string) {
+    setDialog("content");
     setBuilderKind(kind);
     setBuilderForm((current) => ({
       ...current,
@@ -527,724 +533,727 @@ function CoursesPage() {
   }
 
   return (
-    <div className="mx-auto max-w-7xl space-y-6">
-      <div className="flex flex-col gap-4 lg:flex-row lg:items-end lg:justify-between">
-        <div>
-          <p className="text-xs font-medium uppercase tracking-[0.22em] text-muted-foreground">
-            {activeMeta.eyebrow}
-          </p>
-          <h1 className="mt-2 flex items-center gap-3 font-display text-4xl text-ink">
-            <ActiveIcon className="h-8 w-8 text-primary" />
-            {activeMeta.title}
-          </h1>
-          <p className="mt-1 max-w-2xl text-sm text-muted-foreground">{activeMeta.description}</p>
+    <div className="mx-auto flex h-full min-h-0 max-w-7xl flex-col gap-3" data-course-workspace>
+      <header className="flex shrink-0 flex-wrap items-center justify-between gap-3">
+        <div className="flex items-center gap-3">
+          <div className="rounded-xl bg-primary/10 p-2 text-primary">
+            <BookOpen className="h-5 w-5" />
+          </div>
+          <div>
+            <h1 className="font-display text-2xl text-ink">Courses</h1>
+            <p className="text-xs text-muted-foreground">
+              {courses.length} courses · {assignments.length} learning items · {myOpenItems.length}{" "}
+              open
+            </p>
+          </div>
         </div>
-        <div className="flex flex-wrap gap-2">
-          <Button variant="outline" className="gap-2" onClick={() => startBuilder("assignment")}>
-            <Plus className="h-4 w-4" />
-            Assignment
-          </Button>
-          <Button className="gap-2" onClick={() => startBuilder("quiz")}>
-            <Sparkles className="h-4 w-4" />
-            New content
-          </Button>
+        <div className="flex min-w-0 items-center gap-2">
+          <select
+            aria-label="Selected course"
+            className="h-9 min-w-0 max-w-52 rounded-lg border bg-background px-3 text-sm"
+            value={selectedCourse?.id ?? ""}
+            onChange={(event) => chooseCourse(event.target.value)}
+          >
+            {!courses.length && <option value="">No courses assigned</option>}
+            {courses.map((course) => (
+              <option key={course.id} value={course.id}>
+                {course.title}
+              </option>
+            ))}
+          </select>
+          <Select
+            value=""
+            onValueChange={(action) => {
+              if (action === "content")
+                startBuilder(
+                  activeSection === "quizzes"
+                    ? "quiz"
+                    : activeSection === "discussions"
+                      ? "discussion"
+                      : activeSection === "articles"
+                        ? "article"
+                        : activeSection === "papers"
+                          ? "paper"
+                          : "assignment",
+                );
+              else setDialog(action as typeof dialog);
+            }}
+          >
+            <SelectTrigger className="h-9 w-28">
+              <SelectValue placeholder="Actions" />
+            </SelectTrigger>
+            <SelectContent>
+              {selectedCourse && <SelectItem value="details">Course details</SelectItem>}
+              {selectedCourse && <SelectItem value="discussion">Course conversations</SelectItem>}
+              {canManageSelectedCourse && (
+                <SelectItem value="content">Create learning item</SelectItem>
+              )}
+              {canManageSelectedCourse && <SelectItem value="edit">Edit course</SelectItem>}
+              {canAuthor && <SelectItem value="course">Create a course</SelectItem>}
+              {me?.isOfficer && <SelectItem value="manage">Manage enrollments</SelectItem>}
+            </SelectContent>
+          </Select>
         </div>
-      </div>
-
+      </header>
       {dashboardError && (
-        <Card className="border-destructive/30 bg-destructive/5 p-4 text-sm text-destructive">
-          Could not load courses: {getErrorMessage(dashboardError)}
-        </Card>
+        <div
+          role="alert"
+          className="shrink-0 rounded-lg border border-destructive/30 p-2 text-sm text-destructive"
+        >
+          Could not load courses: {getErrorMessage(dashboardError)}{" "}
+          <Button
+            size="sm"
+            variant="ghost"
+            onClick={() => void qc.invalidateQueries({ queryKey: ["courses-workspace"] })}
+          >
+            Retry
+          </Button>
+        </div>
       )}
-
-      <div className="grid gap-4 md:grid-cols-4">
-        <MetricCard icon={LibraryBig} label="Courses" value={courses.length} />
-        <MetricCard icon={ClipboardList} label="Coursework" value={assignments.length} />
-        <MetricCard icon={CalendarClock} label="Open for me" value={myOpenItems.length} />
-        <MetricCard icon={Send} label="Submissions" value={submissions.length} />
-      </div>
-
-      <Tabs value={activeSection} onValueChange={(value) => changeSection(value as CourseSection)}>
-        <TabsList className="h-auto flex-wrap justify-start">
-          {courseSections.map((section) => (
-            <TabsTrigger key={section} value={section}>
-              {sectionMeta[section].label}
-            </TabsTrigger>
-          ))}
-        </TabsList>
-
-        <TabsContent value="overview" className="space-y-5">
-          <div className="grid gap-5 lg:grid-cols-[minmax(0,1fr)_360px]">
-            <div className="space-y-4">
+      <nav
+        aria-label="Course sections"
+        className="flex shrink-0 gap-1 overflow-x-auto rounded-xl border bg-background p-1"
+      >
+        {courseSections.map((section) => {
+          const Icon = sectionMeta[section].icon;
+          return (
+            <button
+              key={section}
+              type="button"
+              aria-current={activeSection === section ? "page" : undefined}
+              onClick={() => changeSection(section)}
+              className={cn(
+                "flex min-w-max flex-1 items-center justify-center gap-2 rounded-lg px-3 py-2 text-xs font-medium transition-colors",
+                activeSection === section
+                  ? "bg-primary text-primary-foreground"
+                  : "text-muted-foreground hover:bg-muted",
+              )}
+            >
+              <Icon className="h-4 w-4" />
+              {section === "overview" ? "My courses" : sectionMeta[section].label}
+            </button>
+          );
+        })}
+      </nav>
+      {activeSection === "overview" ? (
+        <div className="grid min-h-0 flex-1 gap-3 md:grid-cols-[minmax(0,1fr)_minmax(0,1fr)]">
+          <Card className="flex min-h-0 flex-col overflow-hidden">
+            <div className="shrink-0 border-b p-3">
               <div className="relative">
-                <Search className="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-muted-foreground" />
+                <Search className="absolute left-3 top-3 h-4 w-4 text-muted-foreground" />
                 <Input
+                  aria-label="Search courses"
                   value={query}
                   onChange={(event) => setQuery(event.target.value)}
-                  className="pl-9"
-                  placeholder="Search courses, mentors, or research topics"
+                  className="h-10 pl-9"
+                  placeholder="Find a course or mentor…"
                 />
               </div>
-
-              <div className="grid gap-4 md:grid-cols-2 xl:grid-cols-3">
-                {filteredCourses.map((course) => {
-                  const mentor = mentorById.get(course.mentor_id);
-                  const courseAssignments = assignments.filter(
-                    (assignment) => assignment.course_id === course.id,
-                  );
-                  const courseEnrollmentCount = enrollments.filter(
-                    (enrollment) => enrollment.course_id === course.id,
-                  ).length;
-                  const selected = selectedCourse?.id === course.id;
-                  return (
-                    <button
-                      key={course.id}
-                      type="button"
-                      onClick={() => chooseCourse(course.id)}
-                      className={cn(
-                        "rounded-lg border bg-background p-5 text-left transition hover:border-primary/60 hover:shadow-sm",
-                        selected ? "border-primary ring-2 ring-primary/15" : "border-border",
-                      )}
-                    >
-                      <div className="mb-4 flex items-start justify-between gap-3">
-                        <div className="rounded-lg border border-primary/20 bg-primary/10 p-2 text-primary">
-                          <BookOpen className="h-5 w-5" />
-                        </div>
-                        <Badge variant="outline">{courseAssignments.length} items</Badge>
-                      </div>
-                      <h2 className="font-display text-xl text-ink">{course.title}</h2>
-                      <p className="mt-1 text-xs text-muted-foreground">
-                        Mentor: {mentor?.full_name || mentor?.email || "Assigned mentor"}
-                      </p>
-                      {course.description && (
-                        <p className="mt-3 line-clamp-3 text-sm leading-relaxed text-muted-foreground">
-                          {course.description}
-                        </p>
-                      )}
-                      <div className="mt-4 flex flex-wrap gap-2">
-                        <Badge variant="secondary">{courseEnrollmentCount} enrolled</Badge>
-                        <Badge variant="outline">
-                          {courseAssignments.filter((item) => item.due_date).length} due dates
-                        </Badge>
-                      </div>
-                    </button>
-                  );
-                })}
-              </div>
-
-              {filteredCourses.length === 0 && (
-                <EmptyState
-                  icon={LibraryBig}
-                  text={
-                    courses.length === 0
-                      ? "No courses available yet. Once a mentor creates or assigns a course, it appears here."
-                      : "No courses match your search."
-                  }
-                />
-              )}
             </div>
-
-            <CourseInspector
+            {coursesQuery.isPending ? (
+              <p role="status" className="p-5 text-sm">
+                Loading your courses…
+              </p>
+            ) : (
+              <ViewportList
+                key={query}
+                items={filteredCourses}
+                empty="No courses match. Your assigned courses will appear here."
+                renderItem={(course) => (
+                  <button
+                    type="button"
+                    aria-pressed={selectedCourse?.id === course.id}
+                    onClick={() => chooseCourse(course.id)}
+                    className={cn(
+                      "flex h-20 w-full items-center gap-3 rounded-lg border p-3 text-left transition-colors",
+                      selectedCourse?.id === course.id
+                        ? "border-primary bg-primary/5"
+                        : "border-transparent hover:bg-muted",
+                    )}
+                  >
+                    <BookOpen className="h-5 w-5 shrink-0 text-primary" />
+                    <span className="min-w-0 flex-1">
+                      <span className="block truncate text-sm font-medium">{course.title}</span>
+                      <span className="block truncate text-xs text-muted-foreground">
+                        {mentorById.get(course.mentor_id)?.full_name || "Assigned mentor"} ·{" "}
+                        {course.cohort}
+                      </span>
+                      <span className="block text-xs text-muted-foreground">
+                        {assignments.filter((item) => item.course_id === course.id).length} learning
+                        items
+                      </span>
+                    </span>
+                    <ChevronRight className="h-4 w-4 shrink-0" />
+                  </button>
+                )}
+              />
+            )}
+            <div className="shrink-0 border-t p-3 md:hidden">
+              <Button
+                className="w-full"
+                disabled={!selectedCourse}
+                onClick={() => setDialog("details")}
+              >
+                Open selected course
+              </Button>
+            </div>
+          </Card>
+          <div className="hidden min-h-0 md:flex">
+            <CourseSummary
               course={selectedCourse}
               mentor={selectedCourse ? mentorById.get(selectedCourse.mentor_id) : undefined}
               assignments={selectedCourseAssignments}
               enrollmentCount={selectedCourseEnrollmentCount}
-              canAuthor={canManageSelectedCourse}
               onSection={changeSection}
-              onCreate={startBuilder}
+              onConversation={() => setDialog("discussion")}
             />
           </div>
-        </TabsContent>
-
-        <TabsContent value="assignments">
-          <WorkspaceSection
-            kind="assignment"
-            canAuthor={canManageSelectedCourse}
-            courses={courses}
-            selectedCourse={selectedCourse}
-            assignments={assignments}
-            submissions={submissions}
-            builderKind={builderKind}
-            setBuilderKind={setBuilderKind}
-            builderForm={builderForm}
-            setBuilderForm={setBuilderForm}
-            onSubmit={() => createContentMutation.mutate()}
-            isSaving={createContentMutation.isPending}
-            onToggleVisibility={(assignment) =>
-              toggleAssignmentVisibilityMutation.mutate(assignment)
-            }
-            onDelete={confirmDeleteAssignment}
-            isManagingAssignment={
-              toggleAssignmentVisibilityMutation.isPending || deleteAssignmentMutation.isPending
-            }
-          />
-        </TabsContent>
-
-        <TabsContent value="quizzes">
-          <WorkspaceSection
-            kind="quiz"
-            canAuthor={canManageSelectedCourse}
-            courses={courses}
-            selectedCourse={selectedCourse}
-            assignments={assignments}
-            submissions={submissions}
-            builderKind={builderKind}
-            setBuilderKind={setBuilderKind}
-            builderForm={builderForm}
-            setBuilderForm={setBuilderForm}
-            onSubmit={() => createContentMutation.mutate()}
-            isSaving={createContentMutation.isPending}
-            onToggleVisibility={(assignment) =>
-              toggleAssignmentVisibilityMutation.mutate(assignment)
-            }
-            onDelete={confirmDeleteAssignment}
-            isManagingAssignment={
-              toggleAssignmentVisibilityMutation.isPending || deleteAssignmentMutation.isPending
-            }
-          />
-        </TabsContent>
-
-        <TabsContent value="discussions">
-          <WorkspaceSection
-            kind="discussion"
-            canAuthor={canManageSelectedCourse}
-            courses={courses}
-            selectedCourse={selectedCourse}
-            assignments={assignments}
-            submissions={submissions}
-            builderKind={builderKind}
-            setBuilderKind={setBuilderKind}
-            builderForm={builderForm}
-            setBuilderForm={setBuilderForm}
-            onSubmit={() => createContentMutation.mutate()}
-            isSaving={createContentMutation.isPending}
-            onToggleVisibility={(assignment) =>
-              toggleAssignmentVisibilityMutation.mutate(assignment)
-            }
-            onDelete={confirmDeleteAssignment}
-            isManagingAssignment={
-              toggleAssignmentVisibilityMutation.isPending || deleteAssignmentMutation.isPending
-            }
-          />
-        </TabsContent>
-
-        <TabsContent value="articles">
-          <WorkspaceSection
-            kind="article"
-            canAuthor={canManageSelectedCourse}
-            courses={courses}
-            selectedCourse={selectedCourse}
-            assignments={assignments}
-            submissions={submissions}
-            builderKind={builderKind}
-            setBuilderKind={setBuilderKind}
-            builderForm={builderForm}
-            setBuilderForm={setBuilderForm}
-            onSubmit={() => createContentMutation.mutate()}
-            isSaving={createContentMutation.isPending}
-            onToggleVisibility={(assignment) =>
-              toggleAssignmentVisibilityMutation.mutate(assignment)
-            }
-            onDelete={confirmDeleteAssignment}
-            isManagingAssignment={
-              toggleAssignmentVisibilityMutation.isPending || deleteAssignmentMutation.isPending
-            }
-          />
-        </TabsContent>
-
-        <TabsContent value="papers">
-          <WorkspaceSection
-            kind="paper"
-            canAuthor={canManageSelectedCourse}
-            courses={courses}
-            selectedCourse={selectedCourse}
-            assignments={assignments}
-            submissions={submissions}
-            builderKind={builderKind}
-            setBuilderKind={setBuilderKind}
-            builderForm={builderForm}
-            setBuilderForm={setBuilderForm}
-            onSubmit={() => createContentMutation.mutate()}
-            isSaving={createContentMutation.isPending}
-            onToggleVisibility={(assignment) =>
-              toggleAssignmentVisibilityMutation.mutate(assignment)
-            }
-            onDelete={confirmDeleteAssignment}
-            isManagingAssignment={
-              toggleAssignmentVisibilityMutation.isPending || deleteAssignmentMutation.isPending
-            }
-          />
-        </TabsContent>
-      </Tabs>
-
-      {selectedCourse && canManageSelectedCourse && (
-        <CourseDetailsEditor key={selectedCourse.id} course={selectedCourse} />
-      )}
-      {selectedCourse && (
-        <CourseDiscussion
-          key={selectedCourse.id}
-          courseId={selectedCourse.id}
-          canManage={!!me?.isOfficer || selectedCourse.mentor_id === me?.user.id}
+        </div>
+      ) : (
+        <LearningWorkspace
+          key={activeSection + selectedCourse?.id}
+          kind={
+            activeSection === "quizzes"
+              ? "quiz"
+              : activeSection === "discussions"
+                ? "discussion"
+                : activeSection === "articles"
+                  ? "article"
+                  : activeSection === "papers"
+                    ? "paper"
+                    : "assignment"
+          }
+          course={selectedCourse}
+          assignments={selectedCourseAssignments}
+          submissions={submissions}
+          canManage={canManageSelectedCourse}
+          onCreate={() =>
+            startBuilder(
+              activeSection === "quizzes"
+                ? "quiz"
+                : activeSection === "discussions"
+                  ? "discussion"
+                  : activeSection === "articles"
+                    ? "article"
+                    : activeSection === "papers"
+                      ? "paper"
+                      : "assignment",
+            )
+          }
+          onVisibility={(assignment) => toggleAssignmentVisibilityMutation.mutate(assignment)}
+          onDelete={confirmDeleteAssignment}
+          busy={toggleAssignmentVisibilityMutation.isPending || deleteAssignmentMutation.isPending}
         />
       )}
-      {me?.isOfficer && <CourseAdministration />}
-      {canAuthor && (
-        <Card className="p-6">
-          <div className="mb-4 flex flex-col gap-1">
-            <h2 className="font-display text-xl text-ink">Create a course</h2>
-            <p className="text-sm text-muted-foreground">
-              Mentors can create a course here, then add coursework from any course section.
-            </p>
+
+      <WorkspaceDialog
+        title={
+          dialog === "course"
+            ? "Create a course"
+            : dialog === "content"
+              ? builderCopy[builderKind].title
+              : dialog === "edit"
+                ? "Edit course"
+                : dialog === "manage"
+                  ? "Course membership"
+                  : dialog === "discussion"
+                    ? "Course conversations"
+                    : selectedCourse?.title || "Course details"
+        }
+        open={!!dialog}
+        onClose={() => setDialog(null)}
+      >
+        {dialog === "details" && (
+          <div className="h-[min(65dvh,500px)]">
+            <CourseSummary
+              course={selectedCourse}
+              mentor={selectedCourse ? mentorById.get(selectedCourse.mentor_id) : undefined}
+              assignments={selectedCourseAssignments}
+              enrollmentCount={selectedCourseEnrollmentCount}
+              onSection={(section) => {
+                changeSection(section);
+                setDialog(null);
+              }}
+              onConversation={() => setDialog("discussion")}
+            />
           </div>
+        )}
+        {dialog === "edit" && selectedCourse && canManageSelectedCourse && (
+          <CourseDetailsEditor key={selectedCourse.id} course={selectedCourse} />
+        )}
+        {dialog === "discussion" && selectedCourse && (
+          <CourseDiscussion
+            key={selectedCourse.id}
+            courseId={selectedCourse.id}
+            canManage={canManageSelectedCourse}
+          />
+        )}
+        {dialog === "manage" && me?.isOfficer && <CourseAdministration />}
+        {dialog === "course" && canAuthor && (
           <form
-            className="grid gap-4 md:grid-cols-[1fr_1.4fr_auto]"
+            className="space-y-4"
             onSubmit={(event) => {
               event.preventDefault();
               createCourseMutation.mutate();
             }}
           >
-            <div>
-              <Label htmlFor="course-title">Title</Label>
+            <label className="block space-y-1 text-sm">
+              Course title
               <Input
-                id="course-title"
+                required
                 value={courseForm.title}
                 onChange={(event) =>
                   setCourseForm((current) => ({ ...current, title: event.target.value }))
                 }
-                placeholder="Research Methods Studio"
               />
-            </div>
-            <div>
-              <Label htmlFor="course-description">Description</Label>
-              <Input
-                id="course-description"
+            </label>
+            <label className="block space-y-1 text-sm">
+              Description
+              <Textarea
+                rows={4}
                 value={courseForm.description}
                 onChange={(event) =>
                   setCourseForm((current) => ({ ...current, description: event.target.value }))
                 }
-                placeholder="Evidence appraisal, study design, and manuscript prep"
               />
-            </div>
-            <div className="flex items-end">
-              <Button
-                type="submit"
-                className="w-full gap-2"
-                disabled={createCourseMutation.isPending}
-              >
-                <Save className="h-4 w-4" />
-                Create
-              </Button>
-            </div>
+            </label>
+            <Button disabled={createCourseMutation.isPending}>
+              {createCourseMutation.isPending ? "Creating…" : "Create course"}
+            </Button>
           </form>
-        </Card>
-      )}
+        )}
+        {dialog === "content" && canManageSelectedCourse && (
+          <form
+            className="grid gap-4 sm:grid-cols-2"
+            onSubmit={(event) => {
+              event.preventDefault();
+              createContentMutation.mutate();
+            }}
+          >
+            <label className="block space-y-1 text-sm">
+              Item type
+              <select
+                className="h-10 w-full rounded-md border bg-background px-3"
+                value={builderKind}
+                onChange={(event) => setBuilderKind(event.target.value as ContentKind)}
+              >
+                {(Object.keys(builderCopy) as ContentKind[]).map((kind) => (
+                  <option key={kind} value={kind}>
+                    {builderCopy[kind].noun}
+                  </option>
+                ))}
+              </select>
+            </label>
+            <label className="block space-y-1 text-sm">
+              Course
+              <select
+                required
+                className="h-10 w-full rounded-md border bg-background px-3"
+                value={builderForm.course_id || selectedCourse?.id || ""}
+                onChange={(event) =>
+                  setBuilderForm((current) => ({ ...current, course_id: event.target.value }))
+                }
+              >
+                {courses
+                  .filter((course) => me?.isOfficer || course.mentor_id === me?.user.id)
+                  .map((course) => (
+                    <option key={course.id} value={course.id}>
+                      {course.title}
+                    </option>
+                  ))}
+              </select>
+            </label>
+            <label className="block space-y-1 text-sm sm:col-span-2">
+              Title
+              <Input
+                required
+                value={builderForm.title}
+                onChange={(event) =>
+                  setBuilderForm((current) => ({ ...current, title: event.target.value }))
+                }
+              />
+            </label>
+            <label className="block space-y-1 text-sm">
+              Due date
+              <Input
+                type="datetime-local"
+                value={builderForm.due_date}
+                onChange={(event) =>
+                  setBuilderForm((current) => ({ ...current, due_date: event.target.value }))
+                }
+              />
+            </label>
+            <label className="block space-y-1 text-sm">
+              Publication
+              <select
+                className="h-10 w-full rounded-md border bg-background px-3"
+                value={builderForm.status}
+                onChange={(event) =>
+                  setBuilderForm((current) => ({
+                    ...current,
+                    status: event.target.value as AssignmentStatus,
+                  }))
+                }
+              >
+                <option value="hidden">Draft</option>
+                <option value="published">Published</option>
+              </select>
+            </label>
+            <label className="block space-y-1 text-sm sm:col-span-2">
+              {builderCopy[builderKind].bodyLabel}
+              <Textarea
+                rows={4}
+                value={builderForm.description}
+                placeholder={builderCopy[builderKind].placeholder}
+                onChange={(event) =>
+                  setBuilderForm((current) => ({ ...current, description: event.target.value }))
+                }
+              />
+            </label>
+            <Button disabled={createContentMutation.isPending}>
+              {createContentMutation.isPending
+                ? "Creating…"
+                : "Create " + builderCopy[builderKind].noun.toLowerCase()}
+            </Button>
+          </form>
+        )}
+      </WorkspaceDialog>
     </div>
   );
 }
 
-function WorkspaceSection({
-  kind,
-  canAuthor,
-  courses,
-  selectedCourse,
-  assignments,
-  submissions,
-  builderKind,
-  setBuilderKind,
-  builderForm,
-  setBuilderForm,
-  onSubmit,
-  isSaving,
-  onToggleVisibility,
-  onDelete,
-  isManagingAssignment,
+function WorkspaceDialog({
+  title,
+  open,
+  onClose,
+  children,
 }: {
-  kind: ContentKind;
-  canAuthor: boolean;
-  courses: Course[];
-  selectedCourse?: Course;
-  assignments: Assignment[];
-  submissions: Submission[];
-  builderKind: ContentKind;
-  setBuilderKind: (value: ContentKind) => void;
-  builderForm: typeof emptyBuilderForm;
-  setBuilderForm: React.Dispatch<React.SetStateAction<typeof emptyBuilderForm>>;
-  onSubmit: () => void;
-  isSaving: boolean;
-  onToggleVisibility: (assignment: Assignment) => void;
-  onDelete: (assignment: Assignment) => void;
-  isManagingAssignment: boolean;
+  title: string;
+  open: boolean;
+  onClose: () => void;
+  children: React.ReactNode;
 }) {
-  const visibleItems = assignments.filter((assignment) => {
-    if (selectedCourse && assignment.course_id !== selectedCourse.id) return false;
-    if (!canAuthor && getAssignmentStatus(assignment) === "hidden") return false;
-    return kind === "assignment" ? true : getContentKind(assignment) === kind;
-  });
-  const copy = builderCopy[kind];
-  const activeCopy = builderCopy[builderKind];
-
   return (
-    <div className="grid gap-5 lg:grid-cols-[minmax(0,1fr)_400px]">
-      <Card className="p-6">
-        <div className="mb-4 flex flex-wrap items-start justify-between gap-3">
-          <div>
-            <h2 className="font-display text-xl text-ink">
-              {selectedCourse ? selectedCourse.title : copy.noun}
-            </h2>
-            <p className="mt-1 text-sm text-muted-foreground">
-              {selectedCourse
-                ? `${copy.noun} workspace for the selected course.`
-                : "Choose or create a course to focus the workspace."}
-            </p>
-          </div>
-          <Badge variant="secondary">{visibleItems.length} items</Badge>
-        </div>
+    <Dialog
+      open={open}
+      onOpenChange={(value) => {
+        if (!value) onClose();
+      }}
+    >
+      <DialogContent className="flex max-h-[calc(100dvh_-_2rem)] w-[calc(100%_-_2rem)] max-w-3xl flex-col overflow-hidden p-0">
+        <DialogHeader className="shrink-0 border-b p-4 pr-12">
+          <DialogTitle>{title}</DialogTitle>
+          <DialogDescription className="sr-only">
+            View and manage the selected course content.
+          </DialogDescription>
+        </DialogHeader>
+        <div className="min-h-0 overflow-y-auto overscroll-contain p-4">{children}</div>
+      </DialogContent>
+    </Dialog>
+  );
+}
 
-        <div className="space-y-3">
-          {visibleItems.map((assignment) => {
-            const itemKind = getContentKind(assignment);
-            const status = getAssignmentStatus(assignment);
-            const submitted = submissions.filter(
-              (submission) => submission.assignment_id === assignment.id,
-            ).length;
-            return (
-              <div key={assignment.id} className="rounded-lg border border-border p-4">
-                <div className="flex flex-wrap items-start justify-between gap-3">
-                  <div className="min-w-0">
-                    <div className="flex flex-wrap items-center gap-2">
-                      <p className="font-medium text-ink">{assignment.title}</p>
-                      <Badge variant="outline">{builderCopy[itemKind].noun}</Badge>
-                      {status === "hidden" && <Badge variant="secondary">Hidden</Badge>}
-                    </div>
-                    <p className="mt-1 text-xs text-muted-foreground">
-                      {formatDate(assignment.due_date)}
-                    </p>
-                  </div>
-                  <div className="flex flex-wrap items-center gap-2">
-                    <Badge variant={submitted > 0 ? "secondary" : "outline"}>
-                      {submitted} submitted
-                    </Badge>
-                    {canAuthor && (
-                      <>
-                        <Button
-                          type="button"
-                          size="sm"
-                          variant="outline"
-                          className="gap-2"
-                          disabled={isManagingAssignment}
-                          onClick={() => onToggleVisibility(assignment)}
-                        >
-                          {status === "published" ? (
-                            <EyeOff className="h-4 w-4" />
-                          ) : (
-                            <Eye className="h-4 w-4" />
-                          )}
-                          {status === "published" ? "Hide" : "Publish"}
-                        </Button>
-                        <Button
-                          type="button"
-                          size="sm"
-                          variant="outline"
-                          className="gap-2 text-destructive hover:text-destructive"
-                          disabled={isManagingAssignment}
-                          onClick={() => onDelete(assignment)}
-                        >
-                          <Trash2 className="h-4 w-4" />
-                          Delete
-                        </Button>
-                      </>
-                    )}
-                  </div>
-                </div>
-                {assignment.description && (
-                  <p className="mt-3 whitespace-pre-wrap text-sm leading-relaxed text-muted-foreground">
-                    {assignment.description}
-                  </p>
-                )}
-                <CourseWork
-                  key={assignment.id + assignment.due_date + assignment.description}
-                  assignment={assignment}
-                  canManage={canAuthor}
-                />
-              </div>
-            );
-          })}
-          {visibleItems.length === 0 && (
-            <EmptyState icon={Layers} text={`No ${copy.noun.toLowerCase()} items yet.`} />
-          )}
+function ViewportList<T extends { id: string }>({
+  items,
+  renderItem,
+  empty,
+}: {
+  items: T[];
+  renderItem: (item: T) => React.ReactNode;
+  empty: string;
+}) {
+  const ref = useRef<HTMLDivElement>(null);
+  const [page, setPage] = useState(0);
+  const [capacity, setCapacity] = useState(3);
+  useEffect(() => {
+    if (!ref.current) return;
+    const observer = new ResizeObserver(([entry]) =>
+      setCapacity(Math.max(1, Math.floor(entry.contentRect.height / 88))),
+    );
+    observer.observe(ref.current);
+    return () => observer.disconnect();
+  }, []);
+  const pageCount = Math.max(1, Math.ceil(items.length / capacity));
+  const currentPage = Math.min(page, pageCount - 1);
+  return (
+    <div className="flex min-h-0 flex-1 flex-col">
+      <div ref={ref} className="min-h-0 flex-1 overflow-y-auto p-2">
+        <div className="space-y-2">
+          {items.slice(currentPage * capacity, (currentPage + 1) * capacity).map((item) => (
+            <div key={item.id}>{renderItem(item)}</div>
+          ))}
         </div>
-      </Card>
-
-      <Card className="p-6">
-        <div className="mb-4">
-          <h2 className="font-display text-xl text-ink">{activeCopy.title}</h2>
-          <p className="mt-1 text-sm text-muted-foreground">{activeCopy.prompt}</p>
-        </div>
-        {!canAuthor && (
-          <div className="mb-4 rounded-lg border border-border bg-muted p-3 text-sm text-muted-foreground">
-            Students can view coursework here. Mentor accounts can create and manage new items.
+        {!items.length && (
+          <div className="grid h-full place-items-center p-4 text-center text-sm text-muted-foreground">
+            <div>
+              <Inbox className="mx-auto mb-3 h-8 w-8 opacity-40" />
+              {empty}
+            </div>
           </div>
         )}
-        <form
-          className="space-y-4"
-          onSubmit={(event) => {
-            event.preventDefault();
-            onSubmit();
-          }}
-        >
-          <div>
-            <Label>Item type</Label>
-            <Select
-              value={builderKind}
-              onValueChange={(value) => {
-                const next = value as ContentKind;
-                setBuilderKind(next);
-                setBuilderForm((current) => ({
-                  ...current,
-                  description: current.description || builderCopy[next].template,
-                }));
-              }}
-            >
-              <SelectTrigger>
-                <SelectValue />
-              </SelectTrigger>
-              <SelectContent>
-                {(Object.keys(builderCopy) as ContentKind[]).map((item) => (
-                  <SelectItem key={item} value={item}>
-                    {builderCopy[item].noun}
-                  </SelectItem>
-                ))}
-              </SelectContent>
-            </Select>
-          </div>
-          <div>
-            <Label>Course</Label>
-            <Select
-              value={builderForm.course_id || selectedCourse?.id || ""}
-              onValueChange={(value) =>
-                setBuilderForm((current) => ({ ...current, course_id: value }))
-              }
-              disabled={!canAuthor}
-            >
-              <SelectTrigger>
-                <SelectValue placeholder="Choose course" />
-              </SelectTrigger>
-              <SelectContent>
-                {courses.map((course) => (
-                  <SelectItem key={course.id} value={course.id}>
-                    {course.title}
-                  </SelectItem>
-                ))}
-              </SelectContent>
-            </Select>
-          </div>
-          <label className="block text-sm">
-            Publication status
-            <select
-              disabled={!canAuthor}
-              className="ml-2 rounded border bg-background p-2"
-              value={builderForm.status}
-              onChange={(e) =>
-                setBuilderForm((current) => ({
-                  ...current,
-                  status: e.target.value as AssignmentStatus,
-                }))
-              }
-            >
-              <option value="hidden">Draft</option>
-              <option value="published">Published</option>
-            </select>
-          </label>
-          <div>
-            <Label htmlFor="builder-title">Title</Label>
-            <Input
-              id="builder-title"
-              value={builderForm.title}
-              disabled={!canAuthor}
-              onChange={(event) =>
-                setBuilderForm((current) => ({ ...current, title: event.target.value }))
-              }
-              placeholder={`${activeCopy.noun} title`}
-            />
-          </div>
-          <div>
-            <Label htmlFor="builder-due">Due date</Label>
-            <Input
-              id="builder-due"
-              type="datetime-local"
-              value={builderForm.due_date}
-              disabled={!canAuthor}
-              onChange={(event) =>
-                setBuilderForm((current) => ({ ...current, due_date: event.target.value }))
-              }
-            />
-          </div>
-          <div>
-            <Label htmlFor="builder-description">{activeCopy.bodyLabel}</Label>
-            <Textarea
-              id="builder-description"
-              className="min-h-40"
-              value={builderForm.description}
-              disabled={!canAuthor}
-              onChange={(event) =>
-                setBuilderForm((current) => ({ ...current, description: event.target.value }))
-              }
-              placeholder={activeCopy.placeholder}
-            />
-          </div>
-          <Button type="submit" className="w-full gap-2" disabled={!canAuthor || isSaving}>
-            <Pencil className="h-4 w-4" />
-            Create {activeCopy.noun.toLowerCase()}
+      </div>
+      <div className="flex h-12 shrink-0 items-center justify-between border-t px-3 text-xs text-muted-foreground">
+        <span>
+          {items.length} items · {currentPage + 1} / {pageCount}
+        </span>
+        <div className="flex gap-1">
+          <Button
+            aria-label="Previous page"
+            size="sm"
+            variant="ghost"
+            disabled={currentPage === 0}
+            onClick={() => setPage(currentPage - 1)}
+          >
+            <ChevronLeft className="h-4 w-4" />
           </Button>
-        </form>
-      </Card>
+          <Button
+            aria-label="Next page"
+            size="sm"
+            variant="ghost"
+            disabled={currentPage === pageCount - 1}
+            onClick={() => setPage(currentPage + 1)}
+          >
+            <ChevronRight className="h-4 w-4" />
+          </Button>
+        </div>
+      </div>
     </div>
   );
 }
 
-function CourseInspector({
+function CourseSummary({
   course,
   mentor,
   assignments,
   enrollmentCount,
-  canAuthor,
   onSection,
-  onCreate,
+  onConversation,
 }: {
   course?: Course;
   mentor?: ProfileSummary;
   assignments: Assignment[];
   enrollmentCount: number;
-  canAuthor: boolean;
   onSection: (section: CourseSection) => void;
-  onCreate: (kind: ContentKind, courseId?: string) => void;
+  onConversation: () => void;
 }) {
-  if (!course) {
+  if (!course)
     return (
-      <Card className="p-6">
-        <EmptyState icon={BookOpen} text="Select a course to open its workspace." />
+      <Card className="grid h-full w-full place-items-center p-6 text-center text-sm text-muted-foreground">
+        Select a course to explore its workspace.
       </Card>
     );
-  }
-
-  const nextItems = assignments
-    .filter(
-      (assignment) =>
-        getAssignmentStatus(assignment) === "published" &&
-        (!assignment.due_date || new Date(assignment.due_date).getTime() >= Date.now()),
-    )
-    .slice(0, 4);
-
   return (
-    <Card className="p-6">
-      <div className="border-b border-border pb-4">
-        <p className="text-xs font-medium uppercase tracking-[0.16em] text-muted-foreground">
-          Selected course
+    <Card className="flex h-full min-h-0 w-full flex-col overflow-hidden">
+      <div className="shrink-0 border-b p-4">
+        <Badge variant="secondary">{course.cohort} cohort</Badge>
+        <h2 className="mt-2 truncate font-display text-xl">{course.title}</h2>
+        <p className="text-xs text-muted-foreground">
+          {mentor?.full_name || "Assigned mentor"} · {enrollmentCount} members ·{" "}
+          {assignments.length} items
         </p>
-        <h2 className="mt-2 font-display text-2xl text-ink">{course.title}</h2>
-        <Badge variant="outline" className="mt-2">
-          {course.cohort} cohort
-        </Badge>
-        <p className="mt-1 text-sm text-muted-foreground">
-          {mentor?.full_name || mentor?.email || "Assigned mentor"}
+      </div>
+      <div className="min-h-0 flex-1 overflow-auto p-4">
+        <p className="whitespace-pre-wrap text-sm text-muted-foreground">
+          {course.description ||
+            "Your learning materials, coursework, and conversations in one place."}
         </p>
-        {course.description && (
-          <p className="mt-3 text-sm leading-relaxed text-muted-foreground">{course.description}</p>
-        )}
-      </div>
-
-      <div className="grid grid-cols-2 gap-3 py-5">
-        <MiniStat label="Members" value={enrollmentCount} />
-        <MiniStat label="Items" value={assignments.length} />
-      </div>
-
-      <div className="space-y-2">
-        <Button
-          variant="outline"
-          className="w-full justify-start gap-2"
-          onClick={() => onSection("assignments")}
-        >
-          <ClipboardList className="h-4 w-4" />
-          Open assignments
-        </Button>
-        <Button
-          variant="outline"
-          className="w-full justify-start gap-2"
-          onClick={() => onCreate("quiz", course.id)}
-          disabled={!canAuthor}
-        >
-          <FileQuestion className="h-4 w-4" />
-          Build quiz
-        </Button>
-        <Button
-          variant="outline"
-          className="w-full justify-start gap-2"
-          onClick={() => onCreate("paper", course.id)}
-          disabled={!canAuthor}
-        >
-          <GraduationCap className="h-4 w-4" />
-          Add paper milestone
-        </Button>
-      </div>
-
-      <div className="mt-6">
-        <h3 className="mb-3 font-medium text-ink">Next up</h3>
-        <div className="space-y-2">
-          {nextItems.map((assignment) => (
-            <div key={assignment.id} className="rounded-lg border border-border p-3">
-              <p className="text-sm font-medium text-ink">{assignment.title}</p>
-              <p className="text-xs text-muted-foreground">{formatDate(assignment.due_date)}</p>
-            </div>
-          ))}
-          {nextItems.length === 0 && (
-            <p className="text-sm text-muted-foreground">No upcoming coursework yet.</p>
-          )}
+        <div className="mt-4 grid grid-cols-2 gap-2">
+          {courseSections
+            .filter((section) => section !== "overview")
+            .map((section) => {
+              const Icon = sectionMeta[section].icon;
+              return (
+                <Button
+                  key={section}
+                  variant="outline"
+                  className="justify-start gap-2"
+                  onClick={() => onSection(section)}
+                >
+                  <Icon className="h-4 w-4" />
+                  <span className="truncate text-xs">{sectionMeta[section].label}</span>
+                </Button>
+              );
+            })}
         </div>
+      </div>
+      <div className="shrink-0 border-t p-3">
+        <Button className="w-full gap-2" variant="outline" onClick={onConversation}>
+          <MessagesSquare className="h-4 w-4" />
+          Course conversations
+        </Button>
       </div>
     </Card>
   );
 }
 
-function MetricCard({
-  icon: Icon,
-  label,
-  value,
+function LearningWorkspace({
+  kind,
+  course,
+  assignments,
+  submissions,
+  canManage,
+  onCreate,
+  onVisibility,
+  onDelete,
+  busy,
 }: {
-  icon: typeof BookOpen;
-  label: string;
-  value: number;
+  kind: ContentKind;
+  course?: Course;
+  assignments: Assignment[];
+  submissions: Submission[];
+  canManage: boolean;
+  onCreate: () => void;
+  onVisibility: (assignment: Assignment) => void;
+  onDelete: (assignment: Assignment) => void;
+  busy: boolean;
 }) {
-  return (
-    <Card className="p-5">
-      <div className="flex items-center justify-between gap-3">
-        <div>
-          <p className="text-xs font-medium uppercase tracking-[0.16em] text-muted-foreground">
-            {label}
-          </p>
-          <p className="mt-2 font-display text-3xl text-ink">{value}</p>
-        </div>
-        <div className="rounded-lg border border-primary/20 bg-primary/10 p-3 text-primary">
-          <Icon className="h-5 w-5" />
-        </div>
-      </div>
-    </Card>
+  const [search, setSearch] = useState("");
+  const [selectedId, setSelectedId] = useState("");
+  const [mobileOpen, setMobileOpen] = useState(false);
+  const [view, setView] = useState("instructions");
+  const items = assignments.filter(
+    (assignment) =>
+      getContentKind(assignment) === kind &&
+      (assignment.title + " " + (assignment.description || ""))
+        .toLowerCase()
+        .includes(search.toLowerCase()),
   );
-}
-
-function MiniStat({ label, value }: { label: string; value: number }) {
-  return (
-    <div className="rounded-lg border border-border p-3">
-      <p className="font-display text-2xl text-ink">{value}</p>
-      <p className="text-xs text-muted-foreground">{label}</p>
+  const selected = items.find((assignment) => assignment.id === selectedId) ?? items[0];
+  const detail = selected ? (
+    <div className="flex h-full min-h-0 flex-col">
+      <div className="shrink-0 border-b p-4">
+        <div className="flex flex-wrap items-center gap-2">
+          <Badge variant="outline">{builderCopy[kind].noun}</Badge>
+          <Badge variant="secondary">
+            {getAssignmentStatus(selected) === "hidden" ? "Draft" : "Published"}
+          </Badge>
+        </div>
+        <h2 className="mt-2 truncate font-display text-xl" title={selected.title}>
+          {selected.title}
+        </h2>
+        <p className="mt-1 text-xs text-muted-foreground">
+          {formatDate(selected.due_date)} ·{" "}
+          {submissions.filter((submission) => submission.assignment_id === selected.id).length}{" "}
+          submitted
+        </p>
+      </div>
+      <Tabs value={view} onValueChange={setView} className="flex min-h-0 flex-1 flex-col">
+        <TabsList className="m-3 shrink-0 self-start">
+          <TabsTrigger value="instructions">Instructions</TabsTrigger>
+          <TabsTrigger value="work">{canManage ? "Review & edit" : "Your work"}</TabsTrigger>
+        </TabsList>
+        <div className="min-h-0 flex-1 overflow-y-auto overscroll-contain px-4 pb-4">
+          <TabsContent value="instructions" className="mt-0">
+            <div className="space-y-3 break-words text-sm leading-relaxed [&_a]:text-primary [&_a]:underline">
+              <ReactMarkdown>{selected.description || "No additional instructions."}</ReactMarkdown>
+            </div>
+          </TabsContent>
+          <TabsContent value="work" className="mt-0">
+            <CourseWork
+              key={selected.id + selected.description + selected.due_date}
+              assignment={selected}
+              canManage={canManage}
+            />
+          </TabsContent>
+        </div>
+      </Tabs>
+      {canManage && (
+        <div className="flex shrink-0 justify-between gap-2 border-t p-3">
+          <Button
+            size="sm"
+            variant="outline"
+            disabled={busy}
+            onClick={() => onVisibility(selected)}
+          >
+            {getAssignmentStatus(selected) === "published" ? (
+              <EyeOff className="mr-2 h-4 w-4" />
+            ) : (
+              <Eye className="mr-2 h-4 w-4" />
+            )}
+            {getAssignmentStatus(selected) === "published" ? "Hide" : "Publish"}
+          </Button>
+          <Button
+            size="sm"
+            variant="ghost"
+            className="text-destructive"
+            disabled={busy}
+            onClick={() => onDelete(selected)}
+          >
+            <Trash2 className="mr-2 h-4 w-4" />
+            Delete
+          </Button>
+        </div>
+      )}
+    </div>
+  ) : (
+    <div className="grid h-full place-items-center p-6 text-center text-sm text-muted-foreground">
+      Choose an item to read its instructions and open your work.
     </div>
   );
-}
-
-function EmptyState({ icon: Icon, text }: { icon: typeof BookOpen; text: string }) {
   return (
-    <div className="rounded-lg border border-dashed border-border p-8 text-center text-sm text-muted-foreground">
-      <Icon className="mx-auto mb-2 h-7 w-7" />
-      {text}
+    <div className="grid min-h-0 flex-1 gap-3 md:grid-cols-[minmax(220px,.85fr)_minmax(0,1.3fr)]">
+      <Card className="flex min-h-0 flex-col overflow-hidden">
+        <div className="shrink-0 space-y-3 border-b p-3">
+          <div className="flex items-center justify-between gap-2">
+            <h2 className="truncate text-sm font-semibold">{course?.title || "Learning items"}</h2>
+            {canManage && (
+              <Button size="sm" className="gap-1" onClick={onCreate}>
+                <Plus className="h-4 w-4" />
+                New
+              </Button>
+            )}
+          </div>
+          <Input
+            aria-label="Search learning items"
+            className="h-9"
+            placeholder={"Search " + builderCopy[kind].noun.toLowerCase() + "…"}
+            value={search}
+            onChange={(event) => setSearch(event.target.value)}
+          />
+        </div>
+        <ViewportList
+          key={search}
+          items={items}
+          empty={"No " + builderCopy[kind].noun.toLowerCase() + " items in this course yet."}
+          renderItem={(assignment) => (
+            <button
+              type="button"
+              aria-pressed={selected?.id === assignment.id}
+              onClick={() => {
+                setSelectedId(assignment.id);
+                setView("instructions");
+                setMobileOpen(window.matchMedia("(max-width: 767px)").matches);
+              }}
+              className={cn(
+                "flex h-20 w-full items-center gap-3 rounded-lg border p-3 text-left",
+                selected?.id === assignment.id
+                  ? "border-primary bg-primary/5"
+                  : "border-transparent hover:bg-muted",
+              )}
+            >
+              <FileText className="h-4 w-4 shrink-0 text-primary" />
+              <span className="min-w-0 flex-1">
+                <span className="block truncate text-sm font-medium">{assignment.title}</span>
+                <span className="mt-1 block truncate text-xs text-muted-foreground">
+                  {formatDate(assignment.due_date)}
+                </span>
+                <span className="block text-xs text-muted-foreground">
+                  {getAssignmentStatus(assignment) === "hidden" ? "Draft" : "Published"}
+                </span>
+              </span>
+              <ChevronRight className="h-4 w-4 shrink-0" />
+            </button>
+          )}
+        />
+      </Card>
+      <Card className="hidden min-h-0 overflow-hidden md:block">{detail}</Card>
+      <WorkspaceDialog
+        title={selected?.title || "Learning item"}
+        open={mobileOpen}
+        onClose={() => setMobileOpen(false)}
+      >
+        <div className="h-[min(70dvh,600px)]">{detail}</div>
+      </WorkspaceDialog>
     </div>
   );
 }

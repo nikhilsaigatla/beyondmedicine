@@ -1,4 +1,3 @@
-import { usePortalNotifications } from "@/hooks/use-portal-notifications";
 import { Link, useNavigate, useRouterState } from "@tanstack/react-router";
 import { useState, type ReactNode } from "react";
 import {
@@ -61,8 +60,6 @@ const courseNav = [
 
 export function PortalShell({ children }: { children: ReactNode }) {
   const { data: me } = useCurrentUser();
-  const notifications = usePortalNotifications();
-  const unreadCount = notifications.data?.filter((n) => !n.read_at).length ?? 0;
   const { data: unreadMessages = 0 } = useQuery({
     queryKey: ["portal-unread-messages", me?.user.id],
     enabled: !!me?.hasFullAccess,
@@ -100,11 +97,12 @@ export function PortalShell({ children }: { children: ReactNode }) {
 
   const nav: NavItem[] = [
     {
-      to: "/portal/notifications",
-      label: `Notifications${unreadCount ? ` (${unreadCount})` : ""}`,
-      icon: MessageSquare,
-      access: "approved",
+      to: "/portal",
+      label: "Dashboard",
+      icon: LayoutDashboard,
+      access: PORTAL_TAB_ACCESS.dashboard,
     },
+
     { to: "/portal/help-desk", label: "Help Desk", icon: MessagesSquare, access: "approved" },
     { to: "/portal/events", label: "Events", icon: CalendarClock, access: "approved" },
     {
@@ -112,12 +110,6 @@ export function PortalShell({ children }: { children: ReactNode }) {
       label: "Cohort Applications",
       icon: GraduationCap,
       access: "approved",
-    },
-    {
-      to: "/portal",
-      label: "Dashboard",
-      icon: LayoutDashboard,
-      access: PORTAL_TAB_ACCESS.dashboard,
     },
     {
       to: "/portal/announcements",
@@ -212,16 +204,19 @@ export function PortalShell({ children }: { children: ReactNode }) {
 
   const isLocalAdminRoute = isLocalAdminMode() && pathname === "/portal/admin";
   const isAdmissionsRoute = pathname === "/portal/admissions";
+  const isCoursesRoute = pathname === "/portal/courses";
   const gateActive =
     !!me &&
     !me.hasFullAccess &&
     !isLocalAdminRoute &&
     !isAdmissionsRoute &&
-    !["/portal/settings", "/portal/notifications"].includes(pathname);
+    !["/portal/settings", "/portal", "/portal/notifications"].includes(pathname);
   const isApplicantPreview = isLocalAdminMode() && getRolePreview() === "applicant";
   const isRegistrationRoute =
     pathname === "/portal/complete-registration" &&
-    (me?.application?.status === "incomplete" || isApplicantPreview);
+    (!me?.application ||
+      ["incomplete", "rejected"].includes(me.application.status) ||
+      isApplicantPreview);
 
   if (me?.profile?.status === "suspended") {
     return (
@@ -251,7 +246,7 @@ export function PortalShell({ children }: { children: ReactNode }) {
   }
 
   return (
-    <div className="flex min-h-screen bg-cream">
+    <div className={`flex bg-cream ${isCoursesRoute ? "h-dvh overflow-hidden" : "min-h-screen"}`}>
       {/* Sidebar */}
       <aside
         className={`fixed inset-y-0 left-0 z-40 flex h-screen w-64 transform flex-col border-r border-border bg-background transition-transform lg:sticky lg:top-0 lg:translate-x-0 ${open ? "translate-x-0" : "-translate-x-full"}`}
@@ -377,6 +372,11 @@ export function PortalShell({ children }: { children: ReactNode }) {
           </div>
         </nav>
         <div className="shrink-0 border-t border-border p-3">
+          {isCoursesRoute && me?.canPreviewRoles && (
+            <div className="mb-2">
+              <RolePreviewSelect compact />
+            </div>
+          )}
           <button
             type="button"
             onClick={() => navigate({ to: "/portal/settings" })}
@@ -416,8 +416,8 @@ export function PortalShell({ children }: { children: ReactNode }) {
       )}
 
       {/* Main */}
-      <div className="flex min-w-0 flex-1 flex-col">
-        <header className="flex h-16 items-center justify-between border-b border-border bg-background px-4 lg:hidden">
+      <div className="flex min-h-0 min-w-0 flex-1 flex-col">
+        <header className="flex h-16 shrink-0 items-center justify-between border-b border-border bg-background px-4 lg:hidden">
           <button onClick={() => setOpen(true)}>
             <Menu className="h-5 w-5" />
           </button>
@@ -427,7 +427,13 @@ export function PortalShell({ children }: { children: ReactNode }) {
           </div>
           <ThemeToggle />
         </header>
-        <main className="flex-1 overflow-y-auto p-6 lg:p-8">
+        <main
+          className={
+            isCoursesRoute
+              ? "min-h-0 flex-1 overflow-hidden p-3 lg:p-5"
+              : "flex-1 overflow-y-auto p-6 lg:p-8"
+          }
+        >
           {gateActive && !isRegistrationRoute ? (
             <RegistrationGate status={me!.application?.status ?? "incomplete"} />
           ) : (
@@ -437,12 +443,12 @@ export function PortalShell({ children }: { children: ReactNode }) {
       </div>
 
       <AnnouncementOverlay />
-      {me?.canPreviewRoles && (
+      {me?.canPreviewRoles && !isCoursesRoute && (
         <div className="fixed right-4 top-4 z-50 rounded-lg border border-border bg-background/95 p-2 shadow-lg backdrop-blur">
           <RolePreviewSelect compact />
         </div>
       )}
-      {!gateActive && (
+      {!gateActive && !isCoursesRoute && (
         <>
           <button
             onClick={() => setBemeOpen(true)}

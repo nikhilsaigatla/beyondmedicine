@@ -11,6 +11,11 @@ import { Input } from "@/components/ui/input";
 
 export function NotificationInbox() {
   const query = usePortalNotifications();
+  const [page, setPage] = useState(0);
+  const [unreadOnly, setUnreadOnly] = useState(false);
+  const items = (query.data ?? []).filter((item) => !unreadOnly || !item.read_at);
+  const unreadCount = query.data?.filter((item) => !item.read_at).length ?? 0;
+  const currentPage = Math.min(page, Math.max(0, Math.ceil(items.length / 5) - 1));
   const qc = useQueryClient();
   async function markRead(id?: string) {
     const user = (await supabase.auth.getUser()).data.user;
@@ -28,19 +33,34 @@ export function NotificationInbox() {
   return (
     <Card className="space-y-4 p-6">
       <div className="flex flex-wrap justify-between gap-3">
-        <h2 className="font-display text-xl">Your notifications</h2>
-        <Button variant="outline" onClick={() => void markRead()}>
+        <h2 className="font-display text-xl">
+          Notifications <span className="text-sm text-muted-foreground">{unreadCount} unread</span>
+        </h2>
+        <Button size="sm" variant="outline" disabled={!unreadCount} onClick={() => void markRead()}>
           Mark all read
         </Button>
       </div>
+      <Button
+        size="sm"
+        variant={unreadOnly ? "default" : "outline"}
+        aria-pressed={unreadOnly}
+        onClick={() => {
+          setUnreadOnly(!unreadOnly);
+          setPage(0);
+        }}
+      >
+        {unreadOnly ? "Show all" : "Unread only"}
+      </Button>
       {query.isLoading && <p role="status">Loading notifications…</p>}
       {query.error && (
         <p role="alert" className="text-destructive">
           Could not load notifications: {query.error.message}
         </p>
       )}
-      {query.data?.length === 0 && <p className="text-muted-foreground">You’re all caught up.</p>}
-      {query.data?.map((n) => (
+      {!query.isLoading && !query.error && items.length === 0 && (
+        <p className="text-muted-foreground">You’re all caught up.</p>
+      )}
+      {items.slice(currentPage * 5, currentPage * 5 + 5).map((n) => (
         <div
           key={n.id}
           className={`rounded-xl border p-4 ${n.read_at ? "" : "border-primary bg-primary/5"}`}
@@ -58,6 +78,29 @@ export function NotificationInbox() {
           </p>
         </div>
       ))}
+      {items.length > 5 && (
+        <div className="flex items-center justify-between gap-2 text-sm">
+          <Button
+            size="sm"
+            variant="outline"
+            disabled={currentPage === 0}
+            onClick={() => setPage(currentPage - 1)}
+          >
+            Previous
+          </Button>
+          <span>
+            {currentPage + 1} / {Math.ceil(items.length / 5)}
+          </span>
+          <Button
+            size="sm"
+            variant="outline"
+            disabled={(currentPage + 1) * 5 >= items.length}
+            onClick={() => setPage(currentPage + 1)}
+          >
+            Next
+          </Button>
+        </div>
+      )}
       <Link to="/portal/settings" className="text-sm text-primary hover:underline">
         Manage email and text preferences
       </Link>
@@ -115,7 +158,7 @@ export function NotificationPreferencesForm() {
       <h2 className="mb-2 font-display text-xl">Email and text notifications</h2>
       <p className="mb-5 text-sm text-muted-foreground">
         Choose how Beyond Medicine contacts you. In-app notifications remain available in your
-        inbox.
+        dashboard.
       </p>
       {query.error && (
         <p role="alert" className="text-destructive">

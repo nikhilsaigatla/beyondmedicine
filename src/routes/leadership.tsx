@@ -1,3 +1,4 @@
+import { getProfileAvatarUrl } from "@/lib/portal/profile-avatar";
 import type { ReactNode } from "react";
 import { motion } from "motion/react";
 import { useQuery } from "@tanstack/react-query";
@@ -331,7 +332,11 @@ function ManagedLeadershipSection() {
                       <FeaturePersonCard
                         name={role.profile?.full_name ?? role.name ?? "To be announced"}
                         title={role.title}
-                        image={role.profile?.avatar_url ?? role.image_url ?? undefined}
+                        image={
+                          role.profile
+                            ? getProfileAvatarUrl(role.profile.avatar_url)
+                            : (role.image_url ?? undefined)
+                        }
                         desc={role.name ? (role.profile?.bio ?? role.description ?? "") : ""}
                       />
                     </div>
@@ -351,7 +356,11 @@ function ManagedLeadershipSection() {
                       key={role.id}
                       name={role.profile?.full_name ?? role.name ?? undefined}
                       title={role.title}
-                      image={role.profile?.avatar_url ?? role.image_url ?? undefined}
+                      image={
+                        role.profile
+                          ? getProfileAvatarUrl(role.profile.avatar_url)
+                          : (role.image_url ?? undefined)
+                      }
                       desc={role.profile?.bio ?? role.description ?? undefined}
                       compact={!isExecutive}
                     />

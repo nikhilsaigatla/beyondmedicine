@@ -39,7 +39,7 @@ export function RegistrationGate({
           Your previous application was not accepted. You can create a new application for review.
         </p>
         <Button asChild size="lg" className="mt-6">
-          <Link to="/portal/complete-registration">Create application</Link>
+          <Link to="/portal/complete-registration">Re-apply for membership</Link>
         </Button>
         {onSignOut && (
           <Button variant="outline" className="mt-3" onClick={onSignOut}>

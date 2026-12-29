@@ -131,6 +131,7 @@ export type PortalTables = {
   >;
 };
 export type PortalFunctions = {
+  portal_claim_password_code: { Args: { _user: string }; Returns: boolean };
   save_admissions_assignment: {
     Args: {
       _assignment: string | null;

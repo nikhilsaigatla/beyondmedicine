@@ -29,6 +29,14 @@ for (const name of (await readdir("supabase/migrations"))
   .filter((n) => n.endsWith(".sql"))
   .sort()) {
   try {
+    if (name === "20261229000000_portal_member_experience.sql") {
+      await db.exec(`
+        INSERT INTO auth.users(id,email,raw_user_meta_data) VALUES
+        ('90000000-0000-4000-8000-000000000001','legacy-google@example.org','{"avatar_url":"https://lh3.googleusercontent.com/provider-photo"}'),
+        ('90000000-0000-4000-8000-000000000002','legacy-upload@example.org','{}');
+        UPDATE profiles SET avatar_url='https://example.supabase.co/storage/v1/object/public/leadership-photos/profiles/90000000-0000-4000-8000-000000000002/photo.png' WHERE id='90000000-0000-4000-8000-000000000002';
+      `);
+    }
     await db.exec(await readFile(`supabase/migrations/${name}`, "utf8"));
   } catch (e) {
     console.error(`Migration failed: ${name}\n${e.message} position ${e.position}`);
@@ -146,6 +154,134 @@ await check("Private contact details are scoped; member directory returns no ema
   assert(dir.length >= 5);
   assert(!("email" in dir[0]));
 });
+await check(
+  "Rejected applicants can save a new draft and resubmit without approving themselves",
+  async () => {
+    for (const next of ["incomplete", "pending"]) {
+      await db.query(
+        "UPDATE applications SET status='rejected',decided_at=now(),decided_by=$1,notes='Prior decision' WHERE user_id=$2",
+        [ids.officer, ids.pending],
+      );
+      await as("pending", async () => {
+        await denied("UPDATE applications SET status='approved' WHERE user_id=$1", [ids.pending]);
+        await denied("UPDATE applications SET notes='Forged decision' WHERE user_id=$1", [
+          ids.pending,
+        ]);
+        const result = await db.query(
+          "UPDATE applications SET status=$1,full_name='Reapplicant' WHERE user_id=$2 RETURNING status,decided_at,decided_by,notes",
+          [next, ids.pending],
+        );
+        assert.equal(result.rows[0].status, next);
+        assert.equal(result.rows[0].decided_at, null);
+        assert.equal(result.rows[0].decided_by, null);
+        assert.equal(result.rows[0].notes, null);
+        if (next === "incomplete")
+          await db.query(
+            "UPDATE applications SET status='pending',submitted_at=now() WHERE user_id=$1",
+            [ids.pending],
+          );
+        await denied("UPDATE applications SET status='approved' WHERE user_id=$1", [ids.pending]);
+        assert.equal((await db.query("SELECT * FROM courses")).rows.length, 0);
+      });
+    }
+    const history = await db.query(
+      "SELECT metadata FROM admin_audit_log WHERE action='APPLICATION_REOPENED' AND target_user_id=$1",
+      [ids.pending],
+    );
+    assert.equal(history.rows.length, 2);
+    assert(history.rows.every((row) => row.metadata.previous_notes === "Prior decision"));
+    await as("learner", () =>
+      denied("UPDATE applications SET status='incomplete' WHERE user_id=$1", [ids.learner]),
+    );
+  },
+);
+await check("Only portal-selected avatars are kept for new and existing accounts", async () => {
+  const existing = (
+    await db.query(
+      "SELECT id,avatar_url FROM profiles WHERE email IN ('legacy-google@example.org','legacy-upload@example.org') ORDER BY email",
+    )
+  ).rows;
+  assert.equal(existing[0].avatar_url, null);
+  assert(existing[1].avatar_url.endsWith("/photo.png"));
+  const user = "90000000-0000-4000-8000-000000000003";
+  await db.query(
+    "INSERT INTO auth.users(id,email,raw_user_meta_data) VALUES($1,'new-google@example.org',$2)",
+    [
+      user,
+      JSON.stringify({
+        avatar_url: "https://lh3.googleusercontent.com/new-google-photo",
+        picture: "https://lh3.googleusercontent.com/another-photo",
+      }),
+    ],
+  );
+  assert.equal(
+    (await db.query("SELECT avatar_url FROM profiles WHERE id=$1", [user])).rows[0].avatar_url,
+    null,
+  );
+  const uploaded = `https://example.supabase.co/storage/v1/object/public/leadership-photos/profiles/${user}/chosen.png`;
+  const entry = (
+    await db.query(
+      "INSERT INTO leadership_entries(position,title,division,assignee_id) VALUES('test_photo','Test photo','Test',$1) RETURNING id",
+      [user],
+    )
+  ).rows[0].id;
+  await as(user, async () => {
+    await db.query("UPDATE profiles SET avatar_url=$1 WHERE id=$2", [uploaded, user]);
+    assert.equal(
+      (await db.query("SELECT avatar_url FROM profiles WHERE id=$1", [user])).rows[0].avatar_url,
+      uploaded,
+    );
+    assert.equal(
+      (await db.query("SELECT image_url FROM leadership_entries WHERE id=$1", [entry])).rows[0]
+        .image_url,
+      uploaded,
+    );
+    await db.query(
+      "UPDATE profiles SET avatar_url='https://lh3.googleusercontent.com/not-selected' WHERE id=$1",
+      [user],
+    );
+    assert.equal(
+      (await db.query("SELECT avatar_url FROM profiles WHERE id=$1", [user])).rows[0].avatar_url,
+      null,
+    );
+    assert.equal(
+      (await db.query("SELECT image_url FROM leadership_entries WHERE id=$1", [entry])).rows[0]
+        .image_url,
+      null,
+    );
+  });
+});
+await check(
+  "Password code sends are throttled atomically and available only to the server",
+  async () => {
+    await as("pending", () => denied("SELECT portal_claim_password_code($1)", [ids.pending]));
+    await as("officer", () => denied("SELECT portal_claim_password_code($1)", [ids.pending]));
+    await db.exec("SET ROLE service_role");
+    try {
+      assert.equal(
+        (await db.query("SELECT portal_claim_password_code($1) allowed", [ids.pending])).rows[0]
+          .allowed,
+        true,
+      );
+      assert.equal(
+        (await db.query("SELECT portal_claim_password_code($1) allowed", [ids.pending])).rows[0]
+          .allowed,
+        false,
+      );
+      await db.query(
+        "UPDATE password_code_requests SET requested_at=now()-interval '61 seconds' WHERE user_id=$1",
+        [ids.pending],
+      );
+      assert.equal(
+        (await db.query("SELECT portal_claim_password_code($1) allowed", [ids.pending])).rows[0]
+          .allowed,
+        true,
+      );
+    } finally {
+      await db.exec("RESET ROLE");
+    }
+  },
+);
 await check(
   "Course submissions accept work, prevent self-grading and identity changes",
   async () => {

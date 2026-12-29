@@ -1,3 +1,4 @@
+import { getProfileAvatarUrl } from "@/lib/portal/profile-avatar";
 import { createFileRoute, redirect } from "@tanstack/react-router";
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import { useMemo, useRef, useState, type PointerEvent, type WheelEvent } from "react";
@@ -447,7 +448,7 @@ function OrgChartPage() {
         subtitle: primaryLabel(roles, positions),
         roles,
         positions,
-        avatarUrl: profile.avatar_url,
+        avatarUrl: getProfileAvatarUrl(profile.avatar_url),
         x: 0,
         y: 0,
       };

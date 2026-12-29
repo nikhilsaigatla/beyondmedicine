@@ -1,1 +1,23 @@
-project_id = "swnxeybxwxvtxvopmlct"
+project_id = "bkpioxqomigkaupkqfss"
+
+[auth]
+enable_manual_linking = true
+additional_redirect_urls = [
+  "https://www.beyond-medicine.org/auth*",
+  "http://localhost:3000/auth",
+  "http://localhost:8080/auth",
+  "https://beyondmedicine-beyond-medicine.vercel.app/",
+  "https://beyondmedicine-beyond-medicine.vercel.app/**",
+  "https://beyondmedicine-*-beyond-medicine.vercel.app",
+  "https://beyondmedicine-*-beyond-medicine.vercel.app/**",
+  "https://beyond-medicine.org/auth",
+  "https://beyond-medicine.org/auth?redirect=/portal/settings",
+  "http://localhost:3000/auth?redirect=/portal/settings",
+  "https://beyond-medicine.org/portal/settings",
+  "https://www.beyond-medicine.org/portal/settings",
+  "http://localhost:8080/portal/settings",
+  "http://127.0.0.1:8080/portal/settings"
+]
+
+[auth.email]
+secure_password_change = true

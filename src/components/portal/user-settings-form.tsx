@@ -7,6 +7,7 @@ import { Card } from "@/components/ui/card";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { Textarea } from "@/components/ui/textarea";
+import { getProfileAvatarUrl } from "@/lib/portal/profile-avatar";
 
 const MAX_PHOTO_SIZE = 5 * 1024 * 1024;
 
@@ -33,7 +34,7 @@ export function UserSettingsForm({
   const [username, setUsername] = useState(initialUsername ?? "");
   const [phone, setPhone] = useState(initialPhone);
   const [bio, setBio] = useState(initialBio);
-  const [avatarUrl, setAvatarUrl] = useState(initialAvatar);
+  const [avatarUrl, setAvatarUrl] = useState(getProfileAvatarUrl(initialAvatar) ?? "");
   const [busy, setBusy] = useState(false);
 
   // React state to control the modal visibility
@@ -116,7 +117,7 @@ export function UserSettingsForm({
         image_url: avatarUrl || null,
         description: bio.trim() || null,
       })
-      .eq("name", initialName);
+      .eq("assignee_id", userId);
     if (leadershipError)
       toast.error(`Profile saved, but leadership page sync failed: ${leadershipError.message}`);
     qc.invalidateQueries({ queryKey: ["current-user"] });
@@ -161,7 +162,7 @@ export function UserSettingsForm({
               htmlFor="profile-photo"
               className="cursor-pointer rounded-md border border-border px-3 py-2 text-sm hover:bg-muted"
             >
-              Upload profile picture
+              Choose profile picture
             </Label>
             <input
               id="profile-photo"
@@ -176,6 +177,11 @@ export function UserSettingsForm({
             <p className="mt-2 text-xs text-muted-foreground">
               Image files only. Maximum size: 5 MB.
             </p>
+            {avatarUrl && (
+              <Button type="button" size="sm" variant="ghost" onClick={() => setAvatarUrl("")}>
+                Remove photo
+              </Button>
+            )}
           </div>
         </div>
         <div>
