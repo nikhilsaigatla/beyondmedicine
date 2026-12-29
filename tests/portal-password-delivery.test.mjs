@@ -10,6 +10,7 @@ const state = {
   generated: [],
   recipient: "member@example.org",
   providerOk: true,
+  known: true,
 };
 globalThis.portalDeliveryTest = {
   config: {
@@ -17,9 +18,16 @@ globalThis.portalDeliveryTest = {
     brevoSenderEmail: "portal@example.org",
     brevoSenderName: "Beyond Medicine",
     portalUrl: "https://beyond-medicine.org",
+    notificationSecret: "test-only-rate-secret",
   },
   admin: {
     rpc: async (name, args) => {
+      if (name === "portal_claim_password_recovery") {
+        assert.equal(args._email, "member@example.org");
+        assert.match(args._email_key, /^[a-f0-9]{64}$/);
+        assert.match(args._ip_key, /^[a-f0-9]{64}$/);
+        return { data: state.known ? "current-user" : null, error: null };
+      }
       assert.equal(name, "portal_claim_password_code");
       assert.deepEqual(args, { _user: "current-user" });
       return { data: state.allowed, error: null };
@@ -62,7 +70,7 @@ const source = (await readFile("src/lib/portal/account-security.server.ts", "utf
 const code = ts.transpileModule(source, {
   compilerOptions: { module: ts.ModuleKind.ESNext, target: ts.ScriptTarget.ES2022 },
 }).outputText;
-const { deliverPasswordVerificationCode } = await import(
+const { deliverPasswordVerificationCode, requestPasswordResetForEmail } = await import(
   `data:text/javascript;base64,${Buffer.from(code).toString("base64")}`
 );
 
@@ -108,4 +116,34 @@ test("provider failures are surfaced without reporting a successful send", async
     state.providerOk = false;
     await assert.rejects(deliverPasswordVerificationCode("current-user"), /Could not send/);
     state.providerOk = true;
+  }));
+
+test("public reset requests return the same response for known, unknown and throttled accounts", async () =>
+  withProvider(async () => {
+    state.sent.length = 0;
+    state.generated.length = 0;
+    state.known = true;
+    assert.deepEqual(await requestPasswordResetForEmail(" MEMBER@example.org ", "127.0.0.1"), {
+      accepted: true,
+    });
+    assert.equal(state.sent.length, 1);
+    state.known = false;
+    state.sent.length = 0;
+    assert.deepEqual(await requestPasswordResetForEmail("member@example.org", "127.0.0.1"), {
+      accepted: true,
+    });
+    assert.equal(state.sent.length, 0);
+    state.known = true;
+    state.allowed = false;
+    const log = console.error;
+    console.error = () => {};
+    try {
+      assert.deepEqual(await requestPasswordResetForEmail("member@example.org", "127.0.0.1"), {
+        accepted: true,
+      });
+    } finally {
+      console.error = log;
+      state.allowed = true;
+    }
+    assert.equal(state.sent.length, 0);
   }));

@@ -34,6 +34,7 @@ async function importServerFunctions(path) {
           {
             "@/lib/portal/labels": labelsUrl,
             "@/integrations/supabase/auth-middleware": authUrl,
+            "@/lib/api/portal-auth.middleware": authUrl,
             "../config.server": configUrl,
           }[specifier] ?? import.meta.resolve(specifier);
         return `from ${JSON.stringify(resolved)}`;

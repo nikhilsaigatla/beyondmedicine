@@ -10,6 +10,7 @@ import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Textarea } from "@/components/ui/textarea";
 import { downloadCalendar } from "@/lib/portal/calendar";
+import { CohortEvaluations } from "@/components/portal/cohort-evaluations";
 export const Route = createFileRoute("/_authenticated/portal/cohorts")({ component: CohortsPage });
 const stages = [
   "Not Started",
@@ -566,6 +567,10 @@ function ReviewApplication({
           </a>
         </p>
       )}
+      <CohortEvaluations
+        applicationId={a.id}
+        editable={["Submitted", "Interview Scheduling", "Under Review"].includes(a.status)}
+      />
       {canDecide && (
         <>
           {a.status === "Submitted" && (

@@ -744,5 +744,268 @@ await check(
     });
   },
 );
+await check(
+  "Every re-application cycle notifies once without duplicating unchanged pending updates",
+  async () => {
+    const user = "90000000-0000-4000-8000-000000000011";
+    await db.query("INSERT INTO auth.users(id,email) VALUES($1,'notification-cycle@example.org')", [
+      user,
+    ]);
+    for (const submitted of ["2026-12-28T10:00:00Z", "2026-12-29T10:00:00Z"]) {
+      await as(user, () =>
+        db.query("UPDATE applications SET status='pending',submitted_at=$2 WHERE user_id=$1", [
+          user,
+          submitted,
+        ]),
+      );
+      await as(user, () =>
+        db.query("UPDATE applications SET full_name='Updated name' WHERE user_id=$1", [user]),
+      );
+      await db.query(
+        "UPDATE applications SET status='rejected',decided_at=now() WHERE user_id=$1",
+        [user],
+      );
+    }
+    assert.equal(
+      (
+        await db.query(
+          "SELECT count(*)::int n FROM notifications WHERE user_id=$1 AND title='Application received'",
+          [user],
+        )
+      ).rows[0].n,
+      2,
+    );
+  },
+);
+await check("Personal appointments remain owner-only and reminders deduplicate", async () => {
+  const appointment = (
+    await as("otherLearner", () =>
+      db.query(
+        "INSERT INTO personal_appointments(user_id,title,starts_at,ends_at,reminder_hours) VALUES($1,'Private appointment',now()+interval '5 hours',now()+interval '6 hours',6) RETURNING id",
+        [ids.otherLearner],
+      ),
+    )
+  ).rows[0].id;
+  for (const user of ["officer", "mentor", "pending"]) {
+    assert.equal(
+      (
+        await as(user, () =>
+          db.query("SELECT id FROM personal_appointments WHERE id=$1", [appointment]),
+        )
+      ).rows.length,
+      0,
+    );
+    assert.equal(
+      (
+        await as(user, () =>
+          db.query(
+            "UPDATE personal_appointments SET title='Not allowed' WHERE id=$1 RETURNING id",
+            [appointment],
+          ),
+        )
+      ).rows.length,
+      0,
+    );
+  }
+  await as("otherLearner", () =>
+    denied("UPDATE personal_appointments SET user_id=$1 WHERE id=$2", [ids.mentor, appointment]),
+  );
+  await as("otherLearner", () =>
+    denied(
+      "INSERT INTO personal_appointments(user_id,title,starts_at,ends_at) VALUES($1,'Bad dates',now(),now()-interval '1 hour')",
+      [ids.otherLearner],
+    ),
+  );
+  await db.query("SELECT queue_portal_reminders()");
+  await db.query("SELECT queue_portal_reminders()");
+  assert.equal(
+    (
+      await db.query(
+        "SELECT count(*)::int n FROM notifications WHERE user_id=$1 AND dedupe_key LIKE $2",
+        [ids.otherLearner, `%${appointment}%`],
+      )
+    ).rows[0].n,
+    2,
+  );
+  await as("otherLearner", () =>
+    db.query("DELETE FROM personal_appointments WHERE id=$1", [appointment]),
+  );
+});
+await check(
+  "Cohort evaluations are private to reviewers and officers, with officer-only final decisions",
+  async () => {
+    const application = (
+      await db.query("SELECT id FROM cohort_applications WHERE user_id=$1", [ids.otherLearner])
+    ).rows[0].id;
+    const nextSlot = (
+      await as("officer", () =>
+        db.query(
+          "INSERT INTO interview_slots(mentor_id,leader_id,starts_at,ends_at,meeting_link) VALUES($1,$2,now()+interval '10 days',now()+interval '10 days 1 hour','https://example.org/interview') RETURNING id",
+          [ids.mentor, ids.officer],
+        ),
+      )
+    ).rows[0].id;
+    await as("otherLearner", () => db.query("SELECT book_cohort_interview($1)", [nextSlot]));
+    const evaluation = (
+      await as("mentor", () =>
+        db.query(
+          "INSERT INTO cohort_evaluations(application_id,reviewer_id,research_score,readiness_score,recommendation,notes) VALUES($1,$2,4,4,'ready','Private reviewer notes') RETURNING id",
+          [application, ids.mentor],
+        ),
+      )
+    ).rows[0].id;
+    for (const name of ["otherLearner", "otherMentor", "pending"])
+      assert.equal(
+        (
+          await as(name, () =>
+            db.query("SELECT id FROM cohort_evaluations WHERE application_id=$1", [application]),
+          )
+        ).rows.length,
+        0,
+      );
+    await as("otherMentor", () =>
+      denied(
+        "INSERT INTO cohort_evaluations(application_id,reviewer_id,research_score,readiness_score,recommendation,notes) VALUES($1,$2,4,4,'ready','Not assigned')",
+        [application, ids.otherMentor],
+      ),
+    );
+    assert.equal(
+      (
+        await as("officer", () =>
+          db.query("SELECT id FROM cohort_evaluations WHERE application_id=$1", [application]),
+        )
+      ).rows.length,
+      1,
+    );
+    assert.equal(
+      (
+        await as("officer", () =>
+          db.query("UPDATE cohort_evaluations SET notes='Overwrite' WHERE id=$1 RETURNING id", [
+            evaluation,
+          ]),
+        )
+      ).rows.length,
+      0,
+    );
+    await as("mentor", () =>
+      db.query("UPDATE cohort_evaluations SET notes='Updated private notes' WHERE id=$1", [
+        evaluation,
+      ]),
+    );
+    await as("mentor", () =>
+      denied("UPDATE cohort_evaluations SET reviewer_id=$1 WHERE id=$2", [ids.officer, evaluation]),
+    );
+    await as("mentor", () =>
+      denied("SELECT review_cohort_application($1,'Decision Released','Accepted',NULL)", [
+        application,
+      ]),
+    );
+    await as("officer", () =>
+      db.query("SELECT review_cohort_application($1,'Decision Released','Accepted',NULL)", [
+        application,
+      ]),
+    );
+    assert.equal(
+      (
+        await as("mentor", () =>
+          db.query("UPDATE cohort_evaluations SET notes='Late change' WHERE id=$1 RETURNING id", [
+            evaluation,
+          ]),
+        )
+      ).rows.length,
+      0,
+    );
+    assert.equal(
+      (
+        await as("otherLearner", () =>
+          db.query("SELECT id FROM cohort_evaluations WHERE application_id=$1", [application]),
+        )
+      ).rows.length,
+      0,
+    );
+  },
+);
+await check(
+  "Anonymous recovery rates are service-only and limit email/IP requests without storing email addresses",
+  async () => {
+    const emailKey = "b".repeat(64),
+      ipKey = "a".repeat(64);
+    await as("officer", () =>
+      denied("SELECT portal_claim_password_recovery('otherLearner@example.org',$1,$2)", [
+        emailKey,
+        ipKey,
+      ]),
+    );
+    await db.exec("SET ROLE anon");
+    try {
+      await denied("SELECT portal_claim_password_recovery('otherLearner@example.org',$1,$2)", [
+        emailKey,
+        ipKey,
+      ]);
+    } finally {
+      await db.exec("RESET ROLE");
+    }
+    await db.exec("SET ROLE service_role");
+    try {
+      for (let index = 0; index < 5; index++) {
+        assert.equal(
+          (
+            await db.query(
+              "SELECT portal_claim_password_recovery('otherLearner@example.org',$1,$2) recipient",
+              [emailKey, ipKey],
+            )
+          ).rows[0].recipient,
+          ids.otherLearner,
+        );
+        assert.equal(
+          (
+            await db.query(
+              "SELECT portal_claim_password_recovery('otherLearner@example.org',$1,$2) recipient",
+              [emailKey, ipKey],
+            )
+          ).rows[0].recipient,
+          null,
+        );
+        await db.query(
+          "UPDATE password_recovery_limits SET last_requested_at=now()-interval '61 seconds' WHERE key=$1",
+          ["email:" + emailKey],
+        );
+      }
+      assert.equal(
+        (
+          await db.query(
+            "SELECT portal_claim_password_recovery('otherLearner@example.org',$1,$2) recipient",
+            [emailKey, ipKey],
+          )
+        ).rows[0].recipient,
+        null,
+      );
+      const anotherIp = "c".repeat(64);
+      for (let index = 0; index < 31; index++)
+        await db.query("SELECT portal_claim_password_recovery('unknown@example.org',$1,$2)", [
+          index.toString(16).padStart(64, "0"),
+          anotherIp,
+        ]);
+      assert.equal(
+        (
+          await db.query("SELECT attempts FROM password_recovery_limits WHERE key=$1", [
+            "ip:" + anotherIp,
+          ])
+        ).rows[0].attempts,
+        30,
+      );
+      assert.equal(
+        (
+          await db.query("SELECT count(*)::int n FROM password_recovery_limits WHERE key=$1", [
+            "email:" + (30).toString(16).padStart(64, "0"),
+          ])
+        ).rows[0].n,
+        0,
+      );
+    } finally {
+      await db.exec("RESET ROLE");
+    }
+  },
+);
 console.log(`${passed} database integration checks passed.`);
 await db.close();

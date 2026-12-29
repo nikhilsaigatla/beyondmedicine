@@ -47,6 +47,16 @@ export type CohortApplication = {
   updated_at: string;
 };
 export type PortalTables = {
+  cohort_evaluations: Table<
+    CohortEvaluation,
+    | "application_id"
+    | "reviewer_id"
+    | "research_score"
+    | "readiness_score"
+    | "recommendation"
+    | "notes"
+  >;
+  personal_appointments: Table<PersonalAppointment, "user_id" | "title" | "starts_at" | "ends_at">;
   notification_preferences: Table<NotificationPreferences, "user_id">;
   notifications: Table<
     {
@@ -130,7 +140,34 @@ export type PortalTables = {
     "slot_id" | "application_id"
   >;
 };
+export type PersonalAppointment = {
+  id: string;
+  user_id: string;
+  title: string;
+  description: string;
+  location: string;
+  starts_at: string;
+  ends_at: string;
+  reminder_hours: number | null;
+  created_at: string;
+  updated_at: string;
+};
+export type CohortEvaluation = {
+  id: string;
+  application_id: string;
+  reviewer_id: string;
+  research_score: number;
+  readiness_score: number;
+  recommendation: "ready" | "follow_up" | "not_ready";
+  notes: string;
+  created_at: string;
+  updated_at: string;
+};
 export type PortalFunctions = {
+  portal_claim_password_recovery: {
+    Args: { _email: string; _email_key: string; _ip_key: string };
+    Returns: string | null;
+  };
   portal_claim_password_code: { Args: { _user: string }; Returns: boolean };
   save_admissions_assignment: {
     Args: {

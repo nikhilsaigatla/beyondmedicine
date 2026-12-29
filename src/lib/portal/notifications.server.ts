@@ -1,6 +1,7 @@
 import { createHmac, timingSafeEqual } from "node:crypto";
 import { supabaseAdmin } from "@/integrations/supabase/client.server";
 import { getServerConfig } from "@/lib/config.server";
+import { renderPortalEmail } from "./email-template";
 
 export function secretsEqual(actual: string, expected: string) {
   const a = Buffer.from(actual),
@@ -105,6 +106,14 @@ export async function dispatchNotifications() {
               to: [{ email: profile.email, name }],
               subject: note.title,
               textContent: `Hi ${name},\n\n${note.body}\n\n${link}\n\nNotification preferences: ${new URL("/portal/settings", base.origin)}\nUnsubscribe from portal emails: ${optout}`,
+              htmlContent: renderPortalEmail({
+                name,
+                title: note.title,
+                body: note.body,
+                link,
+                preferences: new URL("/portal/settings", base.origin).toString(),
+                unsubscribe: optout.toString(),
+              }),
               headers: {
                 "List-Unsubscribe": `<${optout}>`,
                 "List-Unsubscribe-Post": "List-Unsubscribe=One-Click",

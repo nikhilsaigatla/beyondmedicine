@@ -19,6 +19,25 @@ export function CohortDashboardCard() {
       return data;
     },
   });
+  if (query.isLoading && me?.hasFullAccess)
+    return (
+      <Card className="p-5">
+        <p role="status" className="text-sm text-muted-foreground">
+          Checking your cohort application…
+        </p>
+      </Card>
+    );
+  if (query.error)
+    return (
+      <Card className="p-5">
+        <p role="alert" className="text-sm text-destructive">
+          Could not check your cohort application.
+        </p>
+        <Button size="sm" variant="outline" onClick={() => void query.refetch()}>
+          Retry
+        </Button>
+      </Card>
+    );
   if (!query.data) return null;
   return (
     <Card className="flex flex-wrap items-center justify-between gap-4 border-primary/30 bg-primary/5 p-6">

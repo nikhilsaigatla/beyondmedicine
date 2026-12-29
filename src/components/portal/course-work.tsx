@@ -37,7 +37,7 @@ export function CourseWork({ assignment: a, canManage }: { assignment: Work; can
   });
   const [resourceFiles, setResourceFiles] = useState<File[]>([]);
   const [resourcePaths, setResourcePaths] = useState(a.resource_paths || []);
-  const [content, setContent] = useState("");
+  const [content, setContent] = useState<string | null>(null);
   const [files, setFiles] = useState<File[]>([]);
   const submissions = useQuery({
     queryKey: ["assignment-work", a.id, me?.user.id],
@@ -86,7 +86,7 @@ export function CourseWork({ assignment: a, canManage }: { assignment: Work; can
       {
         assignment_id: a.id,
         student_id: me.user.id,
-        content: content || own?.content || "",
+        content: content ?? own?.content ?? "",
         file_paths: paths,
       },
       { onConflict: "assignment_id,student_id" },

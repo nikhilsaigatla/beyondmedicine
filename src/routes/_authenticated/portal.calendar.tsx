@@ -19,6 +19,7 @@ import { useCurrentUser } from "@/hooks/use-current-user";
 import { downloadCalendar, type CalendarEntry } from "@/lib/portal/calendar";
 import { Button } from "@/components/ui/button";
 import { Card } from "@/components/ui/card";
+import { PersonalAppointments } from "@/components/portal/personal-appointments";
 export const Route = createFileRoute("/_authenticated/portal/calendar")({
   component: CalendarPage,
 });
@@ -51,10 +52,18 @@ function CalendarPage() {
           .select("id,title,due_at")
           .eq("status", "published")
           .not("due_at", "is", null),
+        supabase.from("personal_appointments").select("*").eq("user_id", me!.user.id),
       ]);
       for (const r of results) if (r.error) throw r.error;
-      const [meetings, events, assignments, bookings, slots, tasks, admissions] = results;
+      const [meetings, events, assignments, bookings, slots, tasks, admissions, appointments] =
+        results;
       const entries: CalendarEntry[] = [
+        ...(appointments.data ?? []).map((appointment) => ({
+          ...appointment,
+          id: `personal-${appointment.id}`,
+          kind: "Personal appointment",
+          link: "/portal/calendar#personal-appointments",
+        })),
         ...(meetings.data ?? []).map((m) => ({
           ...m,
           id: `meeting-${m.id}`,
@@ -238,6 +247,7 @@ function CalendarPage() {
           </div>
         </div>
       )}
+      <PersonalAppointments />
     </div>
   );
 }

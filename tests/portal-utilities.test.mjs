@@ -12,9 +12,15 @@ async function importTs(path, replace = (s) => s) {
   return import(`data:text/javascript;base64,${Buffer.from(code).toString("base64")}`);
 }
 const calendar = await importTs("src/lib/portal/calendar.ts");
+const emailTemplate = await importTs("src/lib/portal/email-template.ts");
+globalThis.portalTestEmailTemplate = emailTemplate;
 const notificationSource = await readFile("src/lib/portal/notifications.server.ts", "utf8");
 const notification = await importTs("src/lib/portal/notifications.server.ts", (s) =>
   s
+    .replace(
+      /import \{ renderPortalEmail \} from [^;]+;/,
+      "const { renderPortalEmail } = globalThis.portalTestEmailTemplate;",
+    )
     .replace(
       /import \{ supabaseAdmin \} from [^;]+;/,
       "const supabaseAdmin=globalThis.portalTestAdmin;",
@@ -24,6 +30,23 @@ const notification = await importTs("src/lib/portal/notifications.server.ts", (s
       "const getServerConfig=()=>globalThis.portalTestConfig;",
     ),
 );
+
+test("branded notification emails escape member content and keep direct preferences and portal links", () => {
+  const html = emailTemplate.renderPortalEmail({
+    name: "<Member>",
+    title: "Course & research",
+    body: '<script>alert("no")</script>',
+    link: "https://portal.example.org/portal/courses",
+    preferences: "https://portal.example.org/portal/settings",
+    unsubscribe: "https://portal.example.org/api/notification-preferences?token=test&channel=email",
+  });
+  assert(html.includes("Beyond Medicine"));
+  assert(html.includes("&lt;Member&gt;"));
+  assert(!html.includes("<script>"));
+  assert(html.includes("/portal/courses"));
+  assert(html.includes("/portal/settings"));
+  assert(html.includes("token=test&amp;channel=email"));
+});
 
 test("notification consumers and effect remounts do not reuse subscribed realtime channels", async () => {
   const realtime = new RealtimeClient("wss://example.invalid/socket", {
@@ -245,6 +268,10 @@ test("delivery honors channel consent, sends official templates, and retries pro
       (s) =>
         s
           .replace(
+            /import \{ renderPortalEmail \} from [^;]+;/,
+            "const { renderPortalEmail } = globalThis.portalTestEmailTemplate;",
+          )
+          .replace(
             /import \{ supabaseAdmin \} from [^;]+;/,
             "const supabaseAdmin=globalThis.portalTestAdmin;",
           )
@@ -258,6 +285,8 @@ test("delivery honors channel consent, sends official templates, and retries pro
     assert.equal(sent.length, 3);
     assert.equal(sent[0].body.sender.email, "portal@beyond-medicine.org");
     assert(sent[0].body.textContent.includes("Hi Member Name"));
+    assert(sent[0].body.htmlContent.includes("Beyond Medicine"));
+    assert(sent[0].body.htmlContent.includes("Hi Member Name"));
     assert(
       sent[0].body.textContent.includes(
         "https://portal.example.org/portal/messages?conversation=abc",

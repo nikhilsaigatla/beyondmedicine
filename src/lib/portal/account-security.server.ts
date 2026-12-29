@@ -1,5 +1,6 @@
 import { supabaseAdmin } from "@/integrations/supabase/client.server";
 import { getServerConfig } from "@/lib/config.server";
+import { createHmac } from "node:crypto";
 
 export async function deliverPasswordVerificationCode(userId: string) {
   const config = getServerConfig();
@@ -28,14 +29,42 @@ export async function deliverPasswordVerificationCode(userId: string) {
   const response = await fetch("https://api.brevo.com/v3/smtp/email", {
     method: "POST",
     headers: { "Content-Type": "application/json", "api-key": config.brevoApiKey },
+    signal: AbortSignal.timeout(15000),
     body: JSON.stringify({
       sender: { email: config.brevoSenderEmail, name: config.brevoSenderName },
       to: [{ email: data.user.email }],
       subject: "Your Beyond Medicine verification code",
-      textContent: `Your password verification code is: ${code}\n\nEnter this one-time code in your Beyond Medicine account settings to set or change your password. If you did not request this, ignore this email. Your password has not changed.`,
+      textContent: `Your password verification code is: ${code}\n\nEnter this one-time code in the password reset form on the Beyond Medicine sign-in page, or in your account settings. If you did not request this, ignore this email. Your password has not changed.`,
     }),
   });
   if (!response.ok)
     throw new Error("Could not send your verification email. Please try again in one minute.");
   return { sent: true };
+}
+
+export async function requestPasswordResetForEmail(email: string, ip: string) {
+  const started = Date.now();
+  const config = getServerConfig();
+  const secret = config.notificationSecret || process.env.SUPABASE_SERVICE_ROLE_KEY;
+  if (!secret || !config.brevoApiKey || !config.brevoSenderEmail || !config.portalUrl)
+    throw new Error(
+      "Password reset is temporarily unavailable. Please contact Beyond Medicine support.",
+    );
+  const normalized = email.trim().toLowerCase();
+  const key = (value: string) => createHmac("sha256", secret).update(value).digest("hex");
+  try {
+    const lease = await supabaseAdmin.rpc("portal_claim_password_recovery", {
+      _email: normalized,
+      _email_key: key("email:" + normalized),
+      _ip_key: key("ip:" + ip),
+    });
+    if (lease.error) throw lease.error;
+    if (lease.data) await deliverPasswordVerificationCode(lease.data);
+  } catch {
+    // Never disclose whether a recipient exists, is unconfirmed, is throttled,
+    // or had a provider failure. Detailed recipient data is not logged.
+    console.error("A password recovery request could not be delivered.");
+  }
+  await new Promise((resolve) => setTimeout(resolve, Math.max(0, 600 - (Date.now() - started))));
+  return { accepted: true };
 }

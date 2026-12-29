@@ -1,19 +1,29 @@
 import { createServerFn } from "@tanstack/react-start";
 import { z } from "zod";
 import { getServerConfig } from "../config.server";
+import { requireSupabaseAuth } from "@/lib/api/portal-auth.middleware";
 
 const sendBrevoEmailSchema = z.object({
   subject: z.string().min(1).max(200),
   textContent: z.string().min(1).max(10000),
-  recipients: z.array(z.object({ email: z.string().email(), name: z.string().optional() })).min(1).max(500),
+  recipients: z
+    .array(z.object({ email: z.string().email(), name: z.string().optional() }))
+    .min(1)
+    .max(500),
 });
 
 export const sendBrevoEmail = createServerFn({ method: "POST" })
+  .middleware([requireSupabaseAuth])
   .validator(sendBrevoEmailSchema)
-  .handler(async ({ data }) => {
+  .handler(async ({ data, context }) => {
+    const actor = await context.supabase.rpc("portal_officer", { _user: context.userId });
+    if (actor.error || !actor.data)
+      throw new Error("An active, approved officer account is required.");
     const config = getServerConfig();
     if (!config.brevoApiKey || !config.brevoSenderEmail) {
-      throw new Error("Brevo is not configured. Set BREVO_API_KEY and BREVO_SENDER_EMAIL on the server.");
+      throw new Error(
+        "Brevo is not configured. Set BREVO_API_KEY and BREVO_SENDER_EMAIL on the server.",
+      );
     }
 
     const response = await fetch("https://api.brevo.com/v3/smtp/email", {

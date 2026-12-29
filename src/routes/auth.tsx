@@ -5,6 +5,14 @@ import { z } from "zod";
 import { toast } from "sonner";
 import { supabase } from "@/integrations/supabase/client";
 import { checkEmailRegistered } from "@/lib/api/auth.functions";
+import { LoginPasswordReset } from "@/components/portal/login-password-reset";
+import {
+  Dialog,
+  DialogContent,
+  DialogHeader,
+  DialogTitle,
+  DialogDescription,
+} from "@/components/ui/dialog";
 import type { CurrentUserData } from "@/hooks/use-current-user";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
@@ -77,6 +85,7 @@ function AuthPage() {
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
   const [busy, setBusy] = useState(false);
+  const [resetOpen, setResetOpen] = useState(false);
   const [signupStep, setSignupStep] = useState(0);
   const [signup, setSignup] = useState({
     full_name: "",
@@ -596,7 +605,16 @@ function AuthPage() {
                   />
                 </div>
                 <div>
-                  <Label htmlFor="password">Password</Label>
+                  <div className="flex items-center justify-between gap-3">
+                    <Label htmlFor="password">Password</Label>
+                    <button
+                      type="button"
+                      className="text-xs text-primary underline underline-offset-4"
+                      onClick={() => setResetOpen(true)}
+                    >
+                      Forgot password?
+                    </button>
+                  </div>
                   <Input
                     id="password"
                     type="password"
@@ -626,6 +644,26 @@ function AuthPage() {
               </Button>
             </TabsContent>
 
+            <Dialog open={resetOpen} onOpenChange={setResetOpen}>
+              <DialogContent className="max-h-[calc(100dvh_-_2rem)] overflow-y-auto">
+                <DialogHeader>
+                  <DialogTitle>Reset your password</DialogTitle>
+                  <DialogDescription>
+                    Request a code at your account email, then choose a new password. No sign-in is
+                    required.
+                  </DialogDescription>
+                </DialogHeader>
+                <LoginPasswordReset
+                  initialEmail={email}
+                  onSuccess={(email) => {
+                    setEmail(email);
+                    setPassword("");
+                    setResetOpen(false);
+                    toast.success("Password reset. Sign in with your new password.");
+                  }}
+                />
+              </DialogContent>
+            </Dialog>
             <TabsContent value="signup" className="mt-6">
               <form onSubmit={handleSubmit} className="space-y-5" autoComplete="off">
                 <div className="space-y-3">

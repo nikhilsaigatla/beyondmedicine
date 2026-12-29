@@ -318,7 +318,7 @@ function MessagesPage() {
   useEffect(() => {
     if (!activeId) return;
     const channel = supabase
-      .channel(`messages-${activeId}`)
+      .channel(`messages-${activeId}-${crypto.randomUUID()}`)
       .on(
         "postgres_changes",
         {
@@ -341,7 +341,7 @@ function MessagesPage() {
   useEffect(() => {
     if (!me?.user.id) return;
     const channel = supabase
-      .channel(`conversation-members-${me.user.id}`)
+      .channel(`conversation-members-${me.user.id}-${crypto.randomUUID()}`)
       .on(
         "postgres_changes",
         {

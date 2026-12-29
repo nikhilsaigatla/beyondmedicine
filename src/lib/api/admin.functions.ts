@@ -1,16 +1,20 @@
 import { createServerFn } from "@tanstack/react-start";
 import { z } from "zod";
-import { requireSupabaseAuth } from "@/integrations/supabase/auth-middleware";
+import { requireSupabaseAuth } from "@/lib/api/portal-auth.middleware";
 import { ROLE_RANK, POSITION_RANK, type AppRole, type PositionTitle } from "@/lib/portal/labels";
 
 // Resolves a user's effective rank straight from the database (never trust a
 // rank/role value supplied by the client) using the service-role admin client.
 async function resolveActorRank(userId: string): Promise<number> {
   const { supabaseAdmin } = await import("@/integrations/supabase/client.server");
-  const [{ data: roles }, { data: positions }] = await Promise.all([
+  const [rolesResult, positionsResult] = await Promise.all([
     supabaseAdmin.from("user_roles").select("role").eq("user_id", userId),
     supabaseAdmin.from("user_positions").select("position").eq("user_id", userId),
   ]);
+  if (rolesResult.error || positionsResult.error)
+    throw new Error("Could not verify account permissions. Please try again.");
+  const roles = rolesResult.data;
+  const positions = positionsResult.data;
   return Math.max(
     0,
     ...(roles ?? []).map((r) => ROLE_RANK[r.role as AppRole] ?? 0),
