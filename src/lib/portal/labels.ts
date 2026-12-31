@@ -28,7 +28,7 @@ export type PositionTitle =
   | "general_member";
 
 export const ROLE_LABEL: Record<AppRole, string> = {
-  super_admin: "Founding President",
+  super_admin: "Portal Administrator",
   executive: "Executive",
   officer: "Officer",
   board: "Board Member",

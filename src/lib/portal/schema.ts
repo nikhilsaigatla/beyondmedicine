@@ -1,4 +1,11 @@
-/** Additions in 20261019000000_member_portal.sql. Regenerate with Supabase after deployment. */
+import type {
+  OrgChartEntry,
+  OrgChartMember,
+  OrgChartNode,
+  PublicLeadershipRole,
+} from "@/lib/portal/org-chart";
+
+/** Portal schema additions. Regenerate with Supabase after deployment. */
 type Table<Row, Required extends keyof Row = never> = {
   Row: Row;
   Insert: Partial<Row> & Pick<Row, Required>;
@@ -47,6 +54,7 @@ export type CohortApplication = {
   updated_at: string;
 };
 export type PortalTables = {
+  org_chart_entries: Table<OrgChartEntry, "kind" | "division_id" | "title">;
   cohort_evaluations: Table<
     CohortEvaluation,
     | "application_id"
@@ -210,6 +218,28 @@ export type PortalFunctions = {
       username: string;
       avatar_url: string | null;
     }[];
+  };
+  portal_org_chart: { Args: Record<string, never>; Returns: OrgChartNode[] };
+  public_org_chart_leadership: { Args: Record<string, never>; Returns: PublicLeadershipRole[] };
+  search_org_chart_members: {
+    Args: { _kind: string; _division: string; _query?: string; _emails?: string[] };
+    Returns: OrgChartMember[];
+  };
+  assign_org_chart_students: {
+    Args: { _cohort: string; _members: string[] };
+    Returns: number;
+  };
+  move_org_chart_branch: {
+    Args: {
+      _id: string;
+      _parent: string;
+      _title: string;
+      _description: string | null;
+      _member_id: string | null;
+      _member_name: string | null;
+      _sort_order: number;
+    };
+    Returns: string;
   };
   register_portal_event: { Args: { _event: string; _cancel?: boolean }; Returns: undefined };
   save_cohort_portfolio: {

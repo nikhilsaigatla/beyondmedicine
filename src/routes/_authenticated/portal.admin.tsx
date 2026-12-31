@@ -1,3 +1,4 @@
+import { ORG_CHART_KEY } from "@/lib/portal/org-chart";
 import { MemberAdministration } from "@/components/portal/member-administration";
 import { createFileRoute, redirect, useNavigate, Link } from "@tanstack/react-router";
 import { useQuery, useQueryClient } from "@tanstack/react-query";
@@ -145,19 +146,23 @@ function AdminPage() {
   });
 
   const { data: leadershipEntries } = useQuery({
-    queryKey: ["admin-leadership-entries"],
+    queryKey: [...ORG_CHART_KEY, "admin-leadership-entries"],
     queryFn: async () =>
-      (await supabase.from("leadership_entries").select("id, position, title, name, assignee_id"))
-        .data ?? [],
+      (
+        await supabase
+          .from("org_chart_entries")
+          .select("id, title, lead_title, member_name, member_id")
+          .in("kind", ["president", "division", "chair", "mentor"])
+      ).data ?? [],
   });
 
   const selectedMember = members?.find((m) => m.id === selectedUser) ?? null;
   const selectedApplication = applications?.find((a) => a.user_id === selectedUser) ?? null;
   const selectedMentorOf = (pairings ?? []).filter((p) => p.mentor_id === selectedUser);
   const selectedStudentOf = (pairings ?? []).filter((p) => p.student_id === selectedUser);
-  const selectedLeadershipEntry = (leadershipEntries ?? []).find(
-    (entry: { assignee_id: string | null }) => entry.assignee_id === selectedUser,
-  ) as { id: string; position: string; title: string } | undefined;
+  const selectedLeadershipEntry = leadershipEntries?.find(
+    (entry) => entry.member_id === selectedUser,
+  );
   const selectedTargetRank = selectedMember
     ? rankOf(
         (allRoles ?? [])
@@ -182,7 +187,7 @@ function AdminPage() {
   const uniqueMentors = new Set((pairings ?? []).map((p) => p.mentor_id)).size;
   const uniqueStudents = new Set((pairings ?? []).map((p) => p.student_id)).size;
   const filledLeadershipSlots = (leadershipEntries ?? []).filter(
-    (e: { assignee_id: string | null; name: string | null }) => e.assignee_id || e.name,
+    (entry) => entry.member_id || entry.member_name,
   ).length;
   const vacantLeadershipSlots = (leadershipEntries?.length ?? 0) - filledLeadershipSlots;
 
@@ -301,7 +306,7 @@ function AdminPage() {
       <div>
         <h1 className="font-display text-4xl text-ink">Administration</h1>
         <p className="mt-1 text-sm text-muted-foreground">
-          Founding President controls: roles, positions, mentor pairings.
+          Manage member roles, positions, and mentor pairings.
         </p>
       </div>
 
@@ -479,15 +484,17 @@ function AdminPage() {
             <div>
               <p className="font-medium text-ink">Leadership</p>
               {selectedLeadershipEntry ? (
-                <p className="mt-1 text-muted-foreground">{selectedLeadershipEntry.title}</p>
+                <p className="mt-1 text-muted-foreground">
+                  {selectedLeadershipEntry.lead_title ?? selectedLeadershipEntry.title}
+                </p>
               ) : (
                 <p className="mt-1 text-muted-foreground">No leadership slot.</p>
               )}
               <Link
-                to="/portal/site-management"
+                to="/portal/org-chart"
                 className="mt-1 inline-block text-xs text-primary hover:underline"
               >
-                Open Site Management →
+                Open org chart →
               </Link>
             </div>
           </div>

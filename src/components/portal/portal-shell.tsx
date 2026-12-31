@@ -40,6 +40,7 @@ import { Brand } from "@/components/brand";
 import { ThemeToggle } from "@/components/theme";
 import { RolePreviewSelect } from "./role-preview-select";
 import { isLocalAdminMode } from "@/lib/local-admin";
+import { getOrgChartAccess } from "@/lib/portal/org-chart";
 import { getRolePreview } from "@/lib/portal/role-preview";
 
 interface NavItem {
@@ -185,6 +186,15 @@ export function PortalShell({ children }: { children: ReactNode }) {
     (access === "admin" && !!me?.isApplicationManager) ||
     (access === "executive" && !!me?.isExecutive) ||
     (access === "superadmin" && !!me?.isSuperAdmin);
+  const canAccessSpecialTab = (item: NavItem) =>
+    item.to === "/portal/org-chart"
+      ? !!me &&
+        getOrgChartAccess(
+          me.assignedRoles ?? [],
+          me.positions,
+          isLocalAdminMode() ? me.rolePreview : undefined,
+        ) !== "restricted"
+      : canAccessTab(item.access);
 
   async function signOut() {
     await qc.cancelQueries();
@@ -333,7 +343,7 @@ export function PortalShell({ children }: { children: ReactNode }) {
                   </div>
                 );
               })}
-            {specialNav.some((item) => canAccessTab(item.access)) && (
+            {specialNav.some(canAccessSpecialTab) && (
               <div className="mt-4 border-t border-border pt-3 ">
                 <button
                   type="button"
@@ -347,27 +357,25 @@ export function PortalShell({ children }: { children: ReactNode }) {
                   />
                 </button>
                 {specialOpen &&
-                  specialNav
-                    .filter((item) => canAccessTab(item.access))
-                    .map((item) => {
-                      const active = pathname === item.to || pathname.startsWith(`${item.to}/`);
-                      const Icon = item.icon;
-                      return (
-                        <Link
-                          key={item.to}
-                          to={item.to}
-                          onClick={() => setOpen(false)}
-                          className={`flex items-center gap-3 rounded-lg px-3 py-2 text-sm transition-colors mb-[5px] ${
-                            active
-                              ? "bg-primary text-primary-foreground"
-                              : "text-muted-foreground hover:bg-muted hover:text-ink"
-                          }`}
-                        >
-                          <Icon className="h-4 w-4" />
-                          <span className="min-w-0 flex-1 truncate">{item.label}</span>
-                        </Link>
-                      );
-                    })}
+                  specialNav.filter(canAccessSpecialTab).map((item) => {
+                    const active = pathname === item.to || pathname.startsWith(`${item.to}/`);
+                    const Icon = item.icon;
+                    return (
+                      <Link
+                        key={item.to}
+                        to={item.to}
+                        onClick={() => setOpen(false)}
+                        className={`flex items-center gap-3 rounded-lg px-3 py-2 text-sm transition-colors mb-[5px] ${
+                          active
+                            ? "bg-primary text-primary-foreground"
+                            : "text-muted-foreground hover:bg-muted hover:text-ink"
+                        }`}
+                      >
+                        <Icon className="h-4 w-4" />
+                        <span className="min-w-0 flex-1 truncate">{item.label}</span>
+                      </Link>
+                    );
+                  })}
               </div>
             )}
           </div>

@@ -467,6 +467,7 @@ function AuthPage() {
             },
             application: resolvedApplication,
             roles: ["member"],
+            assignedRoles: ["member"],
             positions: ["general_member"],
             isSuperAdmin: false,
             isExecutive: false,

@@ -37,6 +37,23 @@ for (const name of (await readdir("supabase/migrations"))
         UPDATE profiles SET avatar_url='https://example.supabase.co/storage/v1/object/public/leadership-photos/profiles/90000000-0000-4000-8000-000000000002/photo.png' WHERE id='90000000-0000-4000-8000-000000000002';
       `);
     }
+    if (name === "20261231030000_link_seeded_leadership_profiles.sql") {
+      await db.exec(`
+        INSERT INTO auth.users (id, email, raw_user_meta_data) VALUES
+          ('94000000-0000-4000-8000-000000000003', 'founder-test@example.org', '{"full_name":"Nikhil Sai Gatla"}'),
+          ('94000000-0000-4000-8000-000000000004', 'tech-test@example.org', '{"full_name":"Xander Martinez"}'),
+          ('94000000-0000-4000-8000-000000000005', 'same-name@example.org', '{"full_name":"Xander Martinez"}'),
+          ('94000000-0000-4000-8000-000000000006', 'pr-test@example.org', '{"full_name":"Aadhya Polkam"}');
+        UPDATE leadership_entries SET assignee_id = '94000000-0000-4000-8000-000000000003'
+          WHERE position = 'founding_president';
+        UPDATE leadership_entries SET assignee_id = '94000000-0000-4000-8000-000000000004'
+          WHERE position = 'technology_chair';
+        UPDATE profiles SET
+          avatar_url = 'https://test.supabase.co/storage/v1/object/public/leadership-photos/profiles/94000000-0000-4000-8000-000000000004/tech.png',
+          bio = 'Maintains the member portal.'
+          WHERE id = '94000000-0000-4000-8000-000000000004';
+      `);
+    }
     await db.exec(await readFile(`supabase/migrations/${name}`, "utf8"));
   } catch (e) {
     console.error(`Migration failed: ${name}\n${e.message} position ${e.position}`);
@@ -1007,5 +1024,304 @@ await check(
     }
   },
 );
+await check("Org chart enforces division boundaries and reporting levels", async () => {
+  const [president, administration, pr, mentorship] = await Promise.all(
+    ["founding_president", "vc_administration", "vc_public_relations", "vc_mentorship"].map(
+      async (position) => {
+        const {
+          rows: [{ id }],
+        } = await db.query(`INSERT INTO auth.users(email) VALUES($1) RETURNING id`, [
+          `chart-${position}@example.org`,
+        ]);
+        await db.query("UPDATE applications SET status='approved' WHERE user_id=$1", [id]);
+        await db.query("INSERT INTO user_positions(user_id,position) VALUES($1,$2)", [
+          id,
+          position,
+        ]);
+        return id;
+      },
+    ),
+  );
+  const roster = await as(president, () =>
+    db.query(`SELECT * FROM org_chart_entries ORDER BY sort_order`),
+  );
+  assert.equal(roster.rows.length, 12);
+  assert.deepEqual(
+    roster.rows.filter((r) => r.kind === "division").map((r) => r.member_name),
+    ["Aadya Tekula", "Aadhya Polkam", "Sohni Pathan"],
+  );
+  assert.equal(roster.rows.find((r) => r.id === "treasury-chair").parent_id, "administration");
+  assert.equal(roster.rows.find((r) => r.id === "outreach-chair").member_name, null);
+  assert.equal(
+    roster.rows.find((r) => r.id === "technology-chair").member_id,
+    "94000000-0000-4000-8000-000000000004",
+  );
+  assert.equal(roster.rows.find((r) => r.id === "public-relations").member_id, null);
+  await db.exec("SET ROLE anon");
+  try {
+    const publicRoster = (await db.query("SELECT * FROM public_org_chart_leadership()")).rows;
+    const founder = publicRoster.find((entry) => entry.id === "founding-president");
+    const technologyChair = publicRoster.find((entry) => entry.id === "technology-chair");
+    assert.equal(founder.member_name, "Nikhil Sai Gatla");
+    assert.equal(technologyChair.member_bio, "Maintains the member portal.");
+    assert(technologyChair.avatar_url.endsWith("/tech.png"));
+  } finally {
+    await db.exec("RESET ROLE");
+  }
+  assert.equal(
+    (await as("learner", () => db.query("SELECT id FROM org_chart_entries"))).rows.length,
+    0,
+  );
+  await db.query("INSERT INTO user_roles(user_id,role) VALUES($1,'executive')", [ids.officer]);
+  await as("officer", async () => {
+    assert.equal((await db.query("SELECT id FROM org_chart_entries")).rows.length, 12);
+    assert.equal(
+      (await db.query("UPDATE org_chart_entries SET title=title RETURNING id")).rows.length,
+      0,
+    );
+  });
+
+  await as(administration, async () => {
+    const change = (id) =>
+      db.query("UPDATE org_chart_entries SET title=title WHERE id=$1 RETURNING id", [id]);
+    assert.equal((await change("treasury-chair")).rows.length, 1);
+    assert.equal((await change("administration")).rows.length, 0);
+    assert.equal((await change("outreach-chair")).rows.length, 0);
+    assert.equal(
+      (await db.query("DELETE FROM org_chart_entries WHERE id='outreach-chair' RETURNING id")).rows
+        .length,
+      0,
+    );
+    await denied(
+      `UPDATE org_chart_entries SET division_id='public-relations',parent_id='public-relations' WHERE id='treasury-chair'`,
+    );
+    await denied(
+      `UPDATE org_chart_entries SET parent_id='public-relations' WHERE id='treasury-chair'`,
+    );
+    await denied(`INSERT INTO org_chart_entries(kind, division_id, parent_id, title)
+      VALUES ('chair', 'public-relations', 'public-relations', 'New chair')`);
+  });
+  await as(pr, async () => {
+    assert.equal(
+      (
+        await db.query(
+          "UPDATE org_chart_entries SET member_name='New appointee' WHERE id='outreach-chair' RETURNING id",
+        )
+      ).rows.length,
+      1,
+    );
+    assert.equal(
+      (
+        await db.query(
+          "UPDATE org_chart_entries SET title=title WHERE id='treasury-chair' RETURNING id",
+        )
+      ).rows.length,
+      0,
+    );
+  });
+  await as(mentorship, async () => {
+    await db.query(`INSERT INTO org_chart_entries(id, kind, division_id, parent_id, title, member_name)
+      VALUES ('mentor-test', 'mentor', 'mentorship', 'mentorship', 'Mentor', 'Test Mentor')`);
+    const cohorts = await db.query(
+      "SELECT id, title FROM org_chart_entries WHERE parent_id='mentor-test' ORDER BY sort_order",
+    );
+    assert.deepEqual(
+      cohorts.rows.map((row) => row.title),
+      ["Beginner", "Intermediate", "Advanced"],
+    );
+    await denied(`INSERT INTO org_chart_entries(kind, division_id, parent_id, title, member_name)
+      VALUES ('student', 'mentorship', 'mentor-test', 'Student', 'Test Student')`);
+    await db.query(
+      `INSERT INTO org_chart_entries(id, kind, division_id, parent_id, title, member_name)
+      VALUES ('student-test', 'student', 'mentorship', $1, 'Student', 'Test Student')`,
+      [cohorts.rows[0].id],
+    );
+    await db.query(`UPDATE org_chart_entries SET parent_id=$1 WHERE id='student-test'`, [
+      cohorts.rows[1].id,
+    ]);
+    await denied("DELETE FROM org_chart_entries WHERE id='mentor-test'");
+    assert.equal(
+      (await db.query("DELETE FROM org_chart_entries WHERE id='student-test' RETURNING id")).rows
+        .length,
+      1,
+    );
+  });
+  await as(president, async () => {
+    assert.equal(
+      (
+        await db.query(
+          "UPDATE org_chart_entries SET member_name='President' WHERE id='founding-president' RETURNING id",
+        )
+      ).rows.length,
+      1,
+    );
+    assert.equal(
+      (
+        await db.query(
+          "UPDATE org_chart_entries SET division_id='public-relations',parent_id='public-relations' WHERE id='treasury-chair' RETURNING id",
+        )
+      ).rows.length,
+      1,
+    );
+  });
+});
+
+await check("Org chart member search, assignments, and publishing share scoped data", async () => {
+  const leadership = await db.query("SELECT user_id, position FROM user_positions");
+  const actor = (position) => leadership.rows.find((entry) => entry.position === position).user_id;
+  const founder = actor("founding_president");
+  const mentorLead = actor("vc_mentorship");
+  const administration = actor("vc_administration");
+  const [{ id: beginner }, { id: intermediate }] = (
+    await db.query(
+      "SELECT id FROM org_chart_entries WHERE parent_id='mentor-test' ORDER BY sort_order",
+    )
+  ).rows;
+  const avatar = `https://test.supabase.co/storage/v1/object/public/leadership-photos/profiles/${ids.learner}/portrait.png`;
+  await db.query("UPDATE profiles SET status='active', avatar_url=$1 WHERE id=$2", [
+    avatar,
+    ids.learner,
+  ]);
+  await as("learner", async () => {
+    assert.equal(
+      (await db.query("SELECT * FROM search_org_chart_members('student', 'mentorship', '')")).rows
+        .length,
+      0,
+    );
+    await denied("SELECT assign_org_chart_students($1, $2)", [beginner, [ids.learner]]);
+    assert.equal((await db.query("SELECT * FROM portal_org_chart()")).rows.length, 0);
+  });
+  await as(administration, async () => {
+    assert.equal(
+      (await db.query("SELECT * FROM search_org_chart_members('student', 'mentorship', '')")).rows
+        .length,
+      0,
+    );
+    await denied("SELECT assign_org_chart_students($1, $2)", [beginner, [ids.learner]]);
+    await denied(
+      "SELECT move_org_chart_branch('mentor-test', 'administration', 'Mentor', NULL, NULL, NULL, 10)",
+    );
+  });
+  await as(mentorLead, async () => {
+    const matches = (
+      await db.query("SELECT * FROM search_org_chart_members('student', 'mentorship', 'learner')")
+    ).rows;
+    assert(matches.some((member) => member.id === ids.learner && member.avatar_url === avatar));
+    assert(matches.every((member) => member.matched_email === null));
+    const emails = (
+      await db.query(
+        "SELECT * FROM search_org_chart_members('student', 'mentorship', '', ARRAY['confirmed@example.org', 'other', 'pending@example.org'])",
+      )
+    ).rows;
+    assert.deepEqual(
+      emails.map((member) => member.matched_email),
+      ["confirmed@example.org"],
+    );
+    const assign = async (cohort, members) =>
+      (await db.query("SELECT assign_org_chart_students($1, $2) AS assigned", [cohort, members]))
+        .rows[0].assigned;
+    await assert.rejects(assign(beginner, [ids.learner, ids.pending]));
+    assert.equal(await assign(beginner, [ids.learner, ids.otherLearner, ids.learner]), 2);
+    assert.equal(await assign(beginner, [ids.learner, ids.otherLearner]), 0);
+    assert.equal(await assign(intermediate, [ids.learner]), 1);
+    assert.equal(await assign(beginner, [ids.otherLearner]), 0);
+    await denied(
+      "INSERT INTO org_chart_entries(kind, division_id, parent_id, title, member_id) VALUES ('student', 'mentorship', $1, 'Duplicate', $2)",
+      [beginner, ids.learner],
+    );
+    const student = (
+      await db.query("SELECT * FROM portal_org_chart() WHERE kind='student' AND member_id=$1", [
+        ids.learner,
+      ])
+    ).rows[0];
+    assert.equal(student.parent_id, intermediate);
+    assert.equal(student.avatar_url, avatar);
+    await db.query(
+      "UPDATE org_chart_entries SET member_name=NULL, member_id=NULL WHERE id='mentor-test'",
+    );
+  });
+
+  await as(founder, async () => {
+    await db.query(
+      "SELECT move_org_chart_branch('mentor-test', 'administration', 'Research Mentor', 'Mentor description', $1, 'Former display name', 100)",
+      [ids.learner],
+    );
+    const branch = (
+      await db.query(
+        "SELECT * FROM portal_org_chart() WHERE id IN ('mentor-test', $1, $2) OR kind='student'",
+        [beginner, intermediate],
+      )
+    ).rows;
+    assert.equal(branch.length, 5);
+    assert(branch.every((entry) => entry.division_id === "administration"));
+  });
+  await as(mentorLead, async () => {
+    await db.query(
+      "INSERT INTO org_chart_entries (id, kind, division_id, parent_id, title) VALUES ('mentor-second', 'mentor', 'mentorship', 'mentorship', 'Second mentor')",
+    );
+    const target = (
+      await db.query("SELECT id FROM org_chart_entries WHERE parent_id='mentor-second' LIMIT 1")
+    ).rows[0].id;
+    await denied("SELECT assign_org_chart_students($1, $2)", [target, [ids.learner]]);
+  });
+
+  const memberBio = "I help students get started with research.";
+  await as("learner", async () => {
+    await db.query("UPDATE profiles SET bio=$1 WHERE id=$2", [memberBio, ids.learner]);
+  });
+  await db.exec("SET ROLE anon");
+  try {
+    await denied("SELECT * FROM org_chart_entries");
+    await denied("SELECT * FROM portal_org_chart()");
+    await denied("SELECT * FROM search_org_chart_members('student', 'mentorship')");
+    const published = (await db.query("SELECT * FROM public_org_chart_leadership()")).rows;
+    assert(published.every((entry) => !["cohort", "student"].includes(entry.kind)));
+    assert(
+      published.every(
+        (entry) => !("member_id" in entry) && !("email" in entry) && !("phone" in entry),
+      ),
+    );
+    const mentor = published.find((entry) => entry.id === "mentor-test");
+    assert.equal(mentor.description, "Mentor description");
+    assert.equal(mentor.title, "Research Mentor");
+    assert.equal(mentor.avatar_url, avatar);
+    assert.equal(mentor.member_name, "learner");
+    assert.equal(mentor.member_bio, memberBio);
+  } finally {
+    await db.exec("RESET ROLE");
+  }
+  await as(administration, async () => {
+    await db.query(
+      "UPDATE org_chart_entries SET member_id=NULL, member_name=NULL WHERE id='mentor-test'",
+    );
+    const vacant = (
+      await db.query("SELECT * FROM public_org_chart_leadership() WHERE id='mentor-test'")
+    ).rows[0];
+    assert.equal(vacant.member_name, null);
+    assert.equal(vacant.avatar_url, null);
+    assert.equal(vacant.member_bio, null);
+    assert.equal(
+      (await db.query("DELETE FROM org_chart_entries WHERE id='treasury-chair' RETURNING id")).rows
+        .length,
+      0,
+    );
+    await db.query(
+      "INSERT INTO org_chart_entries (id, kind, title, division_id, parent_id, member_id) VALUES ('chair-remove', 'chair', 'Temp role', 'administration', 'administration', $1)",
+      [ids.learner],
+    );
+    assert.equal(
+      (await db.query("SELECT * FROM public_org_chart_leadership() WHERE id='chair-remove'")).rows
+        .length,
+      1,
+    );
+    await db.query("DELETE FROM org_chart_entries WHERE id='chair-remove'");
+    assert.equal(
+      (await db.query("SELECT * FROM public_org_chart_leadership() WHERE id='chair-remove'")).rows
+        .length,
+      0,
+    );
+  });
+});
+
 console.log(`${passed} database integration checks passed.`);
 await db.close();

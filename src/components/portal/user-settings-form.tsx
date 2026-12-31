@@ -1,3 +1,4 @@
+import { ORG_CHART_KEY, PUBLIC_LEADERSHIP_KEY } from "@/lib/portal/org-chart";
 import { useState } from "react";
 import { useQueryClient } from "@tanstack/react-query";
 import { toast } from "sonner";
@@ -110,18 +111,9 @@ export function UserSettingsForm({
         return;
       }
     }
-    const { error: leadershipError } = await supabase
-      .from("leadership_entries")
-      .update({
-        name: name.trim() || null,
-        image_url: avatarUrl || null,
-        description: bio.trim() || null,
-      })
-      .eq("assignee_id", userId);
-    if (leadershipError)
-      toast.error(`Profile saved, but leadership page sync failed: ${leadershipError.message}`);
-    qc.invalidateQueries({ queryKey: ["current-user"] });
-    qc.invalidateQueries({ queryKey: ["leadership-entries"] });
+    void qc.invalidateQueries({ queryKey: ["current-user"] });
+    void qc.invalidateQueries({ queryKey: ORG_CHART_KEY });
+    void qc.invalidateQueries({ queryKey: PUBLIC_LEADERSHIP_KEY });
     toast.success(
       email.trim() !== initialEmail
         ? "Profile saved. Check your email to confirm the new address."
@@ -139,8 +131,8 @@ export function UserSettingsForm({
           <h2 className="font-display text-2xl text-ink">Profile settings</h2>
           <p className="mt-1 text-sm text-[var(--warning)]">NOTICE:</p>
           <p className="mt-1 text-sm text-[var(--warning)]">
-            Changes you make to these profile settings will be reflected on the public Leadership
-            page when you hold a leadership entry.
+            Your name and profile picture appear on the public Leadership page when your account
+            is assigned to a public role.
           </p>
         </div>
         <div className="flex items-center gap-4">

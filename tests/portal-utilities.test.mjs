@@ -12,6 +12,8 @@ async function importTs(path, replace = (s) => s) {
   return import(`data:text/javascript;base64,${Buffer.from(code).toString("base64")}`);
 }
 const calendar = await importTs("src/lib/portal/calendar.ts");
+const { getOrgChartAccess, getOrgChartSearchFocus, getOrgChartView, searchOrgChart } =
+  await importTs("src/lib/portal/org-chart.ts");
 const emailTemplate = await importTs("src/lib/portal/email-template.ts");
 globalThis.portalTestEmailTemplate = emailTemplate;
 const notificationSource = await readFile("src/lib/portal/notifications.server.ts", "utf8");
@@ -30,6 +32,77 @@ const notification = await importTs("src/lib/portal/notifications.server.ts", (s
       "const getServerConfig=()=>globalThis.portalTestConfig;",
     ),
 );
+
+test("org chart role previews open a sample while assigned leadership has live access", () => {
+  assert.equal(getOrgChartAccess(["member"], [], "admin"), "preview");
+  assert.equal(getOrgChartAccess(["member"], [], "executive"), "preview");
+  assert.equal(getOrgChartAccess(["member"], [], "member"), "restricted");
+  assert.equal(getOrgChartAccess(["member"], []), "restricted");
+  assert.equal(getOrgChartAccess(["executive"], []), "live");
+  assert.equal(getOrgChartAccess(["super_admin"], [], "admin"), "live");
+  assert.equal(getOrgChartAccess(["member"], ["founding_president"]), "live");
+  assert.equal(getOrgChartAccess(["member"], ["vc_mentorship"], "member"), "live");
+});
+
+test("org chart breadcrumbs and the slider track the direct reports in focus", () => {
+  const nodes = [
+    { id: "president", kind: "president", parent_id: null },
+    { id: "mentorship", kind: "division", parent_id: "president" },
+    { id: "mentor", kind: "mentor", parent_id: "mentorship" },
+    { id: "beginner", kind: "cohort", parent_id: "mentor" },
+  ];
+  const entries = new Map(nodes.map((entry) => [entry.id, entry]));
+  assert.deepEqual(getOrgChartView(entries, "mentorship", 0).trail, nodes.slice(1, 2));
+  assert.equal(getOrgChartView(entries, "mentorship", 0).depth, 2);
+  assert.deepEqual(getOrgChartView(entries, "mentor", 1).trail, nodes.slice(1, 3));
+  assert.equal(getOrgChartView(entries, "mentor", 1).depth, 3);
+  assert.deepEqual(getOrgChartView(entries, "beginner", 2).trail, nodes.slice(1));
+  assert.equal(getOrgChartView(entries, "beginner", 2).depth, 4);
+  for (const depth of [0, 1, 2, 3, 4]) {
+    assert.deepEqual(getOrgChartView(entries, null, depth), {
+      trail: [],
+      focused: undefined,
+      depth,
+    });
+  }
+  assert.equal(getOrgChartView(entries, "removed", 1).depth, 1);
+});
+
+test("org chart search finds members and role titles at every depth and reveals the matching card", () => {
+  const nodes = [
+    { id: "president", kind: "president", title: "Founding President", parent_id: null },
+    {
+      id: "mentorship",
+      kind: "division",
+      title: "Mentorship",
+      lead_title: "Vice Chair of Mentorship",
+      parent_id: "president",
+    },
+    { id: "mentor", kind: "mentor", title: "Mentor", parent_id: "mentorship" },
+    { id: "beginner", kind: "cohort", title: "Beginner", parent_id: "mentor" },
+    {
+      id: "student",
+      kind: "student",
+      title: "General Researcher / Student",
+      member_name: "Inés Ajayi",
+      parent_id: "beginner",
+    },
+  ];
+  const entries = new Map(nodes.map((entry) => [entry.id, entry]));
+  assert.deepEqual(searchOrgChart(nodes, "  INES researcher "), [nodes[4]]);
+  assert.deepEqual(searchOrgChart(nodes, "vice chair"), [nodes[1]]);
+  assert.equal(searchOrgChart(nodes, "mentor")[0].id, "mentor");
+  assert.deepEqual(searchOrgChart(nodes, "secretary"), []);
+  assert.deepEqual(searchOrgChart(nodes, " "), []);
+  assert.deepEqual(nodes.map(getOrgChartSearchFocus), [
+    null,
+    "mentorship",
+    "mentor",
+    "beginner",
+    "beginner",
+  ]);
+  assert.equal(getOrgChartView(entries, getOrgChartSearchFocus(nodes[4]), 0).depth, 4);
+});
 
 test("branded notification emails escape member content and keep direct preferences and portal links", () => {
   const html = emailTemplate.renderPortalEmail({

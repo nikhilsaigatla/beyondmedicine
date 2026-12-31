@@ -34,6 +34,7 @@ export interface CurrentUserData {
     decided_at?: string | null;
   } | null;
   roles: AppRole[];
+  assignedRoles: AppRole[];
   positions: PositionTitle[];
   isSuperAdmin: boolean;
   isExecutive: boolean;
@@ -131,6 +132,7 @@ export function useCurrentUser() {
           rolePreview === "admin" && localAdmin && !roles.includes("super_admin")
             ? [...roles, "super_admin"]
             : roles,
+        assignedRoles: roles,
         positions,
         isSuperAdmin,
         isExecutive,

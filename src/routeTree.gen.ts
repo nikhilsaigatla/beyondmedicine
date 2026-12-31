@@ -9,56 +9,45 @@
 // Additionally, you should also exclude this file from your linter and/or formatter to prevent it from being checked or modified.
 
 import { Route as rootRouteImport } from './routes/__root'
-import { Route as ResearchProcessRouteImport } from './routes/research-process'
-import { Route as LeadershipRouteImport } from './routes/leadership'
-import { Route as JournalRouteImport } from './routes/journal'
-import { Route as AuthRouteImport } from './routes/auth'
-import { Route as ApplyRouteImport } from './routes/apply'
-import { Route as AuthenticatedRouteRouteImport } from './routes/_authenticated/route'
 import { Route as IndexRouteImport } from './routes/index'
-import { Route as ApiNotificationPreferencesRouteImport } from './routes/api/notification-preferences'
-import { Route as ApiBemeRouteImport } from './routes/api/beme'
+import { Route as AuthenticatedRouteRouteImport } from './routes/_authenticated/route'
+import { Route as ApplyRouteImport } from './routes/apply'
+import { Route as AuthRouteImport } from './routes/auth'
+import { Route as JournalRouteImport } from './routes/journal'
+import { Route as LeadershipRouteImport } from './routes/leadership'
+import { Route as ResearchProcessRouteImport } from './routes/research-process'
 import { Route as AuthenticatedPortalRouteImport } from './routes/_authenticated/portal'
+import { Route as ApiBemeRouteImport } from './routes/api/beme'
+import { Route as ApiNotificationPreferencesRouteImport } from './routes/api/notification-preferences'
 import { Route as AuthenticatedPortalIndexRouteImport } from './routes/_authenticated/portal.index'
-import { Route as ApiNotificationsDispatchRouteImport } from './routes/api/notifications.dispatch'
-import { Route as AuthenticatedPortalSiteManagementRouteImport } from './routes/_authenticated/portal.site-management'
-import { Route as AuthenticatedPortalSettingsRouteImport } from './routes/_authenticated/portal.settings'
-import { Route as AuthenticatedPortalOrgChartRouteImport } from './routes/_authenticated/portal.org-chart'
-import { Route as AuthenticatedPortalNotificationsRouteImport } from './routes/_authenticated/portal.notifications'
-import { Route as AuthenticatedPortalMessagesRouteImport } from './routes/_authenticated/portal.messages'
-import { Route as AuthenticatedPortalMentorRouteImport } from './routes/_authenticated/portal.mentor'
-import { Route as AuthenticatedPortalMeetingsRouteImport } from './routes/_authenticated/portal.meetings'
-import { Route as AuthenticatedPortalMailingListRouteImport } from './routes/_authenticated/portal.mailing-list'
-import { Route as AuthenticatedPortalHelpDeskRouteImport } from './routes/_authenticated/portal.help-desk'
-import { Route as AuthenticatedPortalEventsRouteImport } from './routes/_authenticated/portal.events'
-import { Route as AuthenticatedPortalDirectoryRouteImport } from './routes/_authenticated/portal.directory'
-import { Route as AuthenticatedPortalCoursesRouteImport } from './routes/_authenticated/portal.courses'
-import { Route as AuthenticatedPortalCompleteRegistrationRouteImport } from './routes/_authenticated/portal.complete-registration'
-import { Route as AuthenticatedPortalCohortsRouteImport } from './routes/_authenticated/portal.cohorts'
-import { Route as AuthenticatedPortalCalendarRouteImport } from './routes/_authenticated/portal.calendar'
-import { Route as AuthenticatedPortalBemeRouteImport } from './routes/_authenticated/portal.beme'
-import { Route as AuthenticatedPortalAnnouncementsRouteImport } from './routes/_authenticated/portal.announcements'
-import { Route as AuthenticatedPortalAdmissionsRouteImport } from './routes/_authenticated/portal.admissions'
 import { Route as AuthenticatedPortalAdminRouteImport } from './routes/_authenticated/portal.admin'
+import { Route as AuthenticatedPortalAdmissionsRouteImport } from './routes/_authenticated/portal.admissions'
+import { Route as AuthenticatedPortalAnnouncementsRouteImport } from './routes/_authenticated/portal.announcements'
+import { Route as AuthenticatedPortalBemeRouteImport } from './routes/_authenticated/portal.beme'
+import { Route as AuthenticatedPortalCalendarRouteImport } from './routes/_authenticated/portal.calendar'
+import { Route as AuthenticatedPortalCohortsRouteImport } from './routes/_authenticated/portal.cohorts'
+import { Route as AuthenticatedPortalCompleteRegistrationRouteImport } from './routes/_authenticated/portal.complete-registration'
+import { Route as AuthenticatedPortalCoursesRouteImport } from './routes/_authenticated/portal.courses'
+import { Route as AuthenticatedPortalDirectoryRouteImport } from './routes/_authenticated/portal.directory'
+import { Route as AuthenticatedPortalEventsRouteImport } from './routes/_authenticated/portal.events'
+import { Route as AuthenticatedPortalHelpDeskRouteImport } from './routes/_authenticated/portal.help-desk'
+import { Route as AuthenticatedPortalMailingListRouteImport } from './routes/_authenticated/portal.mailing-list'
+import { Route as AuthenticatedPortalMeetingsRouteImport } from './routes/_authenticated/portal.meetings'
+import { Route as AuthenticatedPortalMentorRouteImport } from './routes/_authenticated/portal.mentor'
+import { Route as AuthenticatedPortalMessagesRouteImport } from './routes/_authenticated/portal.messages'
+import { Route as AuthenticatedPortalNotificationsRouteImport } from './routes/_authenticated/portal.notifications'
+import { Route as AuthenticatedPortalOrgChartRouteImport } from './routes/_authenticated/portal.org-chart'
+import { Route as AuthenticatedPortalSettingsRouteImport } from './routes/_authenticated/portal.settings'
+import { Route as AuthenticatedPortalSiteManagementRouteImport } from './routes/_authenticated/portal.site-management'
+import { Route as ApiNotificationsDispatchRouteImport } from './routes/api/notifications.dispatch'
 
-const ResearchProcessRoute = ResearchProcessRouteImport.update({
-  id: '/research-process',
-  path: '/research-process',
+const IndexRoute = IndexRouteImport.update({
+  id: '/',
+  path: '/',
   getParentRoute: () => rootRouteImport,
 } as any)
-const LeadershipRoute = LeadershipRouteImport.update({
-  id: '/leadership',
-  path: '/leadership',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const JournalRoute = JournalRouteImport.update({
-  id: '/journal',
-  path: '/journal',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const AuthRoute = AuthRouteImport.update({
-  id: '/auth',
-  path: '/auth',
+const AuthenticatedRouteRoute = AuthenticatedRouteRouteImport.update({
+  id: '/_authenticated',
   getParentRoute: () => rootRouteImport,
 } as any)
 const ApplyRoute = ApplyRouteImport.update({
@@ -66,13 +55,34 @@ const ApplyRoute = ApplyRouteImport.update({
   path: '/apply',
   getParentRoute: () => rootRouteImport,
 } as any)
-const AuthenticatedRouteRoute = AuthenticatedRouteRouteImport.update({
-  id: '/_authenticated',
+const AuthRoute = AuthRouteImport.update({
+  id: '/auth',
+  path: '/auth',
   getParentRoute: () => rootRouteImport,
 } as any)
-const IndexRoute = IndexRouteImport.update({
-  id: '/',
-  path: '/',
+const JournalRoute = JournalRouteImport.update({
+  id: '/journal',
+  path: '/journal',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const LeadershipRoute = LeadershipRouteImport.update({
+  id: '/leadership',
+  path: '/leadership',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ResearchProcessRoute = ResearchProcessRouteImport.update({
+  id: '/research-process',
+  path: '/research-process',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const AuthenticatedPortalRoute = AuthenticatedPortalRouteImport.update({
+  id: '/portal',
+  path: '/portal',
+  getParentRoute: () => AuthenticatedRouteRoute,
+} as any)
+const ApiBemeRoute = ApiBemeRouteImport.update({
+  id: '/api/beme',
+  path: '/api/beme',
   getParentRoute: () => rootRouteImport,
 } as any)
 const ApiNotificationPreferencesRoute =
@@ -81,127 +91,16 @@ const ApiNotificationPreferencesRoute =
     path: '/api/notification-preferences',
     getParentRoute: () => rootRouteImport,
   } as any)
-const ApiBemeRoute = ApiBemeRouteImport.update({
-  id: '/api/beme',
-  path: '/api/beme',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const AuthenticatedPortalRoute = AuthenticatedPortalRouteImport.update({
-  id: '/portal',
-  path: '/portal',
-  getParentRoute: () => AuthenticatedRouteRoute,
-} as any)
 const AuthenticatedPortalIndexRoute =
   AuthenticatedPortalIndexRouteImport.update({
     id: '/',
     path: '/',
     getParentRoute: () => AuthenticatedPortalRoute,
   } as any)
-const ApiNotificationsDispatchRoute =
-  ApiNotificationsDispatchRouteImport.update({
-    id: '/api/notifications/dispatch',
-    path: '/api/notifications/dispatch',
-    getParentRoute: () => rootRouteImport,
-  } as any)
-const AuthenticatedPortalSiteManagementRoute =
-  AuthenticatedPortalSiteManagementRouteImport.update({
-    id: '/site-management',
-    path: '/site-management',
-    getParentRoute: () => AuthenticatedPortalRoute,
-  } as any)
-const AuthenticatedPortalSettingsRoute =
-  AuthenticatedPortalSettingsRouteImport.update({
-    id: '/settings',
-    path: '/settings',
-    getParentRoute: () => AuthenticatedPortalRoute,
-  } as any)
-const AuthenticatedPortalOrgChartRoute =
-  AuthenticatedPortalOrgChartRouteImport.update({
-    id: '/org-chart',
-    path: '/org-chart',
-    getParentRoute: () => AuthenticatedPortalRoute,
-  } as any)
-const AuthenticatedPortalNotificationsRoute =
-  AuthenticatedPortalNotificationsRouteImport.update({
-    id: '/notifications',
-    path: '/notifications',
-    getParentRoute: () => AuthenticatedPortalRoute,
-  } as any)
-const AuthenticatedPortalMessagesRoute =
-  AuthenticatedPortalMessagesRouteImport.update({
-    id: '/messages',
-    path: '/messages',
-    getParentRoute: () => AuthenticatedPortalRoute,
-  } as any)
-const AuthenticatedPortalMentorRoute =
-  AuthenticatedPortalMentorRouteImport.update({
-    id: '/mentor',
-    path: '/mentor',
-    getParentRoute: () => AuthenticatedPortalRoute,
-  } as any)
-const AuthenticatedPortalMeetingsRoute =
-  AuthenticatedPortalMeetingsRouteImport.update({
-    id: '/meetings',
-    path: '/meetings',
-    getParentRoute: () => AuthenticatedPortalRoute,
-  } as any)
-const AuthenticatedPortalMailingListRoute =
-  AuthenticatedPortalMailingListRouteImport.update({
-    id: '/mailing-list',
-    path: '/mailing-list',
-    getParentRoute: () => AuthenticatedPortalRoute,
-  } as any)
-const AuthenticatedPortalHelpDeskRoute =
-  AuthenticatedPortalHelpDeskRouteImport.update({
-    id: '/help-desk',
-    path: '/help-desk',
-    getParentRoute: () => AuthenticatedPortalRoute,
-  } as any)
-const AuthenticatedPortalEventsRoute =
-  AuthenticatedPortalEventsRouteImport.update({
-    id: '/events',
-    path: '/events',
-    getParentRoute: () => AuthenticatedPortalRoute,
-  } as any)
-const AuthenticatedPortalDirectoryRoute =
-  AuthenticatedPortalDirectoryRouteImport.update({
-    id: '/directory',
-    path: '/directory',
-    getParentRoute: () => AuthenticatedPortalRoute,
-  } as any)
-const AuthenticatedPortalCoursesRoute =
-  AuthenticatedPortalCoursesRouteImport.update({
-    id: '/courses',
-    path: '/courses',
-    getParentRoute: () => AuthenticatedPortalRoute,
-  } as any)
-const AuthenticatedPortalCompleteRegistrationRoute =
-  AuthenticatedPortalCompleteRegistrationRouteImport.update({
-    id: '/complete-registration',
-    path: '/complete-registration',
-    getParentRoute: () => AuthenticatedPortalRoute,
-  } as any)
-const AuthenticatedPortalCohortsRoute =
-  AuthenticatedPortalCohortsRouteImport.update({
-    id: '/cohorts',
-    path: '/cohorts',
-    getParentRoute: () => AuthenticatedPortalRoute,
-  } as any)
-const AuthenticatedPortalCalendarRoute =
-  AuthenticatedPortalCalendarRouteImport.update({
-    id: '/calendar',
-    path: '/calendar',
-    getParentRoute: () => AuthenticatedPortalRoute,
-  } as any)
-const AuthenticatedPortalBemeRoute = AuthenticatedPortalBemeRouteImport.update({
-  id: '/beme',
-  path: '/beme',
-  getParentRoute: () => AuthenticatedPortalRoute,
-} as any)
-const AuthenticatedPortalAnnouncementsRoute =
-  AuthenticatedPortalAnnouncementsRouteImport.update({
-    id: '/announcements',
-    path: '/announcements',
+const AuthenticatedPortalAdminRoute =
+  AuthenticatedPortalAdminRouteImport.update({
+    id: '/admin',
+    path: '/admin',
     getParentRoute: () => AuthenticatedPortalRoute,
   } as any)
 const AuthenticatedPortalAdmissionsRoute =
@@ -210,11 +109,112 @@ const AuthenticatedPortalAdmissionsRoute =
     path: '/admissions',
     getParentRoute: () => AuthenticatedPortalRoute,
   } as any)
-const AuthenticatedPortalAdminRoute =
-  AuthenticatedPortalAdminRouteImport.update({
-    id: '/admin',
-    path: '/admin',
+const AuthenticatedPortalAnnouncementsRoute =
+  AuthenticatedPortalAnnouncementsRouteImport.update({
+    id: '/announcements',
+    path: '/announcements',
     getParentRoute: () => AuthenticatedPortalRoute,
+  } as any)
+const AuthenticatedPortalBemeRoute = AuthenticatedPortalBemeRouteImport.update({
+  id: '/beme',
+  path: '/beme',
+  getParentRoute: () => AuthenticatedPortalRoute,
+} as any)
+const AuthenticatedPortalCalendarRoute =
+  AuthenticatedPortalCalendarRouteImport.update({
+    id: '/calendar',
+    path: '/calendar',
+    getParentRoute: () => AuthenticatedPortalRoute,
+  } as any)
+const AuthenticatedPortalCohortsRoute =
+  AuthenticatedPortalCohortsRouteImport.update({
+    id: '/cohorts',
+    path: '/cohorts',
+    getParentRoute: () => AuthenticatedPortalRoute,
+  } as any)
+const AuthenticatedPortalCompleteRegistrationRoute =
+  AuthenticatedPortalCompleteRegistrationRouteImport.update({
+    id: '/complete-registration',
+    path: '/complete-registration',
+    getParentRoute: () => AuthenticatedPortalRoute,
+  } as any)
+const AuthenticatedPortalCoursesRoute =
+  AuthenticatedPortalCoursesRouteImport.update({
+    id: '/courses',
+    path: '/courses',
+    getParentRoute: () => AuthenticatedPortalRoute,
+  } as any)
+const AuthenticatedPortalDirectoryRoute =
+  AuthenticatedPortalDirectoryRouteImport.update({
+    id: '/directory',
+    path: '/directory',
+    getParentRoute: () => AuthenticatedPortalRoute,
+  } as any)
+const AuthenticatedPortalEventsRoute =
+  AuthenticatedPortalEventsRouteImport.update({
+    id: '/events',
+    path: '/events',
+    getParentRoute: () => AuthenticatedPortalRoute,
+  } as any)
+const AuthenticatedPortalHelpDeskRoute =
+  AuthenticatedPortalHelpDeskRouteImport.update({
+    id: '/help-desk',
+    path: '/help-desk',
+    getParentRoute: () => AuthenticatedPortalRoute,
+  } as any)
+const AuthenticatedPortalMailingListRoute =
+  AuthenticatedPortalMailingListRouteImport.update({
+    id: '/mailing-list',
+    path: '/mailing-list',
+    getParentRoute: () => AuthenticatedPortalRoute,
+  } as any)
+const AuthenticatedPortalMeetingsRoute =
+  AuthenticatedPortalMeetingsRouteImport.update({
+    id: '/meetings',
+    path: '/meetings',
+    getParentRoute: () => AuthenticatedPortalRoute,
+  } as any)
+const AuthenticatedPortalMentorRoute =
+  AuthenticatedPortalMentorRouteImport.update({
+    id: '/mentor',
+    path: '/mentor',
+    getParentRoute: () => AuthenticatedPortalRoute,
+  } as any)
+const AuthenticatedPortalMessagesRoute =
+  AuthenticatedPortalMessagesRouteImport.update({
+    id: '/messages',
+    path: '/messages',
+    getParentRoute: () => AuthenticatedPortalRoute,
+  } as any)
+const AuthenticatedPortalNotificationsRoute =
+  AuthenticatedPortalNotificationsRouteImport.update({
+    id: '/notifications',
+    path: '/notifications',
+    getParentRoute: () => AuthenticatedPortalRoute,
+  } as any)
+const AuthenticatedPortalOrgChartRoute =
+  AuthenticatedPortalOrgChartRouteImport.update({
+    id: '/org-chart',
+    path: '/org-chart',
+    getParentRoute: () => AuthenticatedPortalRoute,
+  } as any)
+const AuthenticatedPortalSettingsRoute =
+  AuthenticatedPortalSettingsRouteImport.update({
+    id: '/settings',
+    path: '/settings',
+    getParentRoute: () => AuthenticatedPortalRoute,
+  } as any)
+const AuthenticatedPortalSiteManagementRoute =
+  AuthenticatedPortalSiteManagementRouteImport.update({
+    id: '/site-management',
+    path: '/site-management',
+    getParentRoute: () => AuthenticatedPortalRoute,
+  } as any)
+const ApiNotificationsDispatchRoute =
+  ApiNotificationsDispatchRouteImport.update({
+    id: '/api/notifications/dispatch',
+    path: '/api/notifications/dispatch',
+    getParentRoute: () => rootRouteImport,
   } as any)
 
 export interface FileRoutesByFullPath {
@@ -428,39 +428,11 @@ export interface RootRouteChildren {
 
 declare module '@tanstack/react-router' {
   interface FileRoutesByPath {
-    '/research-process': {
-      id: '/research-process'
-      path: '/research-process'
-      fullPath: '/research-process'
-      preLoaderRoute: typeof ResearchProcessRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/leadership': {
-      id: '/leadership'
-      path: '/leadership'
-      fullPath: '/leadership'
-      preLoaderRoute: typeof LeadershipRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/journal': {
-      id: '/journal'
-      path: '/journal'
-      fullPath: '/journal'
-      preLoaderRoute: typeof JournalRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/auth': {
-      id: '/auth'
-      path: '/auth'
-      fullPath: '/auth'
-      preLoaderRoute: typeof AuthRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/apply': {
-      id: '/apply'
-      path: '/apply'
-      fullPath: '/apply'
-      preLoaderRoute: typeof ApplyRouteImport
+    '/': {
+      id: '/'
+      path: '/'
+      fullPath: '/'
+      preLoaderRoute: typeof IndexRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/_authenticated': {
@@ -470,25 +442,39 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AuthenticatedRouteRouteImport
       parentRoute: typeof rootRouteImport
     }
-    '/': {
-      id: '/'
-      path: '/'
-      fullPath: '/'
-      preLoaderRoute: typeof IndexRouteImport
+    '/apply': {
+      id: '/apply'
+      path: '/apply'
+      fullPath: '/apply'
+      preLoaderRoute: typeof ApplyRouteImport
       parentRoute: typeof rootRouteImport
     }
-    '/api/notification-preferences': {
-      id: '/api/notification-preferences'
-      path: '/api/notification-preferences'
-      fullPath: '/api/notification-preferences'
-      preLoaderRoute: typeof ApiNotificationPreferencesRouteImport
+    '/auth': {
+      id: '/auth'
+      path: '/auth'
+      fullPath: '/auth'
+      preLoaderRoute: typeof AuthRouteImport
       parentRoute: typeof rootRouteImport
     }
-    '/api/beme': {
-      id: '/api/beme'
-      path: '/api/beme'
-      fullPath: '/api/beme'
-      preLoaderRoute: typeof ApiBemeRouteImport
+    '/journal': {
+      id: '/journal'
+      path: '/journal'
+      fullPath: '/journal'
+      preLoaderRoute: typeof JournalRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/leadership': {
+      id: '/leadership'
+      path: '/leadership'
+      fullPath: '/leadership'
+      preLoaderRoute: typeof LeadershipRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/research-process': {
+      id: '/research-process'
+      path: '/research-process'
+      fullPath: '/research-process'
+      preLoaderRoute: typeof ResearchProcessRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/_authenticated/portal': {
@@ -498,6 +484,20 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AuthenticatedPortalRouteImport
       parentRoute: typeof AuthenticatedRouteRoute
     }
+    '/api/beme': {
+      id: '/api/beme'
+      path: '/api/beme'
+      fullPath: '/api/beme'
+      preLoaderRoute: typeof ApiBemeRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/api/notification-preferences': {
+      id: '/api/notification-preferences'
+      path: '/api/notification-preferences'
+      fullPath: '/api/notification-preferences'
+      preLoaderRoute: typeof ApiNotificationPreferencesRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/_authenticated/portal/': {
       id: '/_authenticated/portal/'
       path: '/'
@@ -505,130 +505,11 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AuthenticatedPortalIndexRouteImport
       parentRoute: typeof AuthenticatedPortalRoute
     }
-    '/api/notifications/dispatch': {
-      id: '/api/notifications/dispatch'
-      path: '/api/notifications/dispatch'
-      fullPath: '/api/notifications/dispatch'
-      preLoaderRoute: typeof ApiNotificationsDispatchRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/_authenticated/portal/site-management': {
-      id: '/_authenticated/portal/site-management'
-      path: '/site-management'
-      fullPath: '/portal/site-management'
-      preLoaderRoute: typeof AuthenticatedPortalSiteManagementRouteImport
-      parentRoute: typeof AuthenticatedPortalRoute
-    }
-    '/_authenticated/portal/settings': {
-      id: '/_authenticated/portal/settings'
-      path: '/settings'
-      fullPath: '/portal/settings'
-      preLoaderRoute: typeof AuthenticatedPortalSettingsRouteImport
-      parentRoute: typeof AuthenticatedPortalRoute
-    }
-    '/_authenticated/portal/org-chart': {
-      id: '/_authenticated/portal/org-chart'
-      path: '/org-chart'
-      fullPath: '/portal/org-chart'
-      preLoaderRoute: typeof AuthenticatedPortalOrgChartRouteImport
-      parentRoute: typeof AuthenticatedPortalRoute
-    }
-    '/_authenticated/portal/notifications': {
-      id: '/_authenticated/portal/notifications'
-      path: '/notifications'
-      fullPath: '/portal/notifications'
-      preLoaderRoute: typeof AuthenticatedPortalNotificationsRouteImport
-      parentRoute: typeof AuthenticatedPortalRoute
-    }
-    '/_authenticated/portal/messages': {
-      id: '/_authenticated/portal/messages'
-      path: '/messages'
-      fullPath: '/portal/messages'
-      preLoaderRoute: typeof AuthenticatedPortalMessagesRouteImport
-      parentRoute: typeof AuthenticatedPortalRoute
-    }
-    '/_authenticated/portal/mentor': {
-      id: '/_authenticated/portal/mentor'
-      path: '/mentor'
-      fullPath: '/portal/mentor'
-      preLoaderRoute: typeof AuthenticatedPortalMentorRouteImport
-      parentRoute: typeof AuthenticatedPortalRoute
-    }
-    '/_authenticated/portal/meetings': {
-      id: '/_authenticated/portal/meetings'
-      path: '/meetings'
-      fullPath: '/portal/meetings'
-      preLoaderRoute: typeof AuthenticatedPortalMeetingsRouteImport
-      parentRoute: typeof AuthenticatedPortalRoute
-    }
-    '/_authenticated/portal/mailing-list': {
-      id: '/_authenticated/portal/mailing-list'
-      path: '/mailing-list'
-      fullPath: '/portal/mailing-list'
-      preLoaderRoute: typeof AuthenticatedPortalMailingListRouteImport
-      parentRoute: typeof AuthenticatedPortalRoute
-    }
-    '/_authenticated/portal/help-desk': {
-      id: '/_authenticated/portal/help-desk'
-      path: '/help-desk'
-      fullPath: '/portal/help-desk'
-      preLoaderRoute: typeof AuthenticatedPortalHelpDeskRouteImport
-      parentRoute: typeof AuthenticatedPortalRoute
-    }
-    '/_authenticated/portal/events': {
-      id: '/_authenticated/portal/events'
-      path: '/events'
-      fullPath: '/portal/events'
-      preLoaderRoute: typeof AuthenticatedPortalEventsRouteImport
-      parentRoute: typeof AuthenticatedPortalRoute
-    }
-    '/_authenticated/portal/directory': {
-      id: '/_authenticated/portal/directory'
-      path: '/directory'
-      fullPath: '/portal/directory'
-      preLoaderRoute: typeof AuthenticatedPortalDirectoryRouteImport
-      parentRoute: typeof AuthenticatedPortalRoute
-    }
-    '/_authenticated/portal/courses': {
-      id: '/_authenticated/portal/courses'
-      path: '/courses'
-      fullPath: '/portal/courses'
-      preLoaderRoute: typeof AuthenticatedPortalCoursesRouteImport
-      parentRoute: typeof AuthenticatedPortalRoute
-    }
-    '/_authenticated/portal/complete-registration': {
-      id: '/_authenticated/portal/complete-registration'
-      path: '/complete-registration'
-      fullPath: '/portal/complete-registration'
-      preLoaderRoute: typeof AuthenticatedPortalCompleteRegistrationRouteImport
-      parentRoute: typeof AuthenticatedPortalRoute
-    }
-    '/_authenticated/portal/cohorts': {
-      id: '/_authenticated/portal/cohorts'
-      path: '/cohorts'
-      fullPath: '/portal/cohorts'
-      preLoaderRoute: typeof AuthenticatedPortalCohortsRouteImport
-      parentRoute: typeof AuthenticatedPortalRoute
-    }
-    '/_authenticated/portal/calendar': {
-      id: '/_authenticated/portal/calendar'
-      path: '/calendar'
-      fullPath: '/portal/calendar'
-      preLoaderRoute: typeof AuthenticatedPortalCalendarRouteImport
-      parentRoute: typeof AuthenticatedPortalRoute
-    }
-    '/_authenticated/portal/beme': {
-      id: '/_authenticated/portal/beme'
-      path: '/beme'
-      fullPath: '/portal/beme'
-      preLoaderRoute: typeof AuthenticatedPortalBemeRouteImport
-      parentRoute: typeof AuthenticatedPortalRoute
-    }
-    '/_authenticated/portal/announcements': {
-      id: '/_authenticated/portal/announcements'
-      path: '/announcements'
-      fullPath: '/portal/announcements'
-      preLoaderRoute: typeof AuthenticatedPortalAnnouncementsRouteImport
+    '/_authenticated/portal/admin': {
+      id: '/_authenticated/portal/admin'
+      path: '/admin'
+      fullPath: '/portal/admin'
+      preLoaderRoute: typeof AuthenticatedPortalAdminRouteImport
       parentRoute: typeof AuthenticatedPortalRoute
     }
     '/_authenticated/portal/admissions': {
@@ -638,12 +519,131 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AuthenticatedPortalAdmissionsRouteImport
       parentRoute: typeof AuthenticatedPortalRoute
     }
-    '/_authenticated/portal/admin': {
-      id: '/_authenticated/portal/admin'
-      path: '/admin'
-      fullPath: '/portal/admin'
-      preLoaderRoute: typeof AuthenticatedPortalAdminRouteImport
+    '/_authenticated/portal/announcements': {
+      id: '/_authenticated/portal/announcements'
+      path: '/announcements'
+      fullPath: '/portal/announcements'
+      preLoaderRoute: typeof AuthenticatedPortalAnnouncementsRouteImport
       parentRoute: typeof AuthenticatedPortalRoute
+    }
+    '/_authenticated/portal/beme': {
+      id: '/_authenticated/portal/beme'
+      path: '/beme'
+      fullPath: '/portal/beme'
+      preLoaderRoute: typeof AuthenticatedPortalBemeRouteImport
+      parentRoute: typeof AuthenticatedPortalRoute
+    }
+    '/_authenticated/portal/calendar': {
+      id: '/_authenticated/portal/calendar'
+      path: '/calendar'
+      fullPath: '/portal/calendar'
+      preLoaderRoute: typeof AuthenticatedPortalCalendarRouteImport
+      parentRoute: typeof AuthenticatedPortalRoute
+    }
+    '/_authenticated/portal/cohorts': {
+      id: '/_authenticated/portal/cohorts'
+      path: '/cohorts'
+      fullPath: '/portal/cohorts'
+      preLoaderRoute: typeof AuthenticatedPortalCohortsRouteImport
+      parentRoute: typeof AuthenticatedPortalRoute
+    }
+    '/_authenticated/portal/complete-registration': {
+      id: '/_authenticated/portal/complete-registration'
+      path: '/complete-registration'
+      fullPath: '/portal/complete-registration'
+      preLoaderRoute: typeof AuthenticatedPortalCompleteRegistrationRouteImport
+      parentRoute: typeof AuthenticatedPortalRoute
+    }
+    '/_authenticated/portal/courses': {
+      id: '/_authenticated/portal/courses'
+      path: '/courses'
+      fullPath: '/portal/courses'
+      preLoaderRoute: typeof AuthenticatedPortalCoursesRouteImport
+      parentRoute: typeof AuthenticatedPortalRoute
+    }
+    '/_authenticated/portal/directory': {
+      id: '/_authenticated/portal/directory'
+      path: '/directory'
+      fullPath: '/portal/directory'
+      preLoaderRoute: typeof AuthenticatedPortalDirectoryRouteImport
+      parentRoute: typeof AuthenticatedPortalRoute
+    }
+    '/_authenticated/portal/events': {
+      id: '/_authenticated/portal/events'
+      path: '/events'
+      fullPath: '/portal/events'
+      preLoaderRoute: typeof AuthenticatedPortalEventsRouteImport
+      parentRoute: typeof AuthenticatedPortalRoute
+    }
+    '/_authenticated/portal/help-desk': {
+      id: '/_authenticated/portal/help-desk'
+      path: '/help-desk'
+      fullPath: '/portal/help-desk'
+      preLoaderRoute: typeof AuthenticatedPortalHelpDeskRouteImport
+      parentRoute: typeof AuthenticatedPortalRoute
+    }
+    '/_authenticated/portal/mailing-list': {
+      id: '/_authenticated/portal/mailing-list'
+      path: '/mailing-list'
+      fullPath: '/portal/mailing-list'
+      preLoaderRoute: typeof AuthenticatedPortalMailingListRouteImport
+      parentRoute: typeof AuthenticatedPortalRoute
+    }
+    '/_authenticated/portal/meetings': {
+      id: '/_authenticated/portal/meetings'
+      path: '/meetings'
+      fullPath: '/portal/meetings'
+      preLoaderRoute: typeof AuthenticatedPortalMeetingsRouteImport
+      parentRoute: typeof AuthenticatedPortalRoute
+    }
+    '/_authenticated/portal/mentor': {
+      id: '/_authenticated/portal/mentor'
+      path: '/mentor'
+      fullPath: '/portal/mentor'
+      preLoaderRoute: typeof AuthenticatedPortalMentorRouteImport
+      parentRoute: typeof AuthenticatedPortalRoute
+    }
+    '/_authenticated/portal/messages': {
+      id: '/_authenticated/portal/messages'
+      path: '/messages'
+      fullPath: '/portal/messages'
+      preLoaderRoute: typeof AuthenticatedPortalMessagesRouteImport
+      parentRoute: typeof AuthenticatedPortalRoute
+    }
+    '/_authenticated/portal/notifications': {
+      id: '/_authenticated/portal/notifications'
+      path: '/notifications'
+      fullPath: '/portal/notifications'
+      preLoaderRoute: typeof AuthenticatedPortalNotificationsRouteImport
+      parentRoute: typeof AuthenticatedPortalRoute
+    }
+    '/_authenticated/portal/org-chart': {
+      id: '/_authenticated/portal/org-chart'
+      path: '/org-chart'
+      fullPath: '/portal/org-chart'
+      preLoaderRoute: typeof AuthenticatedPortalOrgChartRouteImport
+      parentRoute: typeof AuthenticatedPortalRoute
+    }
+    '/_authenticated/portal/settings': {
+      id: '/_authenticated/portal/settings'
+      path: '/settings'
+      fullPath: '/portal/settings'
+      preLoaderRoute: typeof AuthenticatedPortalSettingsRouteImport
+      parentRoute: typeof AuthenticatedPortalRoute
+    }
+    '/_authenticated/portal/site-management': {
+      id: '/_authenticated/portal/site-management'
+      path: '/site-management'
+      fullPath: '/portal/site-management'
+      preLoaderRoute: typeof AuthenticatedPortalSiteManagementRouteImport
+      parentRoute: typeof AuthenticatedPortalRoute
+    }
+    '/api/notifications/dispatch': {
+      id: '/api/notifications/dispatch'
+      path: '/api/notifications/dispatch'
+      fullPath: '/api/notifications/dispatch'
+      preLoaderRoute: typeof ApiNotificationsDispatchRouteImport
+      parentRoute: typeof rootRouteImport
     }
   }
 }
