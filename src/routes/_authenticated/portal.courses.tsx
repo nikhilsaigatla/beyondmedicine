@@ -1,4 +1,5 @@
 import { CourseWork, CourseDiscussion } from "@/components/portal/course-work";
+import { MentorshipResources } from "@/components/portal/mentorship-resources";
 import {
   CourseAdministration,
   CourseDetailsEditor,
@@ -64,7 +65,15 @@ type ContentKind = "assignment" | "quiz" | "discussion" | "article" | "paper";
 type AssignmentStatus = "published" | "hidden";
 
 const searchSchema = z.object({
-  section: z.enum(courseSections).optional().catch("overview"),
+  section: z
+    .enum([...courseSections, "resources"])
+    .optional()
+    .catch("overview"),
+  resource: z
+    .enum(["sessions", "templates", "guides", "rubrics", "tools", "timeline", "teaching"])
+    .optional()
+    .catch(undefined),
+  item: z.string().max(50).optional().catch(undefined),
 });
 
 export const Route = createFileRoute("/_authenticated/portal/courses")({
@@ -260,11 +269,25 @@ function getAssignmentStatus(assignment: Assignment): AssignmentStatus {
 }
 
 function CoursesPage() {
+  const search = Route.useSearch();
+  if (search.section === "resources")
+    return (
+      <MentorshipResources
+        key={`${search.resource}:${search.item}`}
+        initialView={search.resource}
+        initialItem={search.item}
+      />
+    );
+  return <CourseWorkspace />;
+}
+
+function CourseWorkspace() {
   const { data: me } = useCurrentUser();
   const qc = useQueryClient();
   const navigate = useNavigate();
   const search = Route.useSearch();
-  const activeSection = search.section ?? "overview";
+  const activeSection: CourseSection =
+    search.section === "resources" ? "overview" : (search.section ?? "overview");
   const [selectedCourseId, setSelectedCourseId] = useState<string | null>(null);
   const [query, setQuery] = useState("");
   const [courseForm, setCourseForm] = useState(emptyCourseForm);

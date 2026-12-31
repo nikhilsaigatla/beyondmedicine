@@ -331,6 +331,12 @@ function MentorDashboard() {
         </div>
         <div className="flex flex-wrap gap-2">
           <Button asChild variant="outline" className="gap-2">
+            <Link to="/portal/courses" search={{ section: "resources" }}>
+              <BookOpen className="h-4 w-4" />
+              Teaching resources
+            </Link>
+          </Button>
+          <Button asChild variant="outline" className="gap-2">
             <Link to="/portal/courses" search={{ section: "assignments" }}>
               <ClipboardList className="h-4 w-4" />
               Coursework

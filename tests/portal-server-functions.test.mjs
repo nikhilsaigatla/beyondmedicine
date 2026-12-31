@@ -73,3 +73,9 @@ test("the authenticated password-code endpoint initializes with the installed St
   assert.equal(typeof actions.requestPasswordVerificationCode, "function");
   assert.equal(actions.requestPasswordVerificationCode.method, "POST");
 });
+
+test("the mentor teaching endpoint initializes with the installed Start API", async () => {
+  const actions = await importServerFunctions("src/lib/api/mentorship.functions.ts");
+  assert.equal(typeof actions.getTeachingMaterials, "function");
+  assert.equal(actions.getTeachingMaterials.method, "POST");
+});

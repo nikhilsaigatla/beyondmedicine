@@ -8,6 +8,7 @@ import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Textarea } from "@/components/ui/textarea";
 import { Card } from "@/components/ui/card";
+import { RubricAssessment } from "./mentorship-documents";
 type Work = {
   id: string;
   course_id: string;
@@ -388,6 +389,12 @@ function SubmissionReview({
         Grade
         <Input value={grade} onChange={(e) => setGrade(e.target.value)} />
       </label>
+      <RubricAssessment
+        onApply={(report) => {
+          setGrade(report.grade);
+          setFeedback(report.feedback);
+        }}
+      />
       <label className="block text-sm">
         Feedback
         <Textarea value={feedback} onChange={(e) => setFeedback(e.target.value)} />

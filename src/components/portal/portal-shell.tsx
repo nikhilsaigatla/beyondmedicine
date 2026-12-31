@@ -56,6 +56,7 @@ const courseNav = [
   { section: "discussions", label: "Discussions", icon: MessagesSquare },
   { section: "articles", label: "Articles", icon: FileText },
   { section: "papers", label: "Research Papers", icon: GraduationCap },
+  { section: "resources", label: "Research Resources", icon: BookOpen },
 ] as const;
 
 export function PortalShell({ children }: { children: ReactNode }) {

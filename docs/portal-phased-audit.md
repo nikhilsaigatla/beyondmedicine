@@ -1,5 +1,7 @@
 # Portal audit and implementation record — December 29, 2026
 
+December 31 addition: the mentorship team's resource project is integrated under Courses → Research Resources. See [Mentorship resources](mentorship-resources.md) for the student/mentor workflows, course-template integration, rubric assessment, validation, and prototype adaptations.
+
 This audit covers all five phases in the attached requirements before application code changes. Existing Supabase data, role hierarchy, RLS, and working components are retained. The linked production project matches the application's public Supabase hostname.
 
 | Phase                     | Existing and retained                                                                                                                                                                                                                                           | Gaps found before changes                                                                                                                                                                                                                                                 |

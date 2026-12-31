@@ -1,0 +1,457 @@
+{
+  "meetings": {
+    "orientation": {
+      "prep": [
+        "Open this page and the Orientation slides; test Present mode",
+        "Paste your cohort’s WhatsApp link on the Connect slide (Workshop tools area)",
+        "Have the onboarding form link ready to share in WhatsApp",
+        "Open the Field Mashup tool in a second tab",
+        "Have the cohort’s due dates from the Timeline page ready"
+      ],
+      "plan": [
+        [
+          "0–5",
+          "Welcome + chat waterfall",
+          "Students type name, grade, where they’re from and one medical question they’re curious about, but don’t press enter until you say “Go”.",
+          "Read 3–4 answers aloud and connect them to each other."
+        ],
+        [
+          "5–12",
+          "What Beyond Medicine is",
+          "Walk the roadmap slide: question → sources → draft → peer review → publication.",
+          "Point out the published papers on the website as the finish line."
+        ],
+        [
+          "12–20",
+          "What makes it interdisciplinary",
+          "Explain the rule: Medicine + at least 2 other disciplines that actually interact.",
+          "Use the “listing vs. connecting” slide. Ask: which one explains how the fields affect each other?"
+        ],
+        [
+          "20–32",
+          "Activity: Field Mashup",
+          "Spin the generator 2–3 times. Everyone has 2 minutes to write a question in chat. Then 5-minute pair breakouts to improve one.",
+          "Pick two chat questions and improve them live with the FOCUS check."
+        ],
+        [
+          "32–42",
+          "What makes a good research question",
+          "Teach FOCUS, then run the “broad or focused?” quiz slide.",
+          "Students answer in chat first, then click to reveal."
+        ],
+        [
+          "42–50",
+          "Onboarding form walkthrough",
+          "Share the onboarding form link and walk through what each question asks, using one example idea.",
+          "Explain solo vs. group projects and how the mentor helps pick one question."
+        ],
+        [
+          "50–55",
+          "How we work",
+          "Communication (WhatsApp, socials), deadlines, how to ask for help.",
+          "Share the assigned Coursework and Calendar schedule for their cohort."
+        ],
+        [
+          "55–60",
+          "Exit ticket + questions",
+          "Chat: “One idea I’m considering is…” and one question.",
+          "Screenshot the chat so you can follow up 1:1."
+        ]
+      ],
+      "tips": [
+        "Keep it warm. This meeting decides whether students come back.",
+        "Cameras optional; the chat is the main stage. Reward chat answers by reading them aloud with the student’s name.",
+        "If a student’s idea is only “medicine + one field”, ask: “What third field changes how we see this problem?”"
+      ],
+      "notes": [
+        "Welcome everyone. Introduce yourself, your role, and how long you’ve been with Beyond Medicine.",
+        "Give a quick preview. Tell them the meeting is interactive and the chat is how they participate.",
+        "This is a chat waterfall. Everyone posts at the same time so nobody copies and quiet students get the same airtime. Read a few out loud.",
+        "Show the website and one published paper if you can.",
+        "This is the whole program in one picture. About five months. Each meeting teaches the skill for the next step.",
+        "Our rule: Medicine plus at least two other disciplines. The fields must interact, not just appear in the same sentence.",
+        "Ask students which example they find most interesting and why. Point out each one names a population and a problem.",
+        "Open the Field Mashup tool from the Workshop tools area (or the Workshop tools button on the Activities tab). Spin, then start the timer on this slide.",
+        "Run one chat question through FOCUS out loud.",
+        "Students type A, B, C or D in chat first. Then click the answer.",
+        "Share the onboarding form link in chat now and walk through it.",
+        "Explain how groups form in your cohort. If groups are chosen, mention the Group Contract template.",
+        "",
+        "",
+        "Exit ticket: “One idea I’m considering is…” plus any question. Screenshot the chat."
+      ]
+    },
+    "r101": {
+      "prep": [
+        "Collect each student’s finalized research question",
+        "Open PubMed and Google Scholar in tabs; practice the demo search once",
+        "Share the Annotated Bibliography, Search Log and Source-Finding Guide links",
+        "Check your cohort conversation in portal Messages"
+      ],
+      "plan": [
+        [
+          "0–8",
+          "Introductions + finalized questions",
+          "Chat waterfall: name, grade, where from, finalized research question.",
+          "Read 2–3 questions aloud and name the three fields in each."
+        ],
+        [
+          "8–12",
+          "What is research + the mindset",
+          "Research is a question answered with evidence. Mindset: curious, skeptical, organized, honest.",
+          "Ask: which of the four is hardest for you?"
+        ],
+        [
+          "12–17",
+          "Types of research",
+          "Quantitative, qualitative, mixed methods, reviews. Our papers are literature-based.",
+          "Keep it short; they need the vocabulary to label sources."
+        ],
+        [
+          "17–25",
+          "Understanding sources + sorter",
+          "Primary vs. secondary, then the “Primary or secondary?” quiz slides.",
+          "Students vote in chat before you reveal."
+        ],
+        [
+          "25–38",
+          "Finding sources: live demo + Search Relay",
+          "Turn a question into keywords, build a search string, run it in PubMed and Google Scholar. Then 4 minutes: everyone runs a string for their own question and posts one title.",
+          "Share your screen; narrate every click. Praise good finds."
+        ],
+        [
+          "38–44",
+          "APA 7 references",
+          "Anatomy of a reference, then the “spot the error” quiz.",
+          "Mention Zotero (free) for generating citations, but they must check them."
+        ],
+        [
+          "44–54",
+          "Annotated bibliography",
+          "Show the 3-part annotation (summary, assessment, use). Write one together.",
+          "I do, we do, you do: model one, write the next one with the chat."
+        ],
+        [
+          "54–58",
+          "Connect + deadlines",
+          "Socials, WhatsApp, Annotated Bibliography 1, 2, 3 due dates.",
+          "Show the assigned Coursework and Calendar schedule for their cohort."
+        ],
+        [
+          "58–60",
+          "Questions + confidence check",
+          "Poll: “How confident are you finding sources? 1–5.”",
+          "DM anyone who answers 1 or 2 within 48 hours."
+        ]
+      ],
+      "tips": [
+        "The live search demo is the most important 13 minutes of the program. Don’t skip it to save time; cut the “Types of research” section instead.",
+        "Use a real student’s question for the demo (ask permission). It makes the search feel possible.",
+        "If a student finds nothing, the question is usually too narrow or uses everyday words instead of medical terms. Show them the MeSH trick."
+      ],
+      "notes": [
+        "Welcome back. Tonight is the most practical meeting: by the end you’ll have found real sources for your own question.",
+        "This agenda follows the original Research 101 deck, plus a live “Finding Sources” demo.",
+        "Chat waterfall: type it all, press enter when I say go.",
+        "Contrast with “looking something up”. Research compares many sources and reaches a conclusion you can defend.",
+        "Ask: which one is hardest for you? Most say organized. That’s why we have the Search Log template.",
+        "Your paper will be a literature-based paper: you analyze and connect published research from three fields.",
+        "Trick: if the paper has a Methods section describing what THEY did and data THEY collected, it’s primary.",
+        "Answer in chat first.",
+        "Point out that reviews are gold for finding primary studies: mine the reference list.",
+        "News is fine for finding studies but cite the original.",
+        "Now go live. Share your screen and do this with a student’s question. Show MeSH terms in PubMed and “Cited by” in Google Scholar.",
+        "Copy this into PubMed live. Then try Google Scholar. Show how results change when you remove one concept.",
+        "Start the timer. Walk through two posted sources: is it credible, recent, on topic?",
+        "Wikipedia and AI chatbots can help you start, but they are never sources in your bibliography.",
+        "Walk through each part. Point out italics on the journal name and volume, sentence case on the title, and the hanging indent.",
+        "Bonus: ask what else is missing. Answer: the DOI link.",
+        "Open the Annotated Bibliography template now. Then write one annotation together on the next slide.",
+        "Point to each part. Then pick a source a student posted in the Search Relay and write the summary together in chat.",
+        "",
+        "",
+        "Poll: how confident are you finding sources, 1–5? Follow up with anyone at 1–2."
+      ]
+    },
+    "r102": {
+      "prep": [
+        "Check every student has 9 sources (or know who doesn’t)",
+        "Share the Question Breakdown, Paper Outline and APA Paper templates",
+        "Read the Academic integrity section of the Mentor Guide",
+        "Check your cohort conversation in portal Messages"
+      ],
+      "plan": [
+        [
+          "0–5",
+          "Check-in poll",
+          "Poll: “How many of your 9 sources are done?” Chat: your question in 10 words.",
+          "Note anyone under 6 sources for a 1:1."
+        ],
+        [
+          "5–10",
+          "What a Beyond Medicine paper looks like",
+          "Walk the paper structure slide: three body sections, one per sub-question.",
+          "Show a published paper if possible."
+        ],
+        [
+          "10–22",
+          "Split your big question",
+          "Teach the 7 steps and the three ways to split (by field, by story, by scale). Show the worked example, run the “Which split works?” quiz, then 6 minutes on their own Question Breakdown worksheet.",
+          "Students post their 3 sub-questions in chat; fix one live with the checklist slide."
+        ],
+        [
+          "22–30",
+          "Thesis: answer your question",
+          "Thesis formula with one reason per sub-question, then the “Thesis upgrade” quiz.",
+          "Students post a draft thesis in chat; improve one live."
+        ],
+        [
+          "30–38",
+          "Body paragraphs: MEAL",
+          "Main idea, Evidence, Analysis, Link. Show the color-coded example.",
+          "Ask the chat to find the “A” sentence."
+        ],
+        [
+          "38–46",
+          "Citing + paraphrasing",
+          "In-text citation formats, then the “Paraphrase or plagiarism?” quiz.",
+          "Be clear and calm about integrity; most plagiarism is accidental."
+        ],
+        [
+          "46–53",
+          "Make a writing plan",
+          "Outline template + backward schedule from the due date.",
+          "“First drafts are supposed to be rough.”"
+        ],
+        [
+          "53–60",
+          "Commit + wrap-up",
+          "Chat: “I will finish my ___ section by ___.” Connect slides + thanks.",
+          "Screenshot commitments; check in halfway."
+        ]
+      ],
+      "tips": [
+        "Students who are behind on sources can still outline. Don’t let them wait for source 9 to start writing.",
+        "Splitting the big question is the step most students skip. If you only teach one thing, teach that: three sub-questions = three body sections = a paper they know how to write.",
+        "When students say “I don’t know how to start”, tell them to start with a body section, not the introduction."
+      ],
+      "notes": [
+        "Tonight we turn your sources into a paper.",
+        "Preview.",
+        "Use your platform’s poll if you have one; otherwise have them type the letter. This slide has no correct answer.",
+        "Walk each part. The introduction ends with the big research question and thesis. The three body sections each answer one sub-question. The discussion connects them; the conclusion gives implications, limitations and future research.",
+        "This is the key idea tonight. Students who know their three sub-questions know exactly what to write about.",
+        "Go slowly. Model every step with the sleep example on the next slides.",
+        "By field is the easiest place to start because every Beyond Medicine question already has three fields.",
+        "Point out the split here is “by field” and also “by story” (what, why, what to do). Each section gets about three of the nine sources.",
+        "A is definitions only, C is yes/no, D stays in one field.",
+        "Run one student’s chat answer through this list.",
+        "Start the timer. Fix one or two posted splits live using the checklist.",
+        "Show how the sleep thesis on the next slide maps to the three sections.",
+        "Then have students post a draft thesis in chat; improve one live.",
+        "Most students write M and E and forget A. Analysis is where YOUR thinking lives.",
+        "Ask: which sentence is the analysis? Answer: the third.",
+        "APA uses author-date. Use “&” inside parentheses and “and” in the sentence.",
+        "Stress that the citation alone doesn’t fix copied wording.",
+        "Keep the tone calm: most plagiarism is accidental patchwriting.",
+        "Start with body sections. Introductions are easier once you know what you’re introducing.",
+        "Screenshot the chat.",
+        "",
+        "",
+        ""
+      ]
+    },
+    "r103": {
+      "prep": [
+        "Every student brings their rough draft (link in chat)",
+        "Set up breakout rooms (groups of 3) if your platform has them",
+        "Share the Self-Review Checklist and Peer Review Form",
+        "Make the shared “R104 drafts” folder and assign feedback trios"
+      ],
+      "plan": [
+        [
+          "0–5",
+          "Win and wobble",
+          "Chat: one thing going well in your draft, one thing you’re stuck on.",
+          "Group the “wobbles” into themes for the session."
+        ],
+        [
+          "5–15",
+          "Reverse outline",
+          "Explain, model on a sample, then 6 minutes on their own draft.",
+          "Each paragraph gets a one-sentence summary as a comment."
+        ],
+        [
+          "15–27",
+          "Paragraph surgery",
+          "Show a weak paragraph. Chat diagnoses which MEAL part is missing. Revise it live.",
+          "Type the revision in the chat as a group."
+        ],
+        [
+          "27–35",
+          "APA speed check",
+          "Run the formatting checklist slide; spot-the-error quiz.",
+          "Students tick items in their own doc while you read."
+        ],
+        [
+          "35–50",
+          "Breakout revision sprint",
+          "Trios. Each person picks one paragraph to fix in 10 minutes, then 30-second share-outs.",
+          "Mentors visit each room for 1–2 minutes."
+        ],
+        [
+          "50–56",
+          "How Research 104 works",
+          "Explain the pre-work: share draft by the deadline, leave 3 comments on each trio partner’s draft.",
+          "Show the Peer Review Form."
+        ],
+        [
+          "56–60",
+          "Exit ticket",
+          "Chat: one revision you’ll make this week.",
+          "Remind them of the draft-sharing deadline."
+        ]
+      ],
+      "tips": [
+        "This meeting works best when students have their own draft open. Ask them to have it ready before the meeting starts.",
+        "Breakout rooms need a job, a timer and a deliverable. “Go discuss” fails online; “fix one paragraph and post it” works.",
+        "If your platform has no breakout rooms, run the sprint as silent solo work with your timer, then a chat share-out."
+      ],
+      "notes": [
+        "Tonight is a lab. Have your rough draft open.",
+        "Preview.",
+        "Read the wobbles and say which ones tonight will fix.",
+        "Model it on the sample paper first. A paragraph you can’t summarize in one sentence is doing too much.",
+        "Start the timer. Circulate by asking a few students to post their weakest paragraph’s summary.",
+        "Ask: what’s the main idea? Is there analysis? What would a reader still ask? Then rewrite it together in the chat using MEAL.",
+        "Then rewrite.",
+        "Read each line; students tick it in their own doc.",
+        "",
+        "Open breakout rooms. Visit each room for 1–2 minutes.",
+        "Give the exact deadline for sharing drafts. No draft, no feedback, so make it a hard rule.",
+        "This is the comment format for Research 104.",
+        "",
+        "",
+        "Exit ticket: one revision you’ll make this week."
+      ]
+    },
+    "r104": {
+      "prep": [
+        "48 hours before: confirm drafts are in the shared folder; message anyone missing",
+        "Assign trios (Group Maker tool) and post them in WhatsApp",
+        "Remind students to leave 3 PQP comments on each partner’s draft before the meeting",
+        "Pre-create breakout rooms if possible",
+        "Share the Revision Plan template"
+      ],
+      "plan": [
+        [
+          "0–5",
+          "Norms + roles",
+          "Kind, specific, helpful. Cameras optional; mics on in breakouts. Roles: author, reviewers, timekeeper.",
+          "Name the norms out loud; quiet students relax when rules are clear."
+        ],
+        [
+          "5–12",
+          "Good vs. weak feedback",
+          "“Which comment is most helpful?” quiz on a sample paragraph.",
+          "Students vote in chat first."
+        ],
+        [
+          "12–17",
+          "The round protocol",
+          "Walk the 8-minute round slide. Show the timer.",
+          "Assign the timekeeper role to the person whose name is first alphabetically."
+        ],
+        [
+          "17–45",
+          "Three breakout rounds",
+          "Each author gets one 8-minute round: context, feedback, questions, takeaway.",
+          "Visit every room. Use the broadcast message to announce each round change."
+        ],
+        [
+          "45–52",
+          "Feedback waterfall",
+          "Chat: “The most useful feedback I got was…” and “One change I’ll make is…”.",
+          "Read several aloud and thank the reviewers by name."
+        ],
+        [
+          "52–57",
+          "Revision plan",
+          "Open the Revision Plan template; rank feedback by impact.",
+          "Show the “big first, small last” order."
+        ],
+        [
+          "57–60",
+          "Shout-outs + next deadlines",
+          "Thank great reviewers. Official rough draft due date.",
+          ""
+        ]
+      ],
+      "tips": [
+        "The fix for silence is preparation: students who already wrote comments have something to say. Make the comments a ticket into the meeting.",
+        "Never open with “Does anyone have feedback?” Use rounds with a set speaking order.",
+        "If a trio is missing someone, merge it into another trio or join it yourself as a reviewer.",
+        "Fallback if many drafts are missing: run a whole-group “hot seat” with one volunteer’s paragraph."
+      ],
+      "notes": [
+        "Tonight you’ll help each other make your papers better.",
+        "Preview.",
+        "Read these slowly.",
+        "Read it aloud. Next slide: which comment is most helpful?",
+        "",
+        "Three rounds, one per author. Timekeeper keeps it moving.",
+        "Timekeeper = first name alphabetically.",
+        "Open breakout rooms. Broadcast “Round 2 now” when the timer ends.",
+        "",
+        "",
+        "Read several aloud. Thank reviewers by name.",
+        "Open the Revision Plan template.",
+        "",
+        "",
+        "Shout out great reviewers. Give the official rough draft due date."
+      ]
+    }
+  },
+  "guide": {
+    "title": "Mentor Guide",
+    "color": "plum",
+    "lead": "How to run this program well online, and how to train new mentors with this site.",
+    "html": "\n<h3>Your role</h3><p>You are a coach, not a lecturer. Each meeting teaches one skill, gets students practicing it during the meeting, and ends with a clear next step. Between meetings, you give fast, specific feedback and catch students who are falling behind.</p>\n<h3>Before every meeting (30 minutes)</h3>\n<ol><li>Read the lesson plan and click through the slides once, reading the speaker notes.</li><li>Check the cohort conversation in portal Messages and confirm assigned due dates in Coursework and Calendar.</li><li>Share template links in the WhatsApp group the day before.</li><li>Open your tabs: slides, Tools (timer, picker, groups), and any demo sites.</li><li>Prepare breakout rooms if the meeting uses them.</li></ol>\n<h3>During: making online meetings interactive</h3>\n<div class=\"cards3\">\n<div class=\"mini\"><b>Chat first, voice second</b><p>Ask for answers in the chat, then invite one or two people to unmute and say more. Typing is lower pressure than speaking.</p></div>\n<div class=\"mini\"><b>Waterfalls</b><p>Everyone types, then sends on “Go”. Quiet students get equal airtime.</p></div>\n<div class=\"mini\"><b>Warm calls, not cold calls</b><p>“Priya, I loved your chat answer; want to say more?” Name the person and what they wrote.</p></div>\n<div class=\"mini\"><b>Change the activity every 8–10 minutes</b><p>Talk, then chat, then a quiz, then a short task. Attention drops fast online.</p></div>\n<div class=\"mini\"><b>Breakouts need 3 things</b><p>A job, a timer and a deliverable (“post your best sentence in the main chat”).</p></div>\n<div class=\"mini\"><b>Use the in-site tools</b><p>The timer, name picker, group maker and quiz slides all work over screen share.</p></div></div>\n<h3>After every meeting (within 48 hours)</h3>\n<ul><li>Message students who were absent with the slides link and the assignment.</li><li>Follow up 1:1 with anyone who seemed stuck (low confidence poll, few sources).</li><li>Update the cohort tracker status: On track, In progress, Behind schedule or Upcoming.</li></ul>\n<h3>Giving written feedback</h3>\n<ul><li>2–4 comments per assignment, starting with what works.</li><li>Point to a specific sentence. Suggest a next step.</li><li>Use the rubric so students see the same standards every time.</li><li>Return feedback within 5 days so students can use it on the next assignment.</li></ul>\n\n<h3>When a student falls behind</h3>\n<ol><li>Reach out privately and kindly within 2 days of a missed deadline: “Hey, how’s it going? What’s getting in the way?”</li><li>Offer one small next step and a new date, not the whole pile.</li><li>If two milestones are missed, loop in the program lead.</li><li>In groups, use the Group Contract steps before reassigning work.</li></ol>\n<h3>Academic integrity</h3>\n<ul><li>Every idea from a source needs a citation, in the text and in the references.</li><li>If a draft seems copied, talk with the student first. Ask them to explain a paragraph in their own words and show their Search Log.</li><li>Treat first-time patchwriting as a teaching moment: show the original, the student’s version, and a real paraphrase.</li></ul>\n\n<h3>Training a new mentor</h3>\n<ol class=\"flow\"><li><b>Week 1:</b> Read this guide, the Source-Finding Guide and the APA Quick Guide. Click through every slideshow with notes open.</li>\n<li><b>Week 2:</b> Shadow a live meeting. Note how the mentor uses waterfalls, quizzes and timers.</li>\n<li><b>Week 3:</b> Co-lead one segment (for example the Search Relay) with a lead mentor watching.</li>\n<li><b>Week 4:</b> Score two sample annotated bibliographies with the rubric; compare scores with a lead mentor.</li>\n<li><b>Then:</b> Lead a full meeting with a lead mentor as backup. Debrief for 10 minutes after.</li></ol>"
+  },
+  "comments": [
+    "Strong source choice. This is a peer-reviewed primary study, exactly what we want.",
+    "Your summary describes the findings well. Add one sentence on HOW the study was done (who, how many, what method).",
+    "This reads close to the abstract. Try explaining it in your own words as if to a friend, then cite it.",
+    "Add a real limitation in your assessment: sample size, location, self-reported data or study length.",
+    "Make the “Use” more specific: which section of your paper will this source support?",
+    "Check APA: the article title should be in sentence case, and the journal name and volume in italics.",
+    "Add the DOI as a link at the end of the reference: https://doi.org/…",
+    "This paragraph has great evidence. Add a sentence of analysis: what does this mean for your question?",
+    "Your thesis is a topic. Turn it into an answer: [answer] because [reason 1], [reason 2], [reason 3].",
+    "I can see medicine and technology here. Where does your third discipline come in?",
+    "This section summarizes sources one by one. Try grouping them by idea: where do they agree or disagree?",
+    "Great revision. This is much clearer than the last draft."
+  ],
+  "messages": [
+    [
+      "Meeting reminder",
+      "Hi everyone! Reminder: [Meeting name] is tonight at 8 PM EST. Link: [link]. Please have [your draft / research question] open. See you there!"
+    ],
+    [
+      "Template share",
+      "Here’s the template for [assignment]: [link]. Click File → Make a copy so you have your own version. It’s due [date]. Questions? Reply here or message me."
+    ],
+    [
+      "Missed deadline (kind check-in)",
+      "Hi [name], I noticed [assignment] isn’t in yet. No stress, how’s it going? What’s one thing I can help with? Could you aim for [new date]?"
+    ],
+    [
+      "Missed meeting",
+      "Hi [name], we missed you tonight! Here are the slides: [link]. The main thing we covered was [skill]. Next step: [assignment] by [date]. Want a quick 10-minute call?"
+    ],
+    [
+      "Before Research 104",
+      "Reminder: share your draft in the folder by [date/time] and leave 3 Praise · Question · Polish comments on each trio partner’s draft before Research 104. Your trio: [names]."
+    ]
+  ]
+}

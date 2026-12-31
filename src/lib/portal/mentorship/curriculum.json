@@ -1,0 +1,1559 @@
+{
+  "meetings": [
+    {
+      "id": "orientation",
+      "code": "Orientation",
+      "title": "Welcome to Beyond Medicine",
+      "color": "coral",
+      "when": "Week 1 of the cohort",
+      "due": "Onboarding form (3 ideas)",
+      "goal": "Students understand how the program runs, what interdisciplinary medical research is, and leave able to finish the onboarding assignment with three strong research questions.",
+      "outcomes": [
+        "Explain the path from research question to published paper",
+        "Describe what makes research interdisciplinary (Medicine + 2 other fields)",
+        "Turn a broad topic into a focused, open research question",
+        "Know where to find templates, deadlines and help"
+      ],
+      "activities": ["mashup", "waterfall", "quiz-broad"],
+      "assignment": {
+        "name": "Onboarding form: 3 interdisciplinary research ideas (Beyond Medicine’s separate form)",
+        "template": "refine",
+        "then": "The form itself lives outside this site. After it’s reviewed, students use the Research Question Refinement worksheet with their mentor to pick and sharpen one question."
+      },
+      "slides": [
+        {
+          "t": "title",
+          "k": "Orientation"
+        },
+        {
+          "t": "agenda",
+          "items": [
+            "Introductions",
+            "What Beyond Medicine is",
+            "Your research roadmap",
+            "What interdisciplinary research means",
+            "Activity: Field Mashup",
+            "What makes a good research question",
+            "Your onboarding form",
+            "How we communicate"
+          ]
+        },
+        {
+          "t": "card",
+          "h": "Introductions",
+          "b": [
+            "Type in the chat, but don’t press enter yet:",
+            [
+              "Name",
+              "Grade level",
+              "Where you’re from",
+              "One thing in medicine you’re curious about"
+            ],
+            "When your mentor says “Go”, everyone sends at once"
+          ]
+        },
+        {
+          "t": "big",
+          "h": "Beyond Medicine",
+          "q": "An interdisciplinary medical research initiative. You will ask a real question, research it like a scholar, and publish your paper on our website."
+        },
+        {
+          "t": "steps",
+          "h": "Your Research Roadmap",
+          "s": [
+            "Research question",
+            "9 sources + annotated bibliographies",
+            "Rough draft",
+            "Peer feedback + revisions",
+            "Final draft",
+            "Peer review",
+            "Published!"
+          ]
+        },
+        {
+          "t": "split",
+          "h": "What Is Interdisciplinary?",
+          "l": {
+            "h": "Listing fields",
+            "b": [
+              "“My topic is about medicine, technology and ethics.”",
+              "The fields sit side by side",
+              "Nothing explains how they affect each other"
+            ]
+          },
+          "r": {
+            "h": "Connecting fields",
+            "b": [
+              "“Can AI detect early Alzheimer’s from speech, and who consents to that data?”",
+              "Computer science changes the medical problem",
+              "Ethics shapes how the tool can be used"
+            ]
+          }
+        },
+        {
+          "t": "card",
+          "h": "Examples",
+          "b": [
+            "Cardiology + Urban planning + Economics: does neighborhood walkability relate to blood pressure in low-income adults?",
+            "Pediatrics + Psychology + Education: do school mindfulness programs lower teen anxiety?",
+            "Infectious disease + Climate science + Public policy: how is warming changing where mosquito-borne diseases spread?",
+            "Neurology + Computer science + Ethics: can speech-analysis AI spot early Alzheimer’s, and who controls the data?"
+          ]
+        },
+        {
+          "t": "activity",
+          "h": "Field Mashup",
+          "b": [
+            "Your mentor spins: 1 medical field + 2 disciplines",
+            "2 minutes: write a research question that connects all three",
+            "Post it in the chat",
+            "Then pairs: make one question better in 5 minutes"
+          ],
+          "min": 2
+        },
+        {
+          "t": "card",
+          "h": "A Good Question Is FOCUS",
+          "b": [
+            "F — Feasible: you can answer it with published sources in 5 months",
+            "O — Open-ended: not a yes/no or a single fact",
+            "C — Clear: specific population, problem and setting",
+            "U — Uses 3 fields: Medicine + 2 disciplines that interact",
+            "S — Significant: the answer matters to real patients or people"
+          ]
+        },
+        {
+          "t": "quiz",
+          "h": "Broad or Focused?",
+          "q": "Which research question is the most focused?",
+          "o": [
+            "How does technology affect health?",
+            "Is social media bad for teenagers?",
+            "How is daily social media use linked to sleep quality and depressive symptoms in U.S. high-school students?",
+            "What is depression?"
+          ],
+          "a": 2,
+          "e": "It names the exposure, outcome, population and setting, and it can’t be answered with yes or no."
+        },
+        {
+          "t": "card",
+          "h": "Your Onboarding Form",
+          "b": [
+            "Brainstorm at least 3 ideas",
+            "For each idea:",
+            [
+              "A medical field + discipline 2 + discipline 3",
+              "2–3 sentences: how they connect to a real medical problem",
+              "One research question"
+            ],
+            "Fill in the onboarding form (your mentor shares the link)",
+            "Your mentor helps you choose and refine one"
+          ]
+        },
+        {
+          "t": "split",
+          "h": "Solo or Group?",
+          "l": {
+            "h": "Solo",
+            "b": [
+              "You own every decision",
+              "Best if you have a very specific interest",
+              "You write every section"
+            ]
+          },
+          "r": {
+            "h": "Group",
+            "b": [
+              "Split the 9 sources and sections",
+              "Need a group contract and shared doc",
+              "Best if your ideas overlap with others"
+            ]
+          }
+        },
+        {
+          "t": "connect"
+        },
+        {
+          "t": "whatsapp"
+        },
+        {
+          "t": "thanks"
+        }
+      ]
+    },
+    {
+      "id": "r101",
+      "code": "Research 101",
+      "title": "Finding Sources + the Annotated Bibliography",
+      "color": "teal",
+      "when": "After research questions are finalized",
+      "due": "Annotated Bibliographies 1, 2 and 3 (9 sources)",
+      "goal": "Students can find credible primary and secondary sources for their own question, cite them in APA 7, and write a strong annotation.",
+      "outcomes": [
+        "Tell primary from secondary sources",
+        "Turn a research question into keywords and a search string",
+        "Search PubMed and Google Scholar and judge what they find",
+        "Write an APA 7 reference and a 3-part annotation"
+      ],
+      "activities": ["waterfall", "sorter", "relay", "annotate"],
+      "assignment": {
+        "name": "Annotated Bibliographies 1, 2 and 3 (3 sources each, 9 total)",
+        "template": "annbib",
+        "then": "Students keep a Search Log as they go. Mentors score each bibliography with the rubric and give 2–3 comments."
+      },
+      "slides": [
+        {
+          "t": "title",
+          "k": "Research 101"
+        },
+        {
+          "t": "agenda",
+          "items": [
+            "Member Introductions and Finalized Research Questions",
+            "Welcome + What Is Research?",
+            "The Research Mindset",
+            "Types of Research",
+            "Understanding Sources",
+            "Finding Sources (live demo)",
+            "APA 7",
+            "Annotated Bibliography",
+            "Connect with us via Social Media",
+            "Join the WhatsApp community for communications"
+          ]
+        },
+        {
+          "t": "card",
+          "h": "Introductions",
+          "b": [
+            "Introduce yourself",
+            ["Name", "Grade level", "Where are you from"],
+            "Finalized research question"
+          ]
+        },
+        {
+          "t": "big",
+          "h": "What Is Research?",
+          "q": "Research is asking a focused question and answering it with evidence that other people can check."
+        },
+        {
+          "t": "card",
+          "h": "The Research Mindset",
+          "b": [
+            "Curious: follow the question, not the answer you hoped for",
+            "Skeptical: ask “how do they know that?” for every claim",
+            "Organized: log every search and every source as you go",
+            "Honest: credit every idea and report evidence that disagrees with you"
+          ]
+        },
+        {
+          "t": "split",
+          "h": "Types of Research",
+          "l": {
+            "h": "Original studies",
+            "b": [
+              "Quantitative: numbers, measurements, statistics",
+              "Qualitative: interviews, observations, themes",
+              "Mixed methods: both together"
+            ]
+          },
+          "r": {
+            "h": "Reviews",
+            "b": [
+              "Literature review: summarizes many studies",
+              "Systematic review: searches every study on a question with a set method",
+              "Meta-analysis: combines the numbers from many studies"
+            ]
+          }
+        },
+        {
+          "t": "split",
+          "h": "Understanding Sources",
+          "l": {
+            "h": "Primary",
+            "b": [
+              "Original research or first-hand evidence",
+              "Clinical trials, cohort studies, surveys, case reports",
+              "Datasets, interviews, historical documents",
+              "The authors did the study themselves"
+            ]
+          },
+          "r": {
+            "h": "Secondary",
+            "b": [
+              "Describes, reviews or interprets primary work",
+              "Review articles, textbooks, encyclopedias",
+              "Most news articles and reports about studies",
+              "Great for background and finding primary sources"
+            ]
+          }
+        },
+        {
+          "t": "quiz",
+          "h": "Primary or Secondary?",
+          "q": "A journal article that recruited 400 teens, tracked their sleep for 6 months and reports the results.",
+          "o": ["Primary", "Secondary"],
+          "a": 0,
+          "e": "The authors collected the data themselves. Look for a Methods section with participants."
+        },
+        {
+          "t": "quiz",
+          "h": "Primary or Secondary?",
+          "q": "A review article titled “Social media and adolescent mental health: a review of the evidence”.",
+          "o": ["Primary", "Secondary"],
+          "a": 1,
+          "e": "Reviews summarize other people’s studies. Use its reference list to find primary sources."
+        },
+        {
+          "t": "quiz",
+          "h": "Primary or Secondary?",
+          "q": "A CNN article explaining a new Alzheimer’s drug trial.",
+          "o": ["Primary", "Secondary"],
+          "a": 1,
+          "e": "News reports on research. Find and cite the original trial instead."
+        },
+        {
+          "t": "steps",
+          "h": "Finding Sources",
+          "s": [
+            "Pull 2–3 key concepts from your question",
+            "List synonyms + medical terms",
+            "Build a search string with AND / OR",
+            "Search PubMed + Google Scholar",
+            "Filter: last 10 years, free full text",
+            "Skim title → abstract → methods",
+            "Log it in your Search Log"
+          ]
+        },
+        {
+          "t": "example",
+          "h": "Build a Search String",
+          "ex": "<p><b>Question:</b> How is daily social media use linked to sleep quality in high-school students?</p><p><b>Concepts:</b> social media · sleep · adolescents</p><p class=\"mono\">(\"social media\" OR Instagram OR TikTok) AND (sleep OR insomnia OR \"sleep quality\") AND (adolescent* OR teen* OR \"high school\")</p><p>Quotation marks keep phrases together. OR widens. AND narrows. The * finds word endings (adolescent, adolescents, adolescence).</p>"
+        },
+        {
+          "t": "activity",
+          "h": "Search Relay",
+          "b": [
+            "Write a search string for YOUR question",
+            "Run it in PubMed or Google Scholar",
+            "Post in chat: the title of one source you’d keep + primary or secondary",
+            "Mentor will pick three to check together"
+          ],
+          "min": 4
+        },
+        {
+          "t": "card",
+          "h": "Is It Credible?",
+          "b": [
+            "Who wrote it? Experts with affiliations?",
+            "Where was it published? A peer-reviewed journal, government or university?",
+            "When? Prefer the last 10 years unless it’s a classic",
+            "Why? Is it selling something or pushing an agenda?",
+            "Does it cite its own evidence?"
+          ]
+        },
+        {
+          "t": "example",
+          "h": "APA 7 Reference",
+          "ex": "<p class=\"ref\">Rivera, M. L., Chen, A., &amp; Okafor, T. (2023). Screen time and sleep quality in adolescents: A longitudinal study. <i>Journal of Adolescent Health, 72</i>(4), 512–520. https://doi.org/10.1016/j.example.2023.01.004</p><p><b>Authors</b> (last name, initials) · <b>(Year)</b> · <b>Title</b> in sentence case · <i><b>Journal, Volume</b></i>(Issue), pages · <b>DOI</b> as a link</p><p class=\"small\">Made-up example for teaching.</p>"
+        },
+        {
+          "t": "quiz",
+          "h": "Spot the Error",
+          "q": "Which part of this reference breaks APA 7? Rivera, M. L., & Chen, A. (2023). Screen Time And Sleep Quality In Adolescents. Journal of Adolescent Health, 72(4), 512–520.",
+          "o": ["The authors", "The year", "The article title capitalization", "Nothing is wrong"],
+          "a": 2,
+          "e": "Article titles use sentence case: only the first word, proper nouns and the word after a colon are capitalized. (It’s also missing its DOI.)"
+        },
+        {
+          "t": "card",
+          "h": "Annotated Bibliography",
+          "b": [
+            "APA 7 reference (hanging indent)",
+            "Summary: what the source studied, how, and what it found (3–4 sentences)",
+            "Assessment: how credible and useful is it? Any limits? (2–3 sentences)",
+            "Use: how will this source help answer YOUR question? Which field does it cover? (1–2 sentences)",
+            "3 sources per bibliography → 9 total"
+          ]
+        },
+        {
+          "t": "example",
+          "h": "A Strong Annotation",
+          "ex": "<p class=\"ref\">Rivera, M. L., Chen, A., &amp; Okafor, T. (2023). Screen time and sleep quality in adolescents: A longitudinal study. <i>Journal of Adolescent Health, 72</i>(4), 512–520. https://doi.org/10.1016/j.example.2023.01.004</p><p><b>Summary.</b> The authors followed 400 U.S. high-school students for six months, measuring nightly social media use and sleep quality with a validated questionnaire. Students who used social media for more than three hours a day reported lower sleep quality, and the link was strongest for use in the hour before bed.</p><p><b>Assessment.</b> This is a primary, peer-reviewed study with a large sample, but sleep was self-reported and the sample came from one region.</p><p><b>Use.</b> This source gives me medical evidence on sleep outcomes and will support my section on how technology design affects teen health.</p><p class=\"small\">Made-up example for teaching.</p>"
+        },
+        {
+          "t": "connect"
+        },
+        {
+          "t": "whatsapp"
+        },
+        {
+          "t": "thanks"
+        }
+      ]
+    },
+    {
+      "id": "r102",
+      "code": "Research 102",
+      "title": "From Sources to a Rough Draft",
+      "color": "ocean",
+      "when": "After Annotated Bibliography 3",
+      "due": "First Rough Draft",
+      "goal": "Students turn their 9 annotated sources into a thesis, an outline organized by theme, and a plan to write a full APA rough draft.",
+      "outcomes": [
+        "Write a thesis that answers their research question",
+        "Split their big question into three sub-questions, one per body section",
+        "Write body paragraphs with the MEAL structure",
+        "Cite in-text in APA 7 and paraphrase without plagiarizing"
+      ],
+      "activities": ["poll-sources", "split", "thesis", "paraphrase"],
+      "assignment": {
+        "name": "First Rough Draft (full paper in APA 7)",
+        "template": "paper",
+        "then": "Students fill the Question Breakdown and Paper Outline first, so each sub-question becomes a body section. The draft should have every section, even if some are rough."
+      },
+      "slides": [
+        {
+          "t": "title",
+          "k": "Research 102"
+        },
+        {
+          "t": "agenda",
+          "items": [
+            "Check-in",
+            "What our papers look like",
+            "Splitting your big question",
+            "Your thesis",
+            "Writing body paragraphs (MEAL)",
+            "Citing and paraphrasing",
+            "Your writing plan",
+            "Connect with us"
+          ]
+        },
+        {
+          "t": "quiz",
+          "h": "Check-In",
+          "q": "How many of your 9 annotated sources are finished?",
+          "o": ["0–3", "4–6", "7–8", "All 9"],
+          "a": -1,
+          "e": "No wrong answer. If you’re under 6, your mentor will reach out to help this week."
+        },
+        {
+          "t": "steps",
+          "h": "Anatomy of Our Papers",
+          "s": [
+            "Title page",
+            "Abstract",
+            "Intro",
+            "Background",
+            "Section 1",
+            "Section 2",
+            "Section 3",
+            "Discussion + conclusion",
+            "References"
+          ]
+        },
+        {
+          "t": "big",
+          "h": "One Big Question, Three Parts",
+          "q": "Your research question is too big to answer all at once. Split it into three smaller sub-questions. Each one becomes a section of your paper, and together they answer the big question."
+        },
+        {
+          "t": "steps",
+          "h": "How to Split Your Question",
+          "s": [
+            "Write your big question",
+            "Circle its 3 fields",
+            "Pick a way to split",
+            "Ask one smaller question per part",
+            "Check each has sources",
+            "Check all 3 answer the big one",
+            "Put them in order + sort your 9 sources"
+          ]
+        },
+        {
+          "t": "card",
+          "h": "Three Ways to Split",
+          "b": [
+            "By field: one sub-question per discipline (medicine, field 2, field 3)",
+            "By story: What is happening? → Why is it happening? → What can be done?",
+            "By scale: the body (biology) → the person (behavior) → the system (school, policy, society)",
+            "Pick the split your sources already fit best"
+          ]
+        },
+        {
+          "t": "example",
+          "h": "A Question, Split",
+          "ex": "<p><b>Big question:</b> How is daily social media use linked to sleep quality in high-school students?</p><table class=\"mx\"><tr><th>Section</th><th>Sub-question</th><th>Field</th><th>Sources</th></tr><tr><td>1. What happens in the body?</td><td>How does nighttime screen use affect melatonin and sleep timing in teens?</td><td>Medicine</td><td>S1, S4, S7</td></tr><tr><td>2. Why do teens stay on?</td><td>How do app features like infinite scroll and notifications keep teens online late at night?</td><td>Technology design</td><td>S2, S5, S8</td></tr><tr><td>3. What can be done?</td><td>How could school start times and school phone policies reduce the harm?</td><td>Education policy</td><td>S3, S6, S9</td></tr></table><p>Each sub-question = one body section. The thesis gives one answer per section.</p>"
+        },
+        {
+          "t": "quiz",
+          "h": "Which Split Works?",
+          "q": "Big question: How does air pollution affect asthma in children living in low-income neighborhoods? Which set of sub-questions works best?",
+          "o": [
+            "What is asthma? What is pollution? What is a neighborhood?",
+            "How do pollutants trigger asthma in children’s lungs? Why are low-income neighborhoods exposed to more pollution? Which policies have lowered childhood asthma in polluted areas?",
+            "Is pollution bad? Is asthma bad? Are cities bad?",
+            "How do lungs work? How do lungs grow? How do lungs heal?"
+          ],
+          "a": 1,
+          "e": "B: each sub-question is smaller, needs real sources, covers a different field (medicine, environmental justice, policy), and together they answer the big question."
+        },
+        {
+          "t": "card",
+          "h": "Checks for a Good Split",
+          "b": [
+            "Each sub-question is smaller than the big question",
+            "Each can be answered with 2–4 of your sources",
+            "No two sub-questions overlap",
+            "Together they answer the WHOLE big question",
+            "They go in a logical order",
+            "Your thesis has one reason per sub-question"
+          ]
+        },
+        {
+          "t": "activity",
+          "h": "Split Your Question",
+          "b": [
+            "Open your Question Breakdown worksheet",
+            "Pick a way to split: field, story or scale",
+            "Write your 3 sub-questions",
+            "Match each of your 9 sources to one",
+            "Post your 3 sub-questions in the chat"
+          ],
+          "min": 6
+        },
+        {
+          "t": "card",
+          "h": "Your Thesis",
+          "b": [
+            "Your research question asks; your thesis answers",
+            "Formula: [Answer] because [reason from section 1], [reason from section 2] and [reason from section 3]",
+            "Each reason comes from one of your sub-questions",
+            "It should be arguable: someone could disagree using evidence"
+          ]
+        },
+        {
+          "t": "quiz",
+          "h": "Thesis Upgrade",
+          "q": "Which is the strongest thesis?",
+          "o": [
+            "Social media is bad for sleep.",
+            "This paper will talk about social media and sleep.",
+            "Heavy nightly social media use is linked to poorer sleep in teens because screen light delays melatonin, app design rewards late-night scrolling, and early school start times leave no room to recover.",
+            "Teens use social media a lot."
+          ],
+          "a": 2,
+          "e": "It answers the question with one reason per section: medicine, technology design and education policy."
+        },
+        {
+          "t": "card",
+          "h": "Body Paragraphs: MEAL",
+          "b": [
+            "M — Main idea: one claim that helps answer the section’s sub-question",
+            "E — Evidence: facts or findings from a source, cited",
+            "A — Analysis: explain what the evidence means and why it matters",
+            "L — Link: connect back to your thesis or to the next idea"
+          ]
+        },
+        {
+          "t": "example",
+          "h": "MEAL in Action",
+          "ex": "<p><span class=\"hl m\">Late-night phone use may harm teen sleep partly through its effect on the body’s clock.</span> <span class=\"hl e\">Adolescents exposed to screen light for two hours before bed showed a measurable delay in melatonin release (Lee &amp; Park, 2021).</span> <span class=\"hl a\">Because melatonin signals the brain that it is time to sleep, this delay means teens fall asleep later even when they feel tired, while school schedules still require early waking.</span> <span class=\"hl l\">This biological effect helps explain why the design of apps, examined in the next section, matters so much.</span></p><p class=\"small\">Made-up citation for teaching. Colors: Main idea · Evidence · Analysis · Link.</p>"
+        },
+        {
+          "t": "split",
+          "h": "Citing in the Text",
+          "l": {
+            "h": "Parenthetical",
+            "b": [
+              "…delays melatonin (Lee & Park, 2021).",
+              "3+ authors: (Rivera et al., 2023)",
+              "Direct quote: add page (Lee, 2021, p. 4)"
+            ]
+          },
+          "r": {
+            "h": "Narrative",
+            "b": [
+              "Lee and Park (2021) found…",
+              "Rivera et al. (2023) reported…",
+              "Every in-text citation must match a reference"
+            ]
+          }
+        },
+        {
+          "t": "quiz",
+          "h": "Paraphrase or Plagiarism?",
+          "q": "Original: “Students who used social media more than three hours daily reported significantly poorer sleep.” Student writes: Students who used social media more than three hours a day reported much poorer sleep (Rivera et al., 2023).",
+          "o": ["Good paraphrase", "Plagiarism, even with the citation"],
+          "a": 1,
+          "e": "It copies the original’s structure and most of its words. A real paraphrase changes words AND sentence structure, then cites: “Teens on social media for over three hours a day slept worse (Rivera et al., 2023).”"
+        },
+        {
+          "t": "card",
+          "h": "Academic Integrity",
+          "b": [
+            "Every idea from a source gets a citation",
+            "Quotes need quotation marks and a page number; use them rarely",
+            "Paraphrase with your own words AND your own sentence structure",
+            "Keep your Search Log so you can show where every idea came from",
+            "When in doubt, ask your mentor"
+          ]
+        },
+        {
+          "t": "steps",
+          "h": "Your Writing Plan",
+          "s": [
+            "Split your question",
+            "Write the thesis",
+            "Fill the outline",
+            "Draft body sections",
+            "Draft intro + conclusion",
+            "Add the abstract",
+            "Format references"
+          ]
+        },
+        {
+          "t": "activity",
+          "h": "Commit",
+          "b": [
+            "In the chat, finish this sentence:",
+            "“I will finish my ____ section by ____.”",
+            "Your mentor will check in halfway"
+          ],
+          "min": 1
+        },
+        {
+          "t": "connect"
+        },
+        {
+          "t": "whatsapp"
+        },
+        {
+          "t": "thanks"
+        }
+      ]
+    },
+    {
+      "id": "r103",
+      "code": "Research 103",
+      "title": "Draft Lab: Revise Like a Researcher",
+      "color": "gold",
+      "when": "After the First Rough Draft",
+      "due": "Draft shared for peer feedback before Research 104",
+      "goal": "Students diagnose and fix the biggest problems in their own rough drafts, check APA formatting, and get ready to give and receive peer feedback.",
+      "outcomes": [
+        "Reverse-outline their draft to find structure problems",
+        "Fix a paragraph using MEAL",
+        "Run an APA formatting check",
+        "Know exactly how Research 104 works and what to prepare"
+      ],
+      "activities": ["waterfall", "reverse", "surgery", "sprint"],
+      "assignment": {
+        "name": "Share your draft and leave 3 comments on each trio partner’s draft before Research 104",
+        "template": "peer",
+        "then": "Students also run the Self-Review Checklist on their own draft."
+      },
+      "slides": [
+        {
+          "t": "title",
+          "k": "Research 103"
+        },
+        {
+          "t": "agenda",
+          "items": [
+            "Win and wobble",
+            "Reverse outline",
+            "Paragraph surgery",
+            "APA speed check",
+            "Revision sprint",
+            "How Research 104 works"
+          ]
+        },
+        {
+          "t": "card",
+          "h": "Win and Wobble",
+          "b": [
+            "In the chat:",
+            "One thing going well in your draft",
+            "One thing you’re stuck on",
+            "Send when your mentor says “Go”"
+          ]
+        },
+        {
+          "t": "card",
+          "h": "Reverse Outline",
+          "b": [
+            "Read each paragraph of your draft",
+            "Add a comment with ONE sentence: what it says",
+            "Then read only your comments, in order",
+            [
+              "Does each one support your thesis?",
+              "Do any repeat?",
+              "Is anything in the wrong order?"
+            ]
+          ]
+        },
+        {
+          "t": "activity",
+          "h": "Reverse Outline: Your Turn",
+          "b": [
+            "Open your draft",
+            "Comment a one-sentence summary on each body paragraph",
+            "Mark the paragraph that’s weakest"
+          ],
+          "min": 6
+        },
+        {
+          "t": "example",
+          "h": "Paragraph Surgery",
+          "ex": "<p>Social media is a big problem for teens today. Many teens use their phones at night. A study found that teens who use phones at night sleep less (Rivera et al., 2023). Another study also talked about sleep. Sleep is very important for health. So social media is bad.</p><p class=\"small\">Made-up paragraph for teaching.</p>"
+        },
+        {
+          "t": "quiz",
+          "h": "Diagnose It",
+          "q": "What is this paragraph missing most?",
+          "o": [
+            "A citation",
+            "Analysis that explains why the evidence matters",
+            "More evidence",
+            "A longer first sentence"
+          ],
+          "a": 1,
+          "e": "It lists facts but never explains how or why social media affects sleep, or how this supports the thesis."
+        },
+        {
+          "t": "card",
+          "h": "APA Speed Check",
+          "b": [
+            "Times New Roman 12 (or Calibri 11, Arial 11), double-spaced",
+            "1-inch margins; page number top right",
+            "Title page: bold, centered title",
+            "Level 1 headings: centered, bold",
+            "In-text citations match the references list",
+            "References: alphabetical, hanging indent, DOIs as links"
+          ]
+        },
+        {
+          "t": "quiz",
+          "h": "Spot the Error",
+          "q": "Which in-text citation is correct APA 7 for a source with four authors?",
+          "o": [
+            "(Rivera, Chen, Okafor, and Lee, 2023)",
+            "(Rivera et al., 2023)",
+            "(Rivera et. al 2023)",
+            "(Rivera 2023)"
+          ],
+          "a": 1,
+          "e": "Three or more authors: first author + “et al.” (no period after “et”), comma, year."
+        },
+        {
+          "t": "activity",
+          "h": "Revision Sprint",
+          "b": [
+            "Breakout trios",
+            "Each person: fix your weakest paragraph using MEAL",
+            "Last 2 minutes: read your before and after sentence to the group",
+            "Post your best new sentence in the main chat"
+          ],
+          "min": 12
+        },
+        {
+          "t": "steps",
+          "h": "How Research 104 Works",
+          "s": [
+            "Share your draft in the folder",
+            "Get your trio",
+            "Leave 3 comments on each partner’s draft",
+            "Come to 104 with your notes",
+            "Talk through feedback in trios",
+            "Make a revision plan"
+          ]
+        },
+        {
+          "t": "card",
+          "h": "Praise · Question · Polish",
+          "b": [
+            "Praise: one specific thing that works and why",
+            "Question: one place where you were confused or wanted more",
+            "Polish: one concrete suggestion to make it stronger",
+            "Be kind, specific and helpful"
+          ]
+        },
+        {
+          "t": "connect"
+        },
+        {
+          "t": "whatsapp"
+        },
+        {
+          "t": "thanks"
+        }
+      ]
+    },
+    {
+      "id": "r104",
+      "code": "Research 104",
+      "title": "Peer Feedback Workshop",
+      "color": "rose",
+      "when": "After drafts are shared",
+      "due": "Revisions + Official Rough Draft",
+      "goal": "Every student gives and receives specific feedback on their draft and leaves with a written revision plan.",
+      "outcomes": [
+        "Give feedback using Praise · Question · Polish",
+        "Receive feedback without defending, and ask clarifying questions",
+        "Turn feedback into a prioritized revision plan"
+      ],
+      "activities": ["quiz-feedback", "rounds", "waterfall", "hotseat"],
+      "assignment": {
+        "name": "Revisions + Official Rough Draft",
+        "template": "revision",
+        "then": "Students fill the Revision Plan, revise, and submit the official rough draft. Then Final Draft Revisions and final submission."
+      },
+      "slides": [
+        {
+          "t": "title",
+          "k": "Research 104"
+        },
+        {
+          "t": "agenda",
+          "items": [
+            "Norms and roles",
+            "What helpful feedback looks like",
+            "How a feedback round works",
+            "Three breakout rounds",
+            "Feedback waterfall",
+            "Your revision plan"
+          ]
+        },
+        {
+          "t": "card",
+          "h": "Our Norms",
+          "b": [
+            "Kind: talk about the writing, not the writer",
+            "Specific: point to a sentence or section",
+            "Helpful: suggest a next step",
+            "Authors listen first, then ask questions; no defending",
+            "Cameras optional; mics on in breakouts"
+          ]
+        },
+        {
+          "t": "example",
+          "h": "Sample Paragraph",
+          "ex": "<p>School start times affect teenage sleep. The American Academy of Pediatrics recommends that middle and high schools start at 8:30 a.m. or later (American Academy of Pediatrics, 2014). Many schools start earlier. This is a problem for students.</p><p class=\"small\">Sample student paragraph for teaching.</p>"
+        },
+        {
+          "t": "quiz",
+          "h": "Which Feedback Helps Most?",
+          "q": "Pick the most helpful comment on the sample paragraph.",
+          "o": [
+            "Good job! I liked it.",
+            "This paragraph is bad.",
+            "Strong source. Question: why is an early start a problem for teen bodies? Polish: add a sentence explaining the biological clock shift so readers see the medical link.",
+            "Fix your grammar."
+          ],
+          "a": 2,
+          "e": "It names what works, asks a real question and gives one concrete next step. That’s Praise · Question · Polish."
+        },
+        {
+          "t": "steps",
+          "h": "One Round = 8 Minutes",
+          "s": [
+            "1 min: author says what to focus on",
+            "4 min: reviewers share their PQP comments",
+            "2 min: author asks questions",
+            "1 min: author writes a takeaway"
+          ]
+        },
+        {
+          "t": "card",
+          "h": "Roles",
+          "b": [
+            "Author: listens, takes notes, asks questions at the end",
+            "Reviewers: share prepared Praise · Question · Polish comments",
+            "Timekeeper: watches the clock and switches rounds",
+            "Everyone is an author once and a reviewer twice"
+          ]
+        },
+        {
+          "t": "activity",
+          "h": "Round 1",
+          "b": [
+            "Author: first name alphabetically",
+            "Follow the 8-minute round",
+            "Timekeeper calls time"
+          ],
+          "min": 8
+        },
+        {
+          "t": "activity",
+          "h": "Round 2",
+          "b": [
+            "Author: second name alphabetically",
+            "Same steps",
+            "Author writes a takeaway at the end"
+          ],
+          "min": 8
+        },
+        {
+          "t": "activity",
+          "h": "Round 3",
+          "b": ["Author: third name alphabetically", "Same steps", "Then return to the main room"],
+          "min": 8
+        },
+        {
+          "t": "card",
+          "h": "Feedback Waterfall",
+          "b": [
+            "Type both, send on “Go”:",
+            "“The most useful feedback I got was…”",
+            "“One change I’ll make is…”"
+          ]
+        },
+        {
+          "t": "steps",
+          "h": "Your Revision Plan",
+          "s": [
+            "List every comment",
+            "Sort: big (argument, structure) vs. small (wording, APA)",
+            "Fix big ones first",
+            "Then sources and citations",
+            "Then polish and format",
+            "Submit the official rough draft"
+          ]
+        },
+        {
+          "t": "connect"
+        },
+        {
+          "t": "whatsapp"
+        },
+        {
+          "t": "thanks"
+        }
+      ]
+    }
+  ],
+  "activities": {
+    "waterfall": {
+      "name": "Chat Waterfall",
+      "time": "3–5 min",
+      "tag": "Participation",
+      "how": [
+        "Ask a question with a short answer.",
+        "Everyone types the answer in the chat but does NOT press enter.",
+        "Count down “3, 2, 1, Go!” and everyone sends at once.",
+        "Read several answers aloud with names and connect them."
+      ],
+      "why": "Nobody can copy, quiet students get equal airtime, and the chat fills up instantly, which makes speaking feel safer."
+    },
+    "mashup": {
+      "name": "Field Mashup",
+      "time": "10–12 min",
+      "tag": "Orientation",
+      "tool": "mashup",
+      "how": [
+        "Open Tools → Field Mashup and spin.",
+        "Everyone has 2 minutes to write one research question connecting all three fields.",
+        "Post in chat; the mentor improves two with FOCUS.",
+        "Optional: 5-minute pair breakouts to sharpen one question."
+      ],
+      "why": "Shows that interdisciplinary questions come from collisions between fields, and gives students a low-stakes first try."
+    },
+    "quiz-broad": {
+      "name": "Broad or Focused?",
+      "time": "4 min",
+      "tag": "Orientation",
+      "how": [
+        "Show the quiz slide.",
+        "Students type A–D in chat.",
+        "Click to reveal and explain using FOCUS."
+      ],
+      "why": "Students practice spotting focused questions before writing their own."
+    },
+    "sorter": {
+      "name": "Primary or Secondary?",
+      "time": "6 min",
+      "tag": "Research 101",
+      "tool": "sorter",
+      "how": [
+        "Use the quiz slides or Tools → Source Sorter.",
+        "Read each source description.",
+        "Students vote in chat; reveal and explain."
+      ],
+      "why": "Labeling sources is the base skill for the 9-source requirement."
+    },
+    "relay": {
+      "name": "Search Relay",
+      "time": "8–10 min",
+      "tag": "Research 101",
+      "how": [
+        "Mentor demos one search string live.",
+        "4 minutes: everyone builds and runs a string for their own question.",
+        "Each student posts one source title + primary/secondary.",
+        "Mentor checks 2–3 together for credibility."
+      ],
+      "why": "Moves students from watching a search to doing one, inside the meeting, where help is available."
+    },
+    "annotate": {
+      "name": "I Do, We Do, You Do Annotation",
+      "time": "10 min",
+      "tag": "Research 101",
+      "how": [
+        "I do: show the model annotation.",
+        "We do: pick a source from the Search Relay; the chat writes the summary sentence by sentence.",
+        "You do: students start their first annotation before the meeting ends."
+      ],
+      "why": "Annotations are the first graded writing. Modeling prevents a pile of weak first submissions."
+    },
+    "poll-sources": {
+      "name": "Source Count Poll",
+      "time": "2 min",
+      "tag": "Research 102",
+      "how": [
+        "Use the platform poll or the check-in quiz slide.",
+        "Note everyone under 6 sources.",
+        "Message them within 48 hours."
+      ],
+      "why": "Finds students who are behind before the rough draft is due."
+    },
+    "thesis": {
+      "name": "Thesis Upgrade",
+      "time": "8 min",
+      "tag": "Research 102",
+      "how": [
+        "Show the quiz slide.",
+        "Students post their draft thesis in chat.",
+        "Mentor upgrades one live using the formula."
+      ],
+      "why": "A clear thesis makes the outline and the whole draft easier."
+    },
+    "split": {
+      "name": "Split Your Question",
+      "time": "12 min",
+      "tag": "Research 102",
+      "how": [
+        "Teach the 7 steps and the three ways to split (by field, by story, by scale).",
+        "Show the worked example and run the “Which split works?” quiz.",
+        "6 minutes: students fill their Question Breakdown worksheet and match their 9 sources.",
+        "Students post 3 sub-questions in chat; mentor fixes one live with the checklist."
+      ],
+      "why": "Students stop asking “what do I write about?” Three sub-questions become three body sections, and the chat lets everyone see examples at once."
+    },
+    "paraphrase": {
+      "name": "Paraphrase or Plagiarism?",
+      "time": "5 min",
+      "tag": "Research 102",
+      "tool": "apa",
+      "how": [
+        "Show the quiz slide.",
+        "Students vote in chat.",
+        "Reveal; then rewrite the sentence correctly together."
+      ],
+      "why": "Most plagiarism is accidental patchwriting. This makes the line visible."
+    },
+    "reverse": {
+      "name": "Reverse Outline",
+      "time": "10 min",
+      "tag": "Research 103",
+      "how": [
+        "Model on a sample paper.",
+        "Students comment a one-sentence summary on each paragraph.",
+        "They read only the comments to spot gaps, repeats and order problems."
+      ],
+      "why": "Lets students see their structure the way a reader does."
+    },
+    "surgery": {
+      "name": "Paragraph Surgery",
+      "time": "12 min",
+      "tag": "Research 103",
+      "how": [
+        "Show a weak paragraph.",
+        "Chat diagnoses which MEAL part is missing.",
+        "Group rewrites it in the chat, one sentence at a time."
+      ],
+      "why": "Collaborative writing works online because the chat is a shared page."
+    },
+    "sprint": {
+      "name": "Breakout Revision Sprint",
+      "time": "15 min",
+      "tag": "Research 103",
+      "how": [
+        "Trios in breakout rooms with the timer running.",
+        "Each person fixes one paragraph.",
+        "Read before/after sentences to the group.",
+        "Post the best new sentence in the main chat."
+      ],
+      "why": "A job, a timer and a deliverable make breakout rooms work."
+    },
+    "quiz-feedback": {
+      "name": "Which Feedback Helps Most?",
+      "time": "6 min",
+      "tag": "Research 104",
+      "how": [
+        "Show the sample paragraph, then the quiz.",
+        "Students vote, then you reveal.",
+        "Name the parts: Praise · Question · Polish."
+      ],
+      "why": "Students copy the quality of feedback they see modeled."
+    },
+    "rounds": {
+      "name": "Structured Feedback Rounds",
+      "time": "28 min",
+      "tag": "Research 104",
+      "tool": "groups",
+      "how": [
+        "Before: drafts shared; each student leaves 3 PQP comments on each trio partner’s draft.",
+        "During: three 8-minute rounds, one per author.",
+        "Roles: author, reviewers, timekeeper.",
+        "Mentor visits each room and broadcasts round changes."
+      ],
+      "why": "Fixes the R104 silence: students arrive with comments already written, and the protocol tells them exactly when to speak."
+    },
+    "hotseat": {
+      "name": "Hot Seat (fallback)",
+      "time": "15 min",
+      "tag": "Research 104",
+      "how": [
+        "One volunteer shares a paragraph on screen.",
+        "Everyone writes a PQP comment in chat (waterfall style).",
+        "Author picks the most useful and says why."
+      ],
+      "why": "Works when drafts are missing or breakout rooms aren’t available."
+    }
+  },
+  "templates": [
+    {
+      "id": "refine",
+      "name": "Research Question Refinement Worksheet",
+      "stage": "After Orientation",
+      "color": "coral",
+      "desc": "Mentor and student (or group) narrow three ideas to one sharp research question and its keywords.",
+      "html": "<h1>Research Question Refinement</h1>\n<p><b>Name(s):</b> ________________ &nbsp; <b>Mentor:</b> ________________ &nbsp; <b>Date:</b> ________</p>\n<p class=\"ins\">Complete this with your mentor. The goal is one focused research question and the keywords you’ll search with.</p>\n<h2>1. My starting question</h2><p>&nbsp;</p>\n<h2>2. Narrow it down</h2>\n<table><tr><th>Who? (population)</th><td></td></tr><tr><th>What? (the health problem or outcome)</th><td></td></tr><tr><th>What affects it? (the factor from discipline 2)</th><td></td></tr><tr><th>Through what lens? (discipline 3)</th><td></td></tr><tr><th>Where / when? (setting, time frame)</th><td></td></tr></table>\n<h2>3. FOCUS check</h2>\n<table><tr><th>Check</th><th>Yes / Not yet</th><th>How to fix it</th></tr>\n<tr><td>Feasible: answerable with published sources in about 5 months</td><td></td><td></td></tr>\n<tr><td>Open-ended: not yes/no or a single fact</td><td></td><td></td></tr>\n<tr><td>Clear: names population, problem and setting</td><td></td><td></td></tr>\n<tr><td>Uses 3 fields that interact</td><td></td><td></td></tr>\n<tr><td>Significant: matters to real people</td><td></td><td></td></tr></table>\n<h2>4. My refined research question</h2><p>&nbsp;</p>\n<h2>5. Keywords for searching</h2>\n<table><tr><th>Concept</th><th>Synonyms / related words</th><th>Medical term (MeSH)</th></tr><tr><td></td><td></td><td></td></tr><tr><td></td><td></td><td></td></tr><tr><td></td><td></td><td></td></tr></table>\n<h2>6. Mentor sign-off</h2><p>☐ Approved &nbsp; ☐ Revise and resubmit &nbsp; Notes:</p>"
+    },
+    {
+      "id": "group",
+      "name": "Group Contract",
+      "stage": "Group projects",
+      "color": "coral",
+      "desc": "For group projects: roles, deadlines, communication and what happens if someone falls behind.",
+      "html": "<h1>Group Contract</h1>\n<p><b>Group members:</b> ________________________________ &nbsp; <b>Mentor:</b> ________________</p>\n<p><b>Our research question:</b> ________________________________________________</p>\n<h2>Roles</h2>\n<table><tr><th>Member</th><th>Role (e.g., lead writer, source lead, APA checker, project manager)</th><th>Sources responsible for (#)</th><th>Sections responsible for</th></tr><tr><td></td><td></td><td></td><td></td></tr><tr><td></td><td></td><td></td><td></td></tr><tr><td></td><td></td><td></td><td></td></tr><tr><td></td><td></td><td></td><td></td></tr></table>\n<h2>How we communicate</h2><p>Main channel: ________ &nbsp; We reply within: ____ hours &nbsp; Weekly check-in day/time: ________</p>\n<h2>Our internal deadlines</h2>\n<table><tr><th>Milestone</th><th>Official due date</th><th>Our group deadline (2+ days earlier)</th></tr>\n<tr><td>Annotated Bibliography 1</td><td></td><td></td></tr><tr><td>Annotated Bibliography 2</td><td></td><td></td></tr><tr><td>Annotated Bibliography 3</td><td></td><td></td></tr><tr><td>First Rough Draft</td><td></td><td></td></tr><tr><td>Official Rough Draft</td><td></td><td></td></tr><tr><td>Final Draft</td><td></td><td></td></tr></table>\n<h2>If someone falls behind</h2><p>1. The group messages them directly within 24 hours. 2. If there’s no update in 48 hours, we tell our mentor. 3. Work is reassigned with the mentor’s help.</p>\n<h2>Signatures</h2><p>By typing our names, we agree to this contract: ________________________________</p>"
+    },
+    {
+      "id": "searchlog",
+      "name": "Search Log",
+      "stage": "Research 101",
+      "color": "teal",
+      "desc": "Students record every search: where, what string, how many results, and what they kept. Fixes “I can’t find sources”.",
+      "html": "<h1>Search Log</h1>\n<p><b>Name:</b> ________________ &nbsp; <b>Research question:</b> ________________________________</p>\n<p class=\"ins\">Log every search, even the ones that found nothing. If you get stuck, share this log with your mentor; it shows exactly where to adjust.</p>\n<table><tr><th>Date</th><th>Database (PubMed, Google Scholar…)</th><th>Search string</th><th>Filters used</th><th># results</th><th>Sources kept (title)</th><th>Primary / Secondary</th></tr><tr><td></td><td></td><td></td><td></td><td></td><td></td><td></td></tr><tr><td></td><td></td><td></td><td></td><td></td><td></td><td></td></tr><tr><td></td><td></td><td></td><td></td><td></td><td></td><td></td></tr><tr><td></td><td></td><td></td><td></td><td></td><td></td><td></td></tr><tr><td></td><td></td><td></td><td></td><td></td><td></td><td></td></tr><tr><td></td><td></td><td></td><td></td><td></td><td></td><td></td></tr><tr><td></td><td></td><td></td><td></td><td></td><td></td><td></td></tr><tr><td></td><td></td><td></td><td></td><td></td><td></td><td></td></tr><tr><td></td><td></td><td></td><td></td><td></td><td></td><td></td></tr><tr><td></td><td></td><td></td><td></td><td></td><td></td><td></td></tr></table>\n<h2>What I’ll try next</h2><p>&nbsp;</p>"
+    },
+    {
+      "id": "annbib",
+      "name": "Annotated Bibliography (APA 7)",
+      "stage": "Research 101",
+      "color": "teal",
+      "desc": "One copy per bibliography (1, 2, 3). Three sources each, nine in total, with APA 7 references and three-part annotations.",
+      "html": "<p class=\"c\"><b>Annotated Bibliography #___ (Sources ___–___)</b></p>\n<p class=\"c\">Student Name</p><p class=\"c\">Beyond Medicine</p><p class=\"c\">Mentor Name</p><p class=\"c\">Month Day, Year</p>\n<p class=\"ins\">Make a copy for each bibliography. Keep Times New Roman 12 and double spacing. Each reference uses a hanging indent (Format → Align & indent → Indentation options → Special: Hanging, 0.5\"). Delete gray instructions before submitting.</p>\n<p class=\"c\"><b>Research Question</b></p><p>Type your research question here.</p>\n<p class=\"c\"><b>Source 1</b></p>\n<p class=\"ref\">Author, A. A., &amp; Author, B. B. (Year). Title of the article in sentence case. <i>Journal Name, Volume</i>(Issue), pages. https://doi.org/xxxx</p>\n<p><b>Source type:</b> ☐ Primary ☐ Secondary &nbsp; <b>Discipline:</b> ________</p>\n<p><b>Summary.</b> <span class=\"ins\">What did the authors study, how did they study it, and what did they find? (3–4 sentences)</span></p>\n<p><b>Assessment.</b> <span class=\"ins\">How credible and useful is this source? Who wrote it, where was it published, how big was the study, what are its limits? (2–3 sentences)</span></p>\n<p><b>Use.</b> <span class=\"ins\">How will this source help answer your research question? Which part of your paper will it support? (1–2 sentences)</span></p><p class=\"c\"><b>Source 2</b></p>\n<p class=\"ref\">Author, A. A., &amp; Author, B. B. (Year). Title of the article in sentence case. <i>Journal Name, Volume</i>(Issue), pages. https://doi.org/xxxx</p>\n<p><b>Source type:</b> ☐ Primary ☐ Secondary &nbsp; <b>Discipline:</b> ________</p>\n<p><b>Summary.</b> <span class=\"ins\">What did the authors study, how did they study it, and what did they find? (3–4 sentences)</span></p>\n<p><b>Assessment.</b> <span class=\"ins\">How credible and useful is this source? Who wrote it, where was it published, how big was the study, what are its limits? (2–3 sentences)</span></p>\n<p><b>Use.</b> <span class=\"ins\">How will this source help answer your research question? Which part of your paper will it support? (1–2 sentences)</span></p><p class=\"c\"><b>Source 3</b></p>\n<p class=\"ref\">Author, A. A., &amp; Author, B. B. (Year). Title of the article in sentence case. <i>Journal Name, Volume</i>(Issue), pages. https://doi.org/xxxx</p>\n<p><b>Source type:</b> ☐ Primary ☐ Secondary &nbsp; <b>Discipline:</b> ________</p>\n<p><b>Summary.</b> <span class=\"ins\">What did the authors study, how did they study it, and what did they find? (3–4 sentences)</span></p>\n<p><b>Assessment.</b> <span class=\"ins\">How credible and useful is this source? Who wrote it, where was it published, how big was the study, what are its limits? (2–3 sentences)</span></p>\n<p><b>Use.</b> <span class=\"ins\">How will this source help answer your research question? Which part of your paper will it support? (1–2 sentences)</span></p>"
+    },
+    {
+      "id": "split",
+      "name": "Question Breakdown: 3 Sub-Questions",
+      "stage": "Research 102",
+      "color": "ocean",
+      "desc": "Students split their big research question into three sub-questions. Each one becomes a body section, with its own sources and key point.",
+      "html": "<h1>Research Question Breakdown</h1>\n<p><b>Name:</b> ________________ &nbsp; <b>Mentor:</b> ________________ &nbsp; <b>Date:</b> ________</p>\n<p class=\"ins\">Your big question is too large to answer all at once. Split it into three smaller sub-questions. Each sub-question becomes one body section of your paper, and together they answer the big question. Delete gray text before submitting.</p>\n<h2>Step 1. My big research question</h2><p>&nbsp;</p>\n<h2>Step 2. The three fields in my question</h2>\n<table><tr><th>Medical field</th><td></td></tr><tr><th>Discipline 2</th><td></td></tr><tr><th>Discipline 3</th><td></td></tr></table>\n<h2>Step 3. How I will split it (pick one)</h2>\n<p>☐ <b>By field:</b> one sub-question per discipline</p><p>☐ <b>By story:</b> What is happening? → Why is it happening? → What can be done?</p><p>☐ <b>By scale:</b> the body (biology) → the person (behavior) → the system (school, policy, society)</p>\n<h2>Step 4. My three sub-questions = my three body sections</h2>\n<table><tr><th>Section</th><th>Sub-question</th><th>What this section will explain</th><th>Sources that answer it (from my 9)</th><th>My key point (one sentence)</th></tr>\n<tr><td>Section 1</td><td></td><td></td><td></td><td></td></tr><tr><td>Section 2</td><td></td><td></td><td></td><td></td></tr><tr><td>Section 3</td><td></td><td></td><td></td><td></td></tr></table>\n<h2>Step 5. Check my split</h2>\n<p>☐ Each sub-question is smaller than my big question.</p><p>☐ Each one can be answered with 2–4 of my sources.</p><p>☐ No two sub-questions overlap.</p><p>☐ Together they answer my whole big question.</p><p>☐ They are in a logical order (each leads to the next).</p><p>☐ Every one of my 9 sources fits under a section (or I know why it doesn’t).</p>\n<h2>Step 6. My thesis: one reason per section</h2>\n<p><span class=\"ins\">[Answer to my big question] because [reason from Section 1], [reason from Section 2] and [reason from Section 3].</span></p><p>&nbsp;</p>\n<p class=\"ins\">Example (delete): Big question: How is daily social media use linked to sleep quality in high-school students? Split by field. Section 1 (Medicine): How does nighttime screen use affect melatonin and sleep timing in teens? Section 2 (Technology design): How do app features like infinite scroll and notifications keep teens online late at night? Section 3 (Education policy): How could school start times and school phone policies reduce the harm? Thesis: Heavy nightly social media use is linked to poorer sleep in teens because screen light delays melatonin, app design rewards late-night scrolling, and early school start times leave no room to recover.</p>"
+    },
+    {
+      "id": "outline",
+      "name": "Paper Outline",
+      "stage": "Research 102",
+      "color": "ocean",
+      "desc": "A section-by-section outline that turns the three sub-questions into a paper plan with MEAL paragraphs.",
+      "html": "<h1>Paper Outline</h1>\n<p><b>Name:</b> ________________ &nbsp; <b>Working title:</b> ________________________________</p>\n<h2>Research question</h2><p>&nbsp;</p><h2>Thesis</h2><p><span class=\"ins\">[Answer] because [reason 1], [reason 2] and [reason 3].</span></p>\n<h2>Introduction</h2><p>Hook: <br>Why this matters: <br>Fields involved: <br>Research question + thesis: </p>\n<h2>Background</h2><p>Key terms and context a reader needs:</p>\n<h2>Body Section 1: (sub-question 1 from your Question Breakdown)</h2><table><tr><th>Paragraph</th><th>M: Main idea</th><th>E: Evidence (source)</th><th>A: Analysis</th><th>L: Link</th></tr><tr><td></td><td></td><td></td><td></td><td></td></tr><tr><td></td><td></td><td></td><td></td><td></td></tr></table><h2>Body Section 2: (sub-question 2 from your Question Breakdown)</h2><table><tr><th>Paragraph</th><th>M: Main idea</th><th>E: Evidence (source)</th><th>A: Analysis</th><th>L: Link</th></tr><tr><td></td><td></td><td></td><td></td><td></td></tr><tr><td></td><td></td><td></td><td></td><td></td></tr></table><h2>Body Section 3: (sub-question 3 from your Question Breakdown)</h2><table><tr><th>Paragraph</th><th>M: Main idea</th><th>E: Evidence (source)</th><th>A: Analysis</th><th>L: Link</th></tr><tr><td></td><td></td><td></td><td></td><td></td></tr><tr><td></td><td></td><td></td><td></td><td></td></tr></table>\n<h2>Discussion</h2><p>How do the three fields connect? Where do sources agree or disagree?</p>\n<h2>Conclusion</h2><p>Answer restated: <br>Implications (for patients, doctors, policy): <br>Limitations: <br>Future research: </p>"
+    },
+    {
+      "id": "paper",
+      "name": "APA 7 Research Paper",
+      "stage": "Rough + final draft",
+      "color": "ocean",
+      "desc": "The full paper template: title page, abstract, sections with APA headings, and references with hanging indents.",
+      "html": "<p class=\"c\">&nbsp;</p><p class=\"c\">&nbsp;</p><p class=\"c\"><b>Title of Your Paper in Title Case</b></p><p class=\"c\">&nbsp;</p>\n<p class=\"c\">Student Name(s)</p><p class=\"c\">Beyond Medicine</p><p class=\"c\">Mentor Name</p><p class=\"c\">Month Day, Year</p>\n<p class=\"ins\">Format: Times New Roman 12, double-spaced, 1-inch margins, page number top right (Insert → Page numbers). Start each of these on a new page: title page, abstract, main text, references (Insert → Break → Page break). Delete gray instructions.</p>\n<p class=\"c\"><b>Abstract</b></p>\n<p class=\"ni\"><span class=\"ins\">One paragraph, 150–250 words, no indent: the question, why it matters, what kinds of sources you analyzed, your main findings, and your conclusion.</span></p>\n<p><i>Keywords:</i> keyword one, keyword two, keyword three</p>\n<p class=\"c\"><b>Title of Your Paper in Title Case</b></p>\n<p><span class=\"ins\">Introduction (no “Introduction” heading in APA). Hook the reader, explain the medical problem, name the fields involved, and end with your research question and thesis.</span></p>\n<p class=\"c\"><b>Background</b></p><p><span class=\"ins\">Define key terms and give the context readers need.</span></p>\n<p class=\"c\"><b>Level 1 Heading: Section 1 (Sub-Question 1)</b></p><p><span class=\"ins\">MEAL paragraphs with in-text citations, e.g., (Rivera et al., 2023).</span></p>\n<p><b>Level 2 Heading: Subtopic if Needed</b></p><p>&nbsp;</p>\n<p class=\"c\"><b>Level 1 Heading: Section 2 (Sub-Question 2)</b></p><p>&nbsp;</p>\n<p class=\"c\"><b>Level 1 Heading: Section 3 (Sub-Question 3)</b></p><p>&nbsp;</p>\n<p class=\"c\"><b>Discussion</b></p><p><span class=\"ins\">Connect the fields. Where do sources agree or disagree? What does it mean together?</span></p>\n<p class=\"c\"><b>Conclusion</b></p><p><span class=\"ins\">Answer the question, implications, limitations, future research.</span></p>\n<p class=\"c\"><b>References</b></p>\n<p class=\"ref\">Author, A. A., Author, B. B., &amp; Author, C. C. (Year). Title of article in sentence case. <i>Journal Name, Volume</i>(Issue), first–last page. https://doi.org/xxxx</p>\n<p class=\"ref\">Organization Name. (Year, Month Day). <i>Title of webpage or report</i>. Site Name. https://www.url.com</p>\n<p class=\"ref\">Author, A. A. (Year). <i>Title of book</i> (Edition ed.). Publisher.</p>"
+    },
+    {
+      "id": "selfcheck",
+      "name": "Self-Review Checklist",
+      "stage": "Research 103",
+      "color": "gold",
+      "desc": "Students check structure, evidence and APA format on their own draft before peer feedback.",
+      "html": "<h1>Self-Review Checklist</h1><p><b>Name:</b> ________________ &nbsp; <b>Draft date:</b> ________</p>\n<h2>Big picture</h2><p>☐ My introduction ends with my research question and thesis.</p><p>☐ Every body section supports my thesis (checked with a reverse outline).</p><p>☐ My paper connects Medicine and at least two other disciplines, and explains how they interact.</p><p>☐ My Discussion compares sources instead of summarizing them one by one.</p><p>☐ My conclusion gives implications, limitations and future research.</p>\n<h2>Paragraphs</h2><p>☐ Each body paragraph has a clear main idea (M).</p><p>☐ Each paragraph has cited evidence (E).</p><p>☐ Each paragraph explains what the evidence means (A).</p><p>☐ Each paragraph links back to the thesis or the next idea (L).</p>\n<h2>Sources and APA</h2><p>☐ I use all 9 sources, with a mix of primary and secondary.</p><p>☐ Every in-text citation matches a reference, and every reference is cited.</p><p>☐ Quotes have quotation marks and page numbers.</p><p>☐ Times New Roman 12, double-spaced, 1-inch margins, page numbers.</p><p>☐ Title page, abstract, APA headings, and references list with hanging indents.</p><p>☐ DOIs are written as https://doi.org/… links.</p>\n<h2>The one thing I most want feedback on</h2><p>&nbsp;</p>"
+    },
+    {
+      "id": "peer",
+      "name": "Peer Feedback Form (Research 104)",
+      "stage": "Research 104",
+      "color": "rose",
+      "desc": "Reviewers fill this before the meeting, using Praise · Question · Polish, then talk it through in their trio.",
+      "html": "<h1>Peer Feedback Form</h1>\n<p><b>Reviewer:</b> ________________ &nbsp; <b>Author:</b> ________________ &nbsp; <b>Paper title:</b> ________________</p>\n<p class=\"ins\">Read your partner’s draft before the meeting. Leave at least 3 comments directly in their doc using Praise · Question · Polish, then fill this form. Be kind, specific and helpful: point to a sentence or section.</p>\n<table><tr><th>Praise: one specific thing that works, and why</th><td></td></tr>\n<tr><th>Question: one place you were confused or wanted more</th><td></td></tr>\n<tr><th>Polish: one concrete suggestion to make it stronger</th><td></td></tr></table>\n<h2>Quick ratings (1 = needs work, 4 = strong)</h2>\n<table><tr><th>Area</th><th>1</th><th>2</th><th>3</th><th>4</th><th>Note</th></tr><tr><td>Clear research question and thesis</td><td>☐</td><td>☐</td><td>☐</td><td>☐</td><td></td></tr><tr><td>Organization by theme</td><td>☐</td><td>☐</td><td>☐</td><td>☐</td><td></td></tr><tr><td>Evidence and analysis (MEAL)</td><td>☐</td><td>☐</td><td>☐</td><td>☐</td><td></td></tr><tr><td>Interdisciplinary connections</td><td>☐</td><td>☐</td><td>☐</td><td>☐</td><td></td></tr><tr><td>APA citations and format</td><td>☐</td><td>☐</td><td>☐</td><td>☐</td><td></td></tr></table>\n<h2>The single most important change</h2><p>&nbsp;</p>"
+    },
+    {
+      "id": "revision",
+      "name": "Revision Plan",
+      "stage": "After Research 104",
+      "color": "rose",
+      "desc": "Students sort feedback into big and small changes, decide what to act on, and track what they changed.",
+      "html": "<h1>Revision Plan</h1><p><b>Name:</b> ________________ &nbsp; <b>Official rough draft due:</b> ________</p>\n<p class=\"ins\">List every piece of feedback you received from peers and your mentor. Fix big changes (argument, structure, evidence) before small ones (wording, APA).</p>\n<table><tr><th>#</th><th>Feedback (who said it)</th><th>Big or small?</th><th>Will I act on it? Why or why not?</th><th>What I changed</th><th>Done</th></tr><tr><td></td><td></td><td></td><td></td><td></td><td>☐</td></tr><tr><td></td><td></td><td></td><td></td><td></td><td>☐</td></tr><tr><td></td><td></td><td></td><td></td><td></td><td>☐</td></tr><tr><td></td><td></td><td></td><td></td><td></td><td>☐</td></tr><tr><td></td><td></td><td></td><td></td><td></td><td>☐</td></tr><tr><td></td><td></td><td></td><td></td><td></td><td>☐</td></tr><tr><td></td><td></td><td></td><td></td><td></td><td>☐</td></tr><tr><td></td><td></td><td></td><td></td><td></td><td>☐</td></tr></table>\n<h2>My top three priorities</h2><p>1.<br>2.<br>3.</p>"
+    },
+    {
+      "id": "response",
+      "name": "Response to Reviewers",
+      "stage": "Peer Review Stage",
+      "color": "leaf",
+      "desc": "During the formal peer review stage, authors answer each reviewer comment and say what they changed.",
+      "html": "<h1>Response to Reviewers</h1><p><b>Paper title:</b> ________________ &nbsp; <b>Author(s):</b> ________________ &nbsp; <b>Date:</b> ________</p>\n<p class=\"ins\">Thank the reviewers. Then copy each comment and respond: what you changed and where (page/section), or why you respectfully chose not to.</p>\n<table><tr><th>Reviewer comment</th><th>My response</th><th>Where changed (page / section)</th></tr><tr><td></td><td></td><td></td></tr><tr><td></td><td></td><td></td></tr><tr><td></td><td></td><td></td></tr><tr><td></td><td></td><td></td></tr><tr><td></td><td></td><td></td></tr><tr><td></td><td></td><td></td></tr></table>"
+    },
+    {
+      "id": "submission",
+      "name": "Final Submission + Publication Form",
+      "stage": "Final submission",
+      "color": "leaf",
+      "desc": "The final checklist and the information the website needs to publish the paper.",
+      "html": "<h1>Final Submission and Publication Form</h1>\n<h2>Final checklist</h2><p>☐ Final draft uses the APA 7 Research Paper template.</p><p>☐ All mentor and peer feedback has been addressed (Revision Plan attached).</p><p>☐ 9+ sources, mix of primary and secondary, all cited in text and in References.</p><p>☐ Spell-check and grammar check done; read aloud once.</p><p>☐ File named: LastName_ShortTitle_Final.</p><p>☐ Sharing set to “Anyone with the link can comment” for reviewers.</p>\n<h2>For the website</h2>\n<table><tr><th>Paper title</th><td></td></tr><tr><th>Author name(s) as they should appear</th><td></td></tr><tr><th>Grade / school (optional)</th><td></td></tr><tr><th>Fields (Medicine + 2)</th><td></td></tr><tr><th>Abstract (150–250 words)</th><td></td></tr><tr><th>Keywords (3–5)</th><td></td></tr><tr><th>Author bio (2–3 sentences, optional)</th><td></td></tr><tr><th>Link to final paper</th><td></td></tr></table>\n<p>☐ I confirm this paper is my (our) own work, every source is cited, and I agree to publish it on the Beyond Medicine website. &nbsp; Signature: ________________ &nbsp; Parent/guardian if under 18: ________________</p>"
+    }
+  ],
+  "rubrics": [
+    {
+      "id": "rub-onb",
+      "name": "Onboarding Ideas",
+      "for": "Orientation",
+      "levels": ["Strong (4)", "Good (3)", "Developing (2)", "Beginning (1)"],
+      "rows": [
+        [
+          "Interdisciplinary",
+          "Medicine + 2 fields that clearly interact",
+          "3 fields, connection partly explained",
+          "Fields listed but not connected",
+          "Fewer than 3 fields"
+        ],
+        [
+          "Research question",
+          "Focused, open-ended, names population and problem",
+          "Mostly focused; one element missing",
+          "Broad or yes/no",
+          "Missing or a topic, not a question"
+        ],
+        [
+          "Explanation",
+          "Ties to a real medical problem in 2–3 clear sentences",
+          "Ties to a problem but vague",
+          "Unclear connection",
+          "Missing"
+        ],
+        [
+          "Completeness",
+          "3+ ideas, all parts filled",
+          "3 ideas, small gaps",
+          "2 ideas or big gaps",
+          "1 idea"
+        ]
+      ]
+    },
+    {
+      "id": "rub-ab",
+      "name": "Annotated Bibliography (per bibliography)",
+      "for": "Research 101",
+      "levels": ["Strong (4)", "Good (3)", "Developing (2)", "Beginning (1)"],
+      "rows": [
+        [
+          "Source quality",
+          "Credible, peer-reviewed or official, on topic, recent",
+          "Mostly credible and on topic",
+          "One weak or off-topic source",
+          "Several weak sources (blogs, Wikipedia, AI)"
+        ],
+        [
+          "Source mix",
+          "Primary and secondary labeled correctly",
+          "Mix present, one mislabeled",
+          "Mostly one type",
+          "Not labeled"
+        ],
+        [
+          "Summary",
+          "Study, method and findings in own words",
+          "Findings clear, method vague",
+          "Restates the abstract",
+          "Missing or copied"
+        ],
+        [
+          "Assessment",
+          "Names strengths and a real limitation",
+          "Strengths only",
+          "Generic (“this is a good source”)",
+          "Missing"
+        ],
+        [
+          "Use",
+          "Specific link to the question and a paper section",
+          "General link to the topic",
+          "Vague",
+          "Missing"
+        ],
+        [
+          "APA 7",
+          "References correct, hanging indent, DOI",
+          "1–2 small errors",
+          "Several errors",
+          "Not APA"
+        ]
+      ]
+    },
+    {
+      "id": "rub-split",
+      "name": "Question Breakdown (3 sub-questions)",
+      "for": "Research 102",
+      "levels": ["Strong (4)", "Good (3)", "Developing (2)", "Beginning (1)"],
+      "rows": [
+        [
+          "Sub-questions",
+          "Three focused sub-questions, each smaller than the big question and answerable with sources",
+          "Three sub-questions; one is broad or vague",
+          "Sub-questions are definitions or yes/no",
+          "Fewer than three or not questions"
+        ],
+        [
+          "Coverage",
+          "Together they answer the whole big question with no overlap",
+          "Mostly cover it; small overlap or gap",
+          "Big gaps or heavy overlap",
+          "Don’t connect to the big question"
+        ],
+        [
+          "Fields",
+          "The three fields are all represented and interact",
+          "Fields present; links thin",
+          "One field dominates",
+          "One field only"
+        ],
+        [
+          "Source match",
+          "Every source mapped; 2–4 per section",
+          "Most sources mapped",
+          "Several sections lack sources",
+          "No sources mapped"
+        ],
+        [
+          "Order + thesis",
+          "Logical order; thesis gives one reason per section",
+          "Order fine; thesis partly matches",
+          "Order unclear; thesis doesn’t match sections",
+          "No thesis"
+        ]
+      ]
+    },
+    {
+      "id": "rub-draft",
+      "name": "Rough and Final Draft",
+      "for": "Research 102–104",
+      "levels": ["Strong (4)", "Good (3)", "Developing (2)", "Beginning (1)"],
+      "rows": [
+        [
+          "Thesis + question",
+          "Clear question; arguable thesis that answers it",
+          "Clear but thesis is a bit general",
+          "Thesis unclear or not an answer",
+          "No thesis"
+        ],
+        [
+          "Organization",
+          "Three sections that each answer a sub-question, logical order, smooth transitions",
+          "Clear sections; some jumps",
+          "Source-by-source summary",
+          "Hard to follow"
+        ],
+        [
+          "Evidence + analysis",
+          "Every paragraph uses MEAL; analysis explains why it matters",
+          "Most paragraphs analyze",
+          "Mostly evidence, little analysis",
+          "Unsupported claims"
+        ],
+        [
+          "Interdisciplinary synthesis",
+          "Shows how 3 fields interact; sources in conversation",
+          "Fields connected in places",
+          "Fields treated separately",
+          "One field only"
+        ],
+        [
+          "Sources",
+          "9+, mixed, credible, all cited",
+          "9, minor issues",
+          "Fewer than 9 or weak sources",
+          "Few sources"
+        ],
+        [
+          "APA + mechanics",
+          "Correct format, citations and references; clean writing",
+          "Small errors",
+          "Frequent errors",
+          "Not APA; hard to read"
+        ]
+      ]
+    },
+    {
+      "id": "rub-peer",
+      "name": "Peer Feedback Quality",
+      "for": "Research 104",
+      "levels": ["Strong (4)", "Good (3)", "Developing (2)", "Beginning (1)"],
+      "rows": [
+        [
+          "Preparation",
+          "3+ PQP comments left before the meeting",
+          "2 comments",
+          "1 comment",
+          "None"
+        ],
+        [
+          "Specificity",
+          "Points to exact sentences and explains why",
+          "Mostly specific",
+          "General (“good job”)",
+          "No usable feedback"
+        ],
+        [
+          "Helpfulness",
+          "Concrete next steps the author can act on",
+          "Some next steps",
+          "Problems named, no next steps",
+          "Unkind or off-topic"
+        ],
+        [
+          "Participation",
+          "Shares in every round, respects time and roles",
+          "Shares in most rounds",
+          "Shares when asked",
+          "Silent or absent"
+        ]
+      ]
+    }
+  ],
+  "guides": {
+    "sources": {
+      "title": "Source-Finding Guide",
+      "color": "teal",
+      "lead": "Step by step, from a research question to nine credible sources. Share this with students before Annotated Bibliography 1.",
+      "html": "\n<h3>1. Turn your question into search terms</h3>\n<ol><li>Underline the 2–3 big concepts in your question. <em>How is daily social media use linked to sleep quality in high-school students?</em> → social media · sleep · adolescents.</li>\n<li>For each concept, list synonyms and the medical term. Teens → adolescents, youth, high school. Sleep → insomnia, sleep quality, sleep duration.</li>\n<li>Find the official medical term in <a href=\"https://www.ncbi.nlm.nih.gov/mesh/\">MeSH</a> (Medical Subject Headings), the vocabulary PubMed uses.</li></ol>\n<h3>2. Build a search string</h3>\n<table class=\"tbl\"><tr><th>Tool</th><th>What it does</th><th>Example</th></tr>\n<tr><td>AND</td><td>Both terms must appear (fewer results)</td><td>sleep AND adolescents</td></tr>\n<tr><td>OR</td><td>Either term (more results); use for synonyms</td><td>teen OR adolescent</td></tr>\n<tr><td>NOT</td><td>Exclude a term</td><td>sleep NOT apnea</td></tr>\n<tr><td>\" \"</td><td>Exact phrase</td><td>\"social media\"</td></tr>\n<tr><td>*</td><td>Any word ending</td><td>adolescen* → adolescent, adolescence</td></tr>\n<tr><td>( )</td><td>Group synonyms</td><td>(\"social media\" OR TikTok) AND sleep</td></tr></table>\n<h3>3. Where to search</h3>\n<div class=\"cards3\">\n<div class=\"mini\"><b><a href=\"https://pubmed.ncbi.nlm.nih.gov/\">PubMed</a></b><p>The main database for medicine. Use filters: Free full text, last 10 years, Review or Clinical Trial.</p></div>\n<div class=\"mini\"><b><a href=\"https://www.ncbi.nlm.nih.gov/pmc/\">PubMed Central (PMC)</a></b><p>Free full-text versions of millions of medical articles.</p></div>\n<div class=\"mini\"><b><a href=\"https://scholar.google.com/\">Google Scholar</a></b><p>Searches every discipline. Use “Cited by” to find newer work and “All versions” to find free PDFs.</p></div>\n<div class=\"mini\"><b><a href=\"https://www.semanticscholar.org/\">Semantic Scholar</a></b><p>Free, cross-discipline, with short summaries of each paper.</p></div>\n<div class=\"mini\"><b><a href=\"https://eric.ed.gov/\">ERIC</a></b><p>Education research. Good for school-based topics.</p></div>\n<div class=\"mini\"><b><a href=\"https://doaj.org/\">DOAJ</a> and <a href=\"https://core.ac.uk/\">CORE</a></b><p>Open-access journals and papers from every field.</p></div>\n<div class=\"mini\"><b>Official data</b><p><a href=\"https://www.cdc.gov/\">CDC</a>, <a href=\"https://www.who.int/\">WHO</a>, <a href=\"https://www.nih.gov/\">NIH</a>, <a href=\"https://data.census.gov/\">U.S. Census</a>, <a href=\"https://clinicaltrials.gov/\">ClinicalTrials.gov</a>. Reports and datasets can count as primary sources.</p></div>\n<div class=\"mini\"><b>Your public library</b><p>Many libraries give free card holders access to JSTOR, EBSCO and other databases from home.</p></div>\n<div class=\"mini\"><b><a href=\"https://www.zotero.org/\">Zotero</a></b><p>Free tool that saves sources and creates APA references. Always double-check its output.</p></div></div>\n<h3>4. Is this source primary or secondary?</h3>\n<table class=\"tbl\"><tr><th>Primary (original evidence)</th><th>Secondary (about other work)</th></tr>\n<tr><td>Randomized controlled trials, cohort, case-control and cross-sectional studies, case reports, surveys, qualitative interview studies, datasets, official statistics, laws, historical documents</td><td>Literature reviews, systematic reviews and meta-analyses, textbooks, encyclopedias, news articles about studies, commentaries and editorials</td></tr></table>\n<p class=\"tip\">Quick test: does the article have a <b>Methods</b> section describing participants or data the authors collected themselves? Then it’s primary. Some teachers treat systematic reviews as their own category; at Beyond Medicine we count them as secondary.</p>\n<h3>5. Is it credible?</h3>\n<ul><li><b>Who</b> wrote it? Look for experts with university, hospital or government affiliations.</li><li><b>Where</b> was it published? A peer-reviewed journal, government agency or university press.</li><li><b>When?</b> Prefer the last 10 years unless it’s a landmark study.</li><li><b>Why?</b> Watch for sources selling a product or pushing an agenda.</li><li><b>Evidence?</b> Does it cite its sources and show its data?</li><li><b>Check sideways:</b> search the journal or author in a new tab to see what others say about them.</li></ul>\n<h3>6. Can’t get the full text?</h3>\n<ol><li>Click “All versions” in Google Scholar or look for a [PDF] link on the right.</li><li>Search the title in PMC, CORE or Semantic Scholar.</li><li>Install the free <a href=\"https://unpaywall.org/\">Unpaywall</a> browser extension.</li><li>Check your public or school library’s databases.</li><li>Email the author politely; most researchers happily share their papers.</li><li>Still stuck? Ask your mentor before giving up on a source.</li></ol>\n<h3>7. Never cite these</h3>\n<p>Wikipedia (use its reference list instead), AI chatbots (they can invent sources that don’t exist), personal blogs, product websites, and anything you can’t find the author or date for.</p>\n<h3>8. Stuck with zero results?</h3>\n<ul><li>Remove one concept from your search string.</li><li>Swap everyday words for medical terms (heart attack → myocardial infarction).</li><li>Search each discipline separately, then connect them in your paper.</li><li>Find one great review and mine its reference list.</li><li>Share your Search Log with your mentor.</li></ul>"
+    },
+    "apa": {
+      "title": "APA 7 Quick Guide",
+      "color": "ocean",
+      "lead": "The APA 7 rules students use most, with examples. All examples use made-up authors for teaching.",
+      "html": "\n<h3>Paper format</h3>\n<ul><li>Font: Times New Roman 12, Calibri 11, Arial 11 or Georgia 11. Use one font throughout.</li><li>Double-spaced everywhere, including references. 1-inch margins.</li><li>Page number in the top right corner of every page.</li><li>Indent the first line of each paragraph 0.5 inch (press Tab once).</li><li>Order: title page, abstract, main text, references. Each starts on a new page.</li></ul>\n<h3>Title page (student version)</h3>\n<p>Centered, a few lines down: bold title, then on separate lines author name(s), affiliation (Beyond Medicine), mentor, date.</p>\n<h3>Headings</h3>\n<table class=\"tbl\"><tr><th>Level</th><th>Format</th></tr><tr><td>1</td><td><b>Centered, Bold, Title Case</b></td></tr><tr><td>2</td><td><b>Flush Left, Bold, Title Case</b></td></tr><tr><td>3</td><td><b><i>Flush Left, Bold Italic, Title Case</i></b></td></tr></table>\n<p>The introduction has no “Introduction” heading; the paper title repeats at the top of the first page instead.</p>\n<h3>In-text citations</h3>\n<table class=\"tbl\"><tr><th>Authors</th><th>Parenthetical</th><th>Narrative</th></tr>\n<tr><td>One</td><td>(Lee, 2021)</td><td>Lee (2021)</td></tr><tr><td>Two</td><td>(Lee &amp; Park, 2021)</td><td>Lee and Park (2021)</td></tr><tr><td>Three or more</td><td>(Rivera et al., 2023)</td><td>Rivera et al. (2023)</td></tr><tr><td>Organization</td><td>(World Health Organization [WHO], 2022), then (WHO, 2022)</td><td>World Health Organization (2022)</td></tr><tr><td>Direct quote</td><td>(Lee, 2021, p. 4)</td><td>Lee (2021) wrote “…” (p. 4).</td></tr></table>\n<h3>References</h3>\n<ul><li>Title “References”, centered and bold, on a new page.</li><li>Alphabetical by first author’s last name. Hanging indent of 0.5 inch.</li><li>Article titles in sentence case; journal names and volumes in italics, Title Case.</li><li>DOIs as links: https://doi.org/10.xxxx. No “Retrieved from”.</li><li>Up to 20 authors are listed in a reference.</li></ul>\n<div class=\"refs\">\n<p><b>Journal article</b></p><p class=\"ref\">Rivera, M. L., Chen, A., &amp; Okafor, T. (2023). Screen time and sleep quality in adolescents: A longitudinal study. <i>Journal of Adolescent Health, 72</i>(4), 512–520. https://doi.org/10.1016/j.example.2023.01.004</p>\n<p><b>Book</b></p><p class=\"ref\">Nguyen, P. (2020). <i>The sleeping brain: How rest shapes health</i> (2nd ed.). Example Press.</p>\n<p><b>Chapter in an edited book</b></p><p class=\"ref\">Adams, J. (2019). Sleep across the lifespan. In R. Gold (Ed.), <i>Pediatric sleep medicine</i> (pp. 45–67). Example Press.</p>\n<p><b>Government or organization report</b></p><p class=\"ref\">Centers for Disease Control and Prevention. (2022). <i>Youth risk behavior survey: Data summary and trends report</i>. U.S. Department of Health and Human Services. https://www.cdc.gov/example</p>\n<p><b>Webpage</b></p><p class=\"ref\">World Health Organization. (2022, March 14). <i>Adolescent health</i>. https://www.who.int/example</p>\n<p><b>Dataset</b></p><p class=\"ref\">U.S. Census Bureau. (2021). <i>American community survey 5-year estimates</i> [Data set]. https://data.census.gov/example</p></div>\n<h3>Google Docs how-tos</h3>\n<ul><li><b>Hanging indent:</b> select references → Format → Align &amp; indent → Indentation options → Special: Hanging, 0.5\".</li><li><b>Double spacing:</b> Format → Line &amp; paragraph spacing → Double.</li><li><b>Page numbers:</b> Insert → Page numbers → top right option.</li><li><b>Page break:</b> Insert → Break → Page break.</li></ul>\n<p class=\"tip\">APA 7 also has a “professional” format with a running head. If Beyond Medicine publishes in a set format, use that instead (open question).</p>"
+    },
+    "review": {
+      "title": "Peer Review and Publication",
+      "color": "leaf",
+      "lead": "What happens after final submission, and how to run it so every paper gets fair, useful review before it goes on the website.",
+      "html": "\n<h3>The flow</h3>\n<ol class=\"flow\"><li><b>Submission check (2 days).</b> A lead mentor checks the Final Submission form: APA template, 9+ sources, sharing set to comment.</li>\n<li><b>Assign reviewers (1 day).</b> Two reviewers per paper: one mentor plus one trained reviewer (a mentor from another cohort or an experienced student alum). Nobody reviews their own mentee.</li>\n<li><b>Review (7 days).</b> Reviewers score with the Rough and Final Draft rubric and leave in-document comments using Praise · Question · Polish.</li>\n<li><b>Decision.</b> <em>Accept</em>, <em>Minor revisions</em> (wording, APA), or <em>Major revisions</em> (argument, evidence, sources).</li>\n<li><b>Author revises (7 days).</b> Using the Response to Reviewers template.</li>\n<li><b>Final check (3 days).</b> The lead mentor confirms responses, runs the APA checklist and approves.</li>\n<li><b>Publish.</b> Website team receives the publication form, abstract and final file. Celebrate publicly on social media.</li></ol>\n<h3>What reviewers check</h3>\n<ul><li>Does the paper answer its research question with a clear thesis?</li><li>Are three fields connected, not just listed?</li><li>Is every claim backed by a credible, cited source?</li><li>Are there accidental plagiarism signs (sudden style shifts, missing citations)?</li><li>Is it formatted in APA 7?</li></ul>\n<h3>Reviewer norms</h3>\n<ul><li>Review the paper, not the student. These are high schoolers publishing for the first time.</li><li>Every “major” comment needs a suggestion attached.</li><li>Limit to the 5–8 comments that matter most.</li></ul>"
+    }
+  },
+  "cohorts": ["August", "September", "October", "November"],
+  "milestones": [
+    [
+      "Orientation",
+      "meet",
+      "orientation",
+      ["2026-08-11", "2026-09-03", "2026-10-08", "2026-11-06"]
+    ],
+    ["Research 101", "meet", "r101", ["2026-09-08", "2026-09-24", "2026-10-22", "2026-11-24"]],
+    [
+      "Annotated Bibliography 1",
+      "due",
+      "annbib",
+      ["2026-10-07", "2026-10-07", "2026-10-30", "2026-12-04"]
+    ],
+    [
+      "Annotated Bibliography 2",
+      "due",
+      "annbib",
+      ["2026-10-09", "2026-10-09", "2026-11-06", "2026-12-04"]
+    ],
+    [
+      "Annotated Bibliography 3",
+      "due",
+      "annbib",
+      ["2026-10-16", "2026-10-16", "2026-11-13", "2026-12-04"]
+    ],
+    ["Research 102", "meet", "r102", ["2026-10-30", "2026-10-30", "2026-11-16", "2026-12-10"]],
+    ["First Rough Draft", "due", "paper", ["2026-11-20", "2026-11-20", "2026-11-20", "2027-01-08"]],
+    ["Research 103", "meet", "r103", ["2026-11-30", "2026-11-30", "2026-11-30", "2027-01-07"]],
+    ["Research 104", "meet", "r104", ["2026-12-04", "2026-12-04", "2026-12-04", "2027-01-14"]],
+    [
+      "Revisions + Official Rough Draft",
+      "due",
+      "revision",
+      ["2026-12-11", "2026-12-11", "2026-12-11", "2027-01-22"]
+    ],
+    [
+      "Final Draft Revisions",
+      "due",
+      "paper",
+      ["2027-01-11", "2027-01-11", "2027-01-11", "2027-01-29"]
+    ],
+    [
+      "Final Submission and Hand-off",
+      "due",
+      "submission",
+      ["2027-01-22", "2027-01-22", "2027-01-22", "2027-01-29"]
+    ],
+    [
+      "Peer Review Stage",
+      "due",
+      "peer-review",
+      ["2027-01-29", "2027-01-29", "2027-01-29", "2027-02-05"]
+    ]
+  ],
+  "medicalFields": [
+    "Cardiology",
+    "Neurology",
+    "Oncology",
+    "Pediatrics",
+    "Psychiatry",
+    "Infectious disease",
+    "Endocrinology",
+    "Sports medicine",
+    "Dermatology",
+    "Public health",
+    "Obstetrics",
+    "Geriatrics",
+    "Immunology",
+    "Emergency medicine",
+    "Nutrition science",
+    "Ophthalmology",
+    "Pulmonology",
+    "Genetics"
+  ],
+  "disciplines": [
+    "Computer science",
+    "Economics",
+    "Psychology",
+    "Ethics",
+    "Urban planning",
+    "Climate science",
+    "Education",
+    "Sociology",
+    "Law and policy",
+    "Engineering",
+    "History",
+    "Data science",
+    "Art and design",
+    "Linguistics",
+    "Anthropology",
+    "Business",
+    "Environmental science",
+    "Music",
+    "Journalism and media",
+    "Agriculture",
+    "Architecture",
+    "Political science"
+  ]
+}
