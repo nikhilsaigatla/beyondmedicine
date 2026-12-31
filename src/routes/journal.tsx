@@ -1,14 +1,17 @@
-import { createFileRoute, Link } from "@tanstack/react-router";
-import { PageHero } from "@/components/page-hero";
-import { BookOpen } from "lucide-react";
-import { Brand } from "@/components/brand";
-import { DnaIcon, AtomIcon } from "@/components/decor";
+﻿import { createFileRoute, Link } from "@tanstack/react-router";
+import { ArrowRight } from "lucide-react";
+import { EditorialPageHero } from "@/components/editorial-page-hero";
+import { Button } from "@/components/ui/button";
 
 export const Route = createFileRoute("/journal")({
   head: () => ({
     meta: [
       { title: "Journal — Beyond Medicine" },
-      { name: "description", content: "The Beyond Medicine student journal — original research, reviews, and commentaries from our cohorts." },
+      {
+        name: "description",
+        content:
+          "The Beyond Medicine student journal — original research, reviews, and commentaries from our cohorts.",
+      },
       { property: "og:title", content: "Journal — Beyond Medicine" },
       { property: "og:description", content: "Student-authored research from Beyond Medicine." },
     ],
@@ -19,32 +22,30 @@ export const Route = createFileRoute("/journal")({
 function Journal() {
   return (
     <div>
-      <PageHero
-        eyebrow="Journal"
-        title="Student‑authored research, in print."
-        description="Each cohort cycle culminates in publication with reviews, original studies, and commentaries written, revised, and edited by Beyond Medicine members."
+      <EditorialPageHero
+        label="Journal"
+        title="Student research, in print"
+        description="Beyond Medicine members write, revise, and edit original studies, reviews, and commentaries for publication at the end of each cohort cycle."
       />
-      <section className="container-bm relative py-24 md:py-32">
-        <DnaIcon className="pointer-events-none absolute left-4 top-6 hidden h-64 w-28 text-ink/[0.07] lg:block" />
-        <AtomIcon className="pointer-events-none absolute right-4 bottom-6 hidden h-44 w-44 text-ink/[0.06] md:block" />
-        <div className="mx-auto max-w-3xl rounded-[2rem] border border-border bg-cream p-10 text-center md:p-14">
-          <div className="mx-auto inline-flex h-14 w-14 items-center justify-center rounded-2xl bg-background text-primary">
-            <BookOpen className="h-6 w-6" />
+
+      <section className="container-bm py-14 sm:py-20">
+        <div className="grid gap-6 border-y border-border py-8 sm:py-10 lg:grid-cols-12 lg:items-center">
+          <div className="lg:col-span-7">
+            <h2 className="text-3xl text-ink sm:text-4xl">The first issue is forthcoming</h2>
+            <p className="mt-3 max-w-xl leading-relaxed text-muted-foreground">
+              The inaugural issue will feature work from our first cohorts. Apply to contribute to a
+              future issue.
+            </p>
           </div>
-          <h2 className="mt-6 font-display text-3xl text-ink md:text-4xl">
-            The first issue of the <Brand /> journal is on the way.
-          </h2>
-          <p className="mx-auto mt-5 max-w-xl text-muted-foreground">
-            The inaugural issue of the Beyond Medicine journal will feature
-            work from our first cohorts. Check back soon, or apply to be part
-            of the next cycle.
-          </p>
-          <div className="mt-8 flex flex-wrap justify-center gap-3">
-            <Link to="/apply" className="rounded-full bg-primary px-6 py-3 text-sm font-medium text-primary-foreground hover:opacity-90">
-              Apply to publish
-            </Link>
-            <Link to="/research-process" className="rounded-full border border-border bg-background px-6 py-3 text-sm font-medium text-ink hover:bg-muted">
-              How publication works
+          <div className="flex flex-wrap items-center gap-x-5 gap-y-3 lg:col-span-5 lg:justify-end">
+            <Button asChild className="h-11 px-5">
+              <Link to="/apply">Apply to publish</Link>
+            </Button>
+            <Link
+              to="/research-process"
+              className="inline-flex min-h-11 items-center gap-2 text-sm font-medium text-primary underline-offset-4 hover:underline"
+            >
+              How publication works <ArrowRight aria-hidden="true" className="size-4" />
             </Link>
           </div>
         </div>

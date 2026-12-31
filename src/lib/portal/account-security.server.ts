@@ -37,8 +37,14 @@ export async function deliverPasswordVerificationCode(userId: string) {
       textContent: `Your password verification code is: ${code}\n\nEnter this one-time code in the password reset form on the Beyond Medicine sign-in page, or in your account settings. If you did not request this, ignore this email. Your password has not changed.`,
     }),
   });
-  if (!response.ok)
+  if (!response.ok) {
+    console.error("Brevo rejected a password verification email.", { status: response.status });
+    if (response.status === 401 || response.status === 403)
+      throw new Error(
+        "Password verification email is temporarily unavailable. Contact Beyond Medicine support.",
+      );
     throw new Error("Could not send your verification email. Please try again in one minute.");
+  }
   return { sent: true };
 }
 

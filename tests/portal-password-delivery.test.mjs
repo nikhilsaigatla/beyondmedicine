@@ -9,7 +9,7 @@ const state = {
   sent: [],
   generated: [],
   recipient: "member@example.org",
-  providerOk: true,
+  providerStatus: 201,
   known: true,
 };
 globalThis.portalDeliveryTest = {
@@ -79,7 +79,10 @@ async function withProvider(callback) {
   globalThis.fetch = async (url, options) => {
     assert.equal(url, "https://api.brevo.com/v3/smtp/email");
     state.sent.push(JSON.parse(options.body));
-    return { ok: state.providerOk };
+    return {
+      ok: state.providerStatus >= 200 && state.providerStatus < 300,
+      status: state.providerStatus,
+    };
   };
   try {
     await callback();
@@ -113,9 +116,25 @@ test("throttled or unconfirmed accounts cannot generate or send a code", async (
   }));
 test("provider failures are surfaced without reporting a successful send", async () =>
   withProvider(async () => {
-    state.providerOk = false;
-    await assert.rejects(deliverPasswordVerificationCode("current-user"), /Could not send/);
-    state.providerOk = true;
+    const previousLog = console.error;
+    const logs = [];
+    console.error = (...args) => logs.push(args);
+    try {
+      state.providerStatus = 401;
+      await assert.rejects(
+        deliverPasswordVerificationCode("current-user"),
+        /temporarily unavailable/,
+      );
+      state.providerStatus = 503;
+      await assert.rejects(deliverPasswordVerificationCode("current-user"), /Could not send/);
+      assert.deepEqual(logs, [
+        ["Brevo rejected a password verification email.", { status: 401 }],
+        ["Brevo rejected a password verification email.", { status: 503 }],
+      ]);
+    } finally {
+      state.providerStatus = 201;
+      console.error = previousLog;
+    }
   }));
 
 test("public reset requests return the same response for known, unknown and throttled accounts", async () =>
